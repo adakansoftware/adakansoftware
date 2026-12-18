@@ -213,6 +213,14 @@ export const demoExamplesByLocale = {
 export const logoWorksByLocale = {
   tr: [
     {
+      title: "Tobilnet",
+      category: "Logo tasarımı",
+      description: "T ve B harflerini tek çizgide birleştiren, maviden turkuaza geçişli monogram.",
+      initials: "TB",
+      logoImage: "/projects/optimized/tobilnet-logo.webp",
+      color: "#3076b7",
+    },
+    {
       title: "Z Grup",
       category: "Logo tasarımı",
       description: "Siyah geometrik Z formunu kırmızı bir çizgiyle birleştiren marka işareti.",
@@ -246,6 +254,14 @@ export const logoWorksByLocale = {
     },
   ],
   en: [
+    {
+      title: "Tobilnet",
+      category: "Logo design",
+      description: "A continuous stroke joins the letters T and B in a blue-to-turquoise gradient.",
+      initials: "TB",
+      logoImage: "/projects/optimized/tobilnet-logo.webp",
+      color: "#3076b7",
+    },
     {
       title: "Z Grup",
       category: "Logo design",
