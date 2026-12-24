@@ -18,16 +18,11 @@ export function PhilosophySection({ locale = "tr" }: { locale?: Locale }) {
     offset: ["start end", "end start"],
   })
 
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"])
   const contentY = useTransform(scrollYProgress, [0, 1], [64, -22])
 
   return (
     <section ref={containerRef} id="philosophy" className="relative overflow-hidden py-20 md:py-32">
-      <motion.div style={{ y: backgroundY }} className="pointer-events-none absolute inset-0 flex items-center justify-center select-none">
-        <span className="text-[15vw] font-bold tracking-tighter text-border/[0.02] whitespace-nowrap">{sectionCopy.background}</span>
-      </motion.div>
-
-      <motion.div style={{ y: contentY }} className="container relative z-10 mx-auto px-6">
+<motion.div style={{ y: contentY }} className="container relative z-10 mx-auto px-6">
         <div ref={headingRef} className="mb-14 max-w-4xl md:mb-24">
           <motion.h2
             initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}

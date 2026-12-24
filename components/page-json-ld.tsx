@@ -11,6 +11,8 @@ export function PageJsonLd({ locale, path, content: contentOverride, serviceType
 
   if (!route) return null
 
+  const logoService = route.metadataKey === "logo"
+
   const content = contentOverride ?? routeMetadataContent[route.metadataKey][locale]
   const url = getPublicUrl(route, locale, siteConfig.url)
   const absoluteItems = items?.map((item) => ({
@@ -19,9 +21,9 @@ export function PageJsonLd({ locale, path, content: contentOverride, serviceType
     ...(item.image ? { image: new URL(item.image, siteConfig.url).href } : {}),
   }))
   const schemas = [
-    createWebPageSchema({ route, locale, url, content, mainEntityId: absoluteItems?.length ? `${url}#item-list` : undefined }),
+    createWebPageSchema({ route, locale, url, content, mainEntityId: logoService ? `${url}#service` : absoluteItems?.length ? `${url}#item-list` : undefined }),
     ...(path === "/" ? [] : [createBreadcrumbSchema({ locale, url, pageName: content.title })]),
-    ...(route.metadataKey === "services" ? [createServiceSchema({ locale, url, name: content.title, description: content.description, serviceTypes })] : []),
+    ...(route.metadataKey === "services" || logoService ? [createServiceSchema({ locale, url, name: content.title, description: content.description, serviceTypes: logoService ? [locale === "tr" ? "Logo Tasarımı" : "Logo Design"] : serviceTypes })] : []),
     ...(faqs?.length ? [createFaqSchema({ url, faqs })] : []),
     ...(absoluteItems?.length ? [createItemListSchema({ url, name: content.title, items: absoluteItems })] : []),
   ]

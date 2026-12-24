@@ -87,7 +87,7 @@ export const viewport: Viewport = {
 const themeScript = `
   try {
     const savedTheme = localStorage.getItem('theme');
-    const useDarkTheme = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const useDarkTheme = savedTheme !== 'light';
     document.documentElement.classList.toggle('dark', useDarkTheme);
     document.documentElement.style.colorScheme = useDarkTheme ? 'dark' : 'light';
   } catch {}
@@ -105,7 +105,7 @@ export default async function RootLayout({
   const skipLinkLabel = locale === "tr" ? "İçeriğe geç" : "Skip to content"
 
   return (
-    <html lang={locale} className="bg-background" suppressHydrationWarning>
+    <html lang={locale} data-scroll-behavior="smooth" className="dark bg-background" suppressHydrationWarning>
       <head>
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
         {isWebAnalyticsEnabled() && (

@@ -5,6 +5,7 @@ import { getNeonSql } from "@/lib/neon"
 import { createRequestId, isAllowedOrigin, jsonResponse, optionsResponse } from "@/lib/server/http"
 import { getContactDataProtector } from "@/lib/server/contact-data-protection"
 import { decryptContactRequestRow } from "@/lib/server/admin-contact-data"
+import { isUuid } from "@/lib/admin-content"
 
 const ALLOW_HEADER_VALUE = "GET, PATCH, DELETE, OPTIONS"
 
@@ -16,10 +17,36 @@ export async function GET(request: Request) {
   const requestId = createRequestId(request)
   if (!(await isAdmin())) return jsonResponse({ ok: false }, { status: 401, requestId })
 
+  const parameters = new URL(request.url).searchParams
+  const paginated = parameters.get("page") === "1"
+  const encodedCursor = parameters.get("cursor")
+  let cursor: { createdAt: string; id: string } | null = null
+  if (encodedCursor !== null) {
+    try {
+      if (!paginated || encodedCursor.length > 512 || !/^[A-Za-z0-9_-]+$/.test(encodedCursor)) throw new Error("Invalid cursor")
+      const decoded = JSON.parse(Buffer.from(encodedCursor, "base64url").toString("utf8"))
+      if (!decoded || typeof decoded.createdAt !== "string" || decoded.createdAt.length > 80 || !Number.isFinite(Date.parse(decoded.createdAt)) || !isUuid(decoded.id)) throw new Error("Invalid cursor")
+      cursor = decoded
+    } catch {
+      return jsonResponse({ ok: false, message: "Geçersiz sayfa konumu." }, { status: 400, requestId })
+    }
+  }
+
   try {
-    const rows = await getNeonSql().query("select * from contact_requests order by created_at desc limit 200")
-    const decrypted = await Promise.all(rows.map((row) => decryptContactRequestRow(row)))
-    return jsonResponse(decrypted.map(toContactRequest).filter((row): row is NonNullable<typeof row> => row !== null), { requestId })
+    const rows = await getNeonSql().query(
+      `select *, created_at::text as cursor_created_at from contact_requests
+       ${cursor ? "where (created_at, id) < ($1::timestamptz, $2::uuid)" : ""}
+       order by created_at desc, id desc limit ${paginated ? 201 : 200}`,
+      cursor ? [cursor.createdAt, cursor.id] : [],
+    )
+    const page = rows.slice(0, 200)
+    const decrypted = await Promise.all(page.map((row) => decryptContactRequestRow(row)))
+    const requests = decrypted.map(toContactRequest).filter((row): row is NonNullable<typeof row> => row !== null)
+    const last = page.at(-1)
+    const nextCursor = rows.length > 200 && last
+      ? Buffer.from(JSON.stringify({ createdAt: last.cursor_created_at, id: last.id })).toString("base64url")
+      : null
+    return jsonResponse(paginated ? { requests, nextCursor } : requests, { requestId })
   } catch {
     return jsonResponse({ ok: false, message: "İletişim talepleri yüklenemedi." }, { status: 500, requestId })
   }

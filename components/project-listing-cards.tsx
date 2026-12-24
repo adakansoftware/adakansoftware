@@ -10,7 +10,7 @@ type Project = { title: string; href: string; liveUrl?: string; category: string
 
 export function ProjectListingCards({ projects, locale }: { projects: Project[]; locale: Locale }) {
   return (
-    <div className="grid gap-8 md:grid-cols-2">
+    <div className="grid gap-16 md:gap-24">
       {projects.map((project) => (
         <ProjectListingCard key={project.title} project={project} locale={locale} />
       ))}
@@ -24,10 +24,10 @@ function ProjectListingCard({ project, locale }: { project: Project; locale: Loc
   return (
     <article
       id={project.href.includes("#") ? project.href.split("#")[1] : undefined}
-      className="premium-border group rounded-2xl border border-border/50 bg-card/25 p-6 backdrop-blur-md transition-colors duration-300 hover:border-accent/40"
+      className="editorial-project group"
     >
       <div
-        className="relative mb-6 aspect-video overflow-hidden rounded-xl transition-transform duration-500 group-hover:scale-[1.01]"
+        className="relative aspect-video overflow-hidden rounded-md transition-transform duration-500 group-hover:scale-[1.01]"
         style={{ background: `linear-gradient(135deg, ${project.color}30, transparent 55%, ${project.color}18)` }}
       >
         <div className="absolute top-3 right-3 z-10">
@@ -43,10 +43,11 @@ function ProjectListingCard({ project, locale }: { project: Project; locale: Loc
           <>
             <Image
               src={getOptimizedProjectImage(project.coverImage)}
-              alt={`${project.title} kapak görseli`}
+              unoptimized={/^https:/i.test(project.coverImage) || getOptimizedProjectImage(project.coverImage) !== project.coverImage}
+              alt={project.title}
               fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-contain transition-transform duration-700 group-hover:scale-105"
+              sizes="(min-width: 1440px) 980px, (min-width: 1024px) 74vw, 100vw"
+              className="object-contain transition-transform duration-700 group-hover:scale-[1.015]"
             />
           </>
         ) : (
@@ -73,14 +74,12 @@ function ProjectListingCard({ project, locale }: { project: Project; locale: Loc
       </div>
       <div className="flex items-start justify-between gap-6">
         <div>
-          <p className="text-sm text-muted-foreground">
-            {project.category} / {project.year}
-          </p>
-          <h2 className="mt-3 text-3xl font-bold transition-colors duration-300 group-hover:text-accent">{project.title}</h2>
+          <p className="text-sm text-subtle mb-3">{project.category} · {project.year}</p>
+          <h2 className="type-title">{project.title}</h2>
           <p className="mt-4 text-muted-foreground">{project.description}</p>
           <Link
             href={project.href}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             {locale === "tr" ? "Proje incelemesini aç" : "Read the case study"}
             <ArrowUpRight className="h-4 w-4" />

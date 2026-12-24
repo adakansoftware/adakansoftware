@@ -6,6 +6,7 @@ import { resolve, dirname, relative, isAbsolute } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { secureDocument } from './static-security.mjs'
+import { ogPages } from '../lib/og-pages.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 process.chdir(root)
@@ -19,7 +20,7 @@ const assets = resolve(output, 'assets')
 await mkdir(resolve(assets, 'og-static'), { recursive: true })
 await build({ entryPoints: ['app/og/route.tsx'], outfile: resolve(output, 'og-renderer.cjs'), bundle: true, format: 'cjs', platform: 'node', packages: 'external', jsx: 'automatic' })
 const renderer = await import(pathToFileURL(resolve(output, 'og-renderer.cjs')).href)
-for (const key of ['services', 'projects', 'contact', 'logo', 'about', 'home']) {
+for (const key of Object.keys(ogPages)) {
   for (const locale of ['tr', 'en']) {
     const response = await renderer.GET({ nextUrl: new URL(`https://adakansoftware.com/og?page=${key}&locale=${locale}`) })
     if (!response.ok) throw new Error('OG generation failed')
@@ -64,4 +65,6 @@ await build({
 // Scan in the same process environment as the build, including known private values.
 const scan = spawnSync(process.execPath, ['scripts/check-client-secrets.mjs', '--static'], { stdio: 'inherit', env: process.env })
 if (scan.status !== 0) process.exit(scan.status ?? 1)
+const seoCheck = spawnSync(process.execPath, ['--test', 'scripts/static-site.test.mjs'], { stdio: 'inherit' })
+if (seoCheck.status !== 0) process.exit(seoCheck.status ?? 1)
 console.log(`Free Worker built: ${Object.keys(pages).length} HTML routes; ${files.length} static assets`)

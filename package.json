@@ -7,11 +7,19 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "generate:routes": "node scripts/generate-route-data.mjs",
+    "predev": "npm run generate:routes",
+    "prebuild": "npm run generate:routes",
     "dev": "node scripts/run-next-with-dev-env.mjs dev --hostname 0.0.0.0",
     "build": "next build",
     "start": "node scripts/run-next-with-dev-env.mjs start --hostname 0.0.0.0",
     "lint": "eslint .",
     "test": "node --experimental-strip-types --test --test-isolation=none \"lib/**/*.test.mjs\"",
+    "test:ui": "node --test scripts/ui-regressions.test.mjs",
+    "test:backup": "node --test scripts/database-backup.test.mjs",
+    "test:backup:integration": "node --test scripts/database-backup.integration.test.mjs",
+    "db:backup": "node --env-file=.dev.vars scripts/database-backup.mjs",
+    "db:verify-backup": "node --env-file=.dev.vars scripts/verify-database-backup.mjs",
     "test:secrets": "node scripts/check-secrets.mjs && node --test scripts/check-secrets.test.mjs",
     "test:client-secrets": "node scripts/check-client-secrets.mjs",
     "audit:production": "npm audit --omit=dev --audit-level=high",
@@ -21,6 +29,7 @@
     "security:migrate-env": "node --experimental-strip-types --env-file=.dev.vars scripts/migrate-security-environment.mjs",
     "test:admin-security": "node --experimental-strip-types --test lib/admin-contact.test.mjs lib/admin-content.test.mjs lib/admin-content-request.test.mjs lib/admin-login-config.test.mjs lib/admin-session.test.mjs lib/admin-session-request.test.mjs lib/contact-request-store.test.mjs lib/content-source-status.test.mjs lib/server/admin-login-rate-limit.test.mjs lib/server/contact-state-store-status.test.mjs lib/server/secret-policy.test.mjs",
     "test:seo": "node --experimental-strip-types --test --test-isolation=none lib/public-routes.test.mjs lib/structured-data.test.mjs lib/seo-routes.test.mjs",
+    "test:seo:live": "node scripts/test-logo-seo-browser.mjs",
     "test:smoke": "node scripts/run-smoke-routes.mjs",
     "test:smoke:boundaries": "node scripts/run-smoke-routes.mjs ./test-request-boundaries.mjs",
     "test:smoke:production": "node scripts/run-smoke-routes.mjs ./test-security-headers.mjs --production",
@@ -38,6 +47,8 @@
     "test:worker:preview": "node scripts/run-free-worker-tests.mjs --browser"
   },
   "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource/instrument-serif": "^5.3.1",
     "@hookform/resolvers": "^5.9.1",
     "@neondatabase/serverless": "^1.2.0",
     "@radix-ui/react-accordion": "1.2.20",
@@ -78,6 +89,7 @@
     "redis": "^6.3.0",
     "tailwind-merge": "^3.7.0",
     "tailwindcss-animate": "^1.0.7",
+    "three": "^0.188.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -88,6 +100,7 @@
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
     "esbuild": "0.28.2",
     "eslint": "^10.15.0",
     "postcss": "^8.5",

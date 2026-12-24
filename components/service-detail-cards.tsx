@@ -1,38 +1,36 @@
-import { ArrowUpRight } from "lucide-react"
+import Image from "next/image"
+import { withLocale, type Locale } from "@/lib/i18n"
+import { LogoConstruction } from "@/components/editorial/diagrams"
+import { ArrowLink } from "@/components/editorial/links"
 
 type ServiceDetail = { id: string; title: string; outcome: string; items: string[] }
 
-export function ServiceDetailCards({ details }: { details: ServiceDetail[] }) {
-  return (
-    <div className="grid gap-6 lg:grid-cols-2">
-      {details.map((service) => (
-        <ServiceDetailCard key={service.id} service={service} />
-      ))}
-    </div>
-  )
+const previews: Record<string, [string, string]> = {
+  "web-design": ["web", "/services/web-development"],
+  "brand-identity": ["logo", "/logo"],
+  "ui-ux": ["hotel", "/services/ui-ux-design"],
+  "software-development": ["erp-lite", "/services/software-development"],
+  frontend: ["application", "/services/web-application-development"],
 }
 
-function ServiceDetailCard({ service }: { service: ServiceDetail }) {
-
-  return (
-    <article
-      id={service.id}
-      className="premium-border group rounded-2xl border border-border/50 bg-card/25 p-8 backdrop-blur-md transition-colors duration-300 hover:border-primary/40"
-    >
-      <div className="mb-8 flex items-start justify-between gap-6">
+export function ServiceDetailCards({ details, locale }: { details: ServiceDetail[]; locale: Locale }) {
+  return details.map(({ id, title, outcome, items }) => {
+    const [image, href] = previews[id] ?? ["web", "/contact"]
+    return (
+      <article key={id} id={id} className="grid scroll-mt-20 items-center gap-8 border-t border-line py-12 lg:grid-cols-2 lg:gap-20 lg:py-20">
         <div>
-          <h2 className="text-3xl font-bold transition-colors duration-300 group-hover:text-primary">{service.title}</h2>
+          <h2 className="type-title">{title}</h2>
+          <p className="type-body mt-4 mb-6 text-muted-foreground">{outcome}</p>
+          <ul className="mb-6">
+            {items.map(item => <li key={item} className="border-t border-line py-3 text-sm">{item}</li>)}
+          </ul>
+          <ArrowLink href={withLocale(href, locale)}>{locale === "tr" ? "Hizmeti incele" : "Explore service"}</ArrowLink>
         </div>
-        <ArrowUpRight className="h-5 w-5 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-      </div>
-      <p className="mb-8 text-muted-foreground">{service.outcome}</p>
-      <ul className="space-y-3">
-        {service.items.map((item) => (
-          <li key={item} className="border-t border-border/40 pt-3 text-sm text-foreground/85">
-            {item}
-          </li>
-        ))}
-      </ul>
-    </article>
-  )
+        <div className="relative grid aspect-[16/10] place-items-center overflow-hidden rounded-md bg-surface">
+          {image === "logo" ? <LogoConstruction tr={locale === "tr"} /> :
+            <Image fill src={`/editorial/project-${image}.webp`} alt="" sizes="(min-width: 1024px) 45vw, 94vw" className="object-contain" />}
+        </div>
+      </article>
+    )
+  })
 }

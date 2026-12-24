@@ -39,7 +39,7 @@ assert.ok(scriptDirective.includes("'strict-dynamic'"), "strict-dynamic")
 assert.ok(!scriptDirective.includes("'unsafe-inline'"), "script-src excludes unsafe-inline")
 assert.ok(!scriptDirective.includes("'unsafe-eval'"), "script-src excludes unsafe-eval")
 const imgDirective = csp.split("; ").find((directive) => directive.startsWith("img-src ")) ?? ""
-assert.equal(imgDirective, "img-src 'self' data: blob:", "tightened img-src")
+assert.equal(imgDirective, "img-src 'self' https: data: blob:", "HTTPS managed images are allowed without widening script sources")
 
 const html = await response.text()
 const scriptTags = [...html.matchAll(/<script\b[^>]*>/gi)].map((match) => match[0])

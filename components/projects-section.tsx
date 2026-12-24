@@ -129,6 +129,7 @@ function ProjectCard({
             <>
               <Image
                 src={getOptimizedProjectImage(project.coverImage)}
+                unoptimized={/^https:/i.test(project.coverImage)}
                 alt={`${project.title} kapak görseli`}
                 fill
                 sizes="(min-width: 768px) 50vw, 100vw"

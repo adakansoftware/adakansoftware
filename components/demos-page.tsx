@@ -1,3 +1,4 @@
+import { getOptimizedProjectImage } from "@/lib/project-image-assets"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
@@ -45,12 +46,12 @@ export function DemosPageContent({ locale }: { locale: Locale }) {
                 <div className="relative aspect-[16/9] overflow-hidden bg-secondary">
                   {demo.coverImage ? (
                     <Image
-                      src={demo.coverImage}
+                      unoptimized src={getOptimizedProjectImage(demo.coverImage)}
                       alt={`${demo.title} ${locale === "tr" ? "demo ekran görüntüsü" : "demo screenshot"}`}
                       fill
                       priority={index === 0}
                       sizes="(min-width: 768px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                      className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                     />
                   ) : null}
                   <span className="absolute top-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/85 px-3 py-1.5 text-xs font-medium text-neutral-800 shadow-sm backdrop-blur-md">
@@ -59,8 +60,7 @@ export function DemosPageContent({ locale }: { locale: Locale }) {
                   </span>
                 </div>
                 <div className="p-6 sm:p-7">
-                  <p className="text-xs font-medium tracking-[0.16em] text-muted-foreground uppercase">{demo.category}</p>
-                  <div className="mt-3 flex items-start justify-between gap-5">
+                  <div className="flex items-start justify-between gap-5">
                     <div>
                       <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{demo.title}</h2>
                       <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{demo.description}</p>

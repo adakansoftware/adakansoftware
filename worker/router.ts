@@ -1,4 +1,5 @@
 import { isSensitiveDotPath } from '../lib/server/sensitive-path'
+import { getOgPageKey } from '../lib/og-pages'
 import { getTrustedClientIp } from '../lib/server/client-ip'
 import { isProxyRateLimited } from '../lib/server/proxy-rate-limit'
 
@@ -75,7 +76,7 @@ export function createAssetHandler(manifest: Manifest, api: ApiHandler) {
     if (request.headers.get('RSC') === '1' && page) file = page.file.replace(/\.html$/, '.txt')
     if (path === '/og') {
       const key = url.searchParams.get('page') ?? 'home'
-      const known = ['services', 'projects', 'contact', 'logo', 'about', 'home'].includes(key) ? key : 'home'
+      const known = getOgPageKey(key)
       file = `/og-static/${known}-${url.searchParams.get('locale') === 'en' ? 'en' : 'tr'}.png`
     }
     let status = 200; let csp = page?.csp

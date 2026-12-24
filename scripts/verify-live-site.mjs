@@ -1,4 +1,5 @@
-/* global AbortSignal, console, fetch, process, setTimeout */
+/* global AbortSignal, console, fetch, process, setTimeout, URL */
+import { readSitemapEntries, verifySeoDocument } from './seo-document.mjs'
 
 const origin = (process.env.LIVE_SITE_ORIGIN ?? "https://adakansoftware.com").replace(/\/$/, "")
 const attempts = Number(process.env.LIVE_VERIFY_ATTEMPTS ?? 4)
@@ -50,11 +51,14 @@ for (const kind of ["projects", "logos"]) {
 
 const sitemapResponse = await fetchWithRetry(`${origin}/sitemap.xml`)
 const sitemap = await sitemapResponse.text()
-const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1])
+const entries = readSitemapEntries(sitemap)
+const urls = entries.map(entry => entry.url)
 
 if (urls.length === 0) throw new Error("The production sitemap did not contain any URLs")
 
-for (const url of urls) {
+for (const entry of entries) {
+  const { url } = entry
+  if (new URL(url).origin !== origin) throw new Error('Sitemap URL is outside the configured origin')
   const response = await fetchWithRetry(url)
   const contentType = response.headers.get("content-type") ?? ""
   if (!contentType.includes("text/html")) {
@@ -63,6 +67,7 @@ for (const url of urls) {
 
   const html = await response.text()
   if (!html.includes("</html>")) throw new Error(`${url} did not return a complete HTML document`)
+  verifySeoDocument(html, entry, response.headers)
 }
 
-console.log(`Live verification passed for ${urls.length} sitemap routes, health and public database content`)
+console.log(`Live verification passed for ${urls.length} sitemap routes (canonical, indexing, language alternates, headings and schema), health and public database content`)

@@ -391,7 +391,6 @@ export function LaptopReveal({ locale }: { locale: Locale }) {
     <section ref={sectionRef} className="studio-laptop-story" aria-label={locale === "tr" ? "Dijital ürün deneyimi" : "Digital product experience"}>
       <div className="studio-laptop-sticky">
         <div className="studio-laptop-heading">
-          <p>{locale === "tr" ? "Fikirden çalışan ürüne" : "From idea to working product"}</p>
           <h2>{locale === "tr" ? "Detaylar açıldıkça fark görünür." : "The difference appears in the details."}</h2>
         </div>
         <div className="studio-laptop-product" ref={productRef} aria-hidden="true">

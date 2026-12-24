@@ -1,6 +1,8 @@
 import type { Locale } from "@/lib/i18n"
+import { logoDesignGuide } from "./logo-design-guide.ts"
 
 export const blogPostKeys = [
+  "logo-design-guide",
   "custom-software-guide",
   "corporate-website-cost",
   "nextjs-seo-performance",
@@ -34,6 +36,7 @@ export type BlogPost = {
 const releaseDate = "2026-09-25"
 
 const postDates: Record<BlogPostKey, string> = {
+  "logo-design-guide": "2026-11-26",
   "custom-software-guide": releaseDate,
   "corporate-website-cost": releaseDate,
   "nextjs-seo-performance": releaseDate,
@@ -42,6 +45,7 @@ const postDates: Record<BlogPostKey, string> = {
 }
 
 const posts = {
+  "logo-design-guide": logoDesignGuide,
   "custom-software-guide": {
     tr: {
       slug: "ozel-yazilim-gelistirme-rehberi",

@@ -1,3 +1,7 @@
+import Image from "next/image"
+import { Sculpture } from "@/components/brand/sculpture"
+import { LogoConstruction } from "@/components/editorial/diagrams"
+import { pricingRates, startingPrice } from "@/lib/pricing-rates"
 import Link from "next/link"
 import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react"
 
@@ -7,6 +11,8 @@ import { CTASection } from "@/components/cta-section"
 import { LogoBrandKitPanel } from "@/components/logo-brand-kit-panel"
 import { LogoServiceCards } from "@/components/logo-service-cards"
 import { LogoShowcase } from "@/components/logo-showcase"
+import { LogoServiceDetails } from "@/components/logo-service-details"
+import { logoServiceContent } from "@/lib/logo-service-content"
 import { PortfolioLogoCard } from "@/components/portfolio-logo-card"
 import { PageHeader } from "@/components/page-header"
 import { PageJsonLd } from "@/components/page-json-ld"
@@ -35,7 +41,37 @@ export function AboutPageContent({ locale }: { locale: Locale }) {
       <PageJsonLd locale={locale} path="/about" />
       <PageHeader locale={locale} {...content.header} />
       <section className="relative pb-32">
+        <div className="section-shell mb-12">
+          <figure className="relative isolate aspect-[5/4] overflow-hidden rounded-lg bg-[radial-gradient(ellipse_at_35%_20%,#29405c,#101924_60%,#070a0f)] sm:aspect-[2/1]">
+            <Image
+              src="/editorial/project-erp-lite.webp"
+              alt={locale === "tr" ? "Adakan ERP Lite satış ve stok paneli" : "Adakan ERP Lite sales and inventory dashboard"}
+              width={1600} height={900} sizes="(min-width: 1200px) 660px, 75vw"
+              className="absolute left-[5%] top-[8%] w-[78%] rounded-md shadow-2xl ring-1 ring-white/20 sm:top-[11%] sm:w-[58%]"
+            />
+            <Image
+              src="/editorial/project-hotel.webp"
+              alt={locale === "tr" ? "Butik otel web sitesi ve rezervasyon arayüzü" : "Boutique hotel website and booking interface"}
+              width={1600} height={1039} sizes="(min-width: 1200px) 590px, 65vw"
+              className="absolute right-[5%] bottom-[9%] w-[68%] rounded-md shadow-[0_16px_44px_#0007] ring-1 ring-white/15 sm:bottom-[11%] sm:w-[52%]"
+            />
+            <Image
+              src="/editorial/tableflow-mobile.png"
+              alt={locale === "tr" ? "TableFlow mobil restoran yönetimi" : "TableFlow mobile restaurant management"}
+              width={390} height={844} sizes="(min-width: 1200px) 150px, 19vw"
+              className="absolute bottom-[6%] left-[9%] w-[19%] rounded-[1.5vw] ring-[3px] ring-zinc-800 shadow-2xl sm:left-[32%] sm:w-[13%] sm:rounded-xl sm:ring-4"
+            />
+          </figure>
+        </div>
         <AboutCards cards={content.cards} />
+        <div className="section-shell mt-12">
+          <h2 className="text-2xl font-bold">{locale === "tr" ? "Çalışmaları ve teslim kapsamını inceleyin" : "Review the work and delivery scope"}</h2>
+          <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{locale === "tr" ? "Z Grup İnşaat ve Salihoğulları Hafriyat için yayımlanan proje incelemelerinde arayüz kararlarını, teslim edilen işleri ve canlı siteleri görebilirsiniz. Projenizin kapsamını doğrudan bizimle görüşebilirsiniz." : "The Z Grup and Salihoğulları case studies show interface decisions, delivered work and links to the live websites. Contact us directly to discuss your project scope."}</p>
+          <div className="mt-5 flex flex-wrap gap-6">
+            <Link className="studio-link" href={withLocale("/projects", locale)}>{locale === "tr" ? "Proje incelemeleri" : "Case studies"}</Link>
+            <Link className="studio-link" href={withLocale("/contact", locale)}>{locale === "tr" ? "Projenizi görüşün" : "Discuss your project"}</Link>
+          </div>
+        </div>
       </section>
       <PhilosophySection locale={locale} />
       <CTASection locale={locale} />
@@ -83,7 +119,7 @@ export function ServicesPageContent({ locale }: { locale: Locale }) {
       <PageHeader locale={locale} {...content.header} />
       <section className="relative pb-32">
         <div className="section-shell">
-          <ServiceDetailCards details={content.details} />
+          <ServiceDetailCards locale={locale} details={content.details} />
 
           <div className="mt-12 rounded-2xl border border-border/50 bg-background/40 p-8">
             <h2 className="text-2xl font-bold">{content.detailsTitle}</h2>
@@ -112,7 +148,7 @@ export function ServicesPageContent({ locale }: { locale: Locale }) {
                     {
                       step: "02",
                       title: "Kapsam",
-                      body: "48 saat içinde yazılı bir kapsam, takvim ve teklif sunuyoruz.",
+                      body: "İhtiyaçlar netleşince kapsamı, takvimi ve teklifi yazılı olarak paylaşıyoruz.",
                     },
                     {
                       step: "03",
@@ -134,7 +170,7 @@ export function ServicesPageContent({ locale }: { locale: Locale }) {
                     {
                       step: "02",
                       title: "Scope",
-                      body: "A written scope, timeline, and proposal delivered within 48 hours.",
+                      body: "Once the requirements are clear, we share a written scope, timeline and proposal.",
                     },
                     {
                       step: "03",
@@ -166,13 +202,13 @@ export function ServicesPageContent({ locale }: { locale: Locale }) {
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {(locale === "tr"
                 ? [
-                    { service: "Logo Tasarımı", range: "₺2.500’den başlayan fiyatlarla" },
-                    { service: "Web siteleri", range: "₺15.000’den başlayan fiyatlarla" },
+                    { service: "Logo Tasarımı", range: startingPrice(pricingRates.logo[0], "tr") },
+                    { service: "Web siteleri", range: startingPrice(pricingRates.web[0], "tr") },
                     { service: "Yazılım ürünleri", range: "Teklif alın" },
                   ]
                 : [
-                    { service: "Logo Design", range: "From ₺2,500" },
-                    { service: "Websites", range: "From ₺15,000" },
+                    { service: "Logo Design", range: startingPrice(pricingRates.logo[0], "en") },
+                    { service: "Websites", range: startingPrice(pricingRates.web[0], "en") },
                     { service: "Software products", range: "Request a quote" },
                   ]
               ).map((item) => (
@@ -273,6 +309,7 @@ export async function LogoPageContent({ locale }: { locale: Locale }) {
       <PageJsonLd
         locale={locale}
         path="/logo"
+        faqs={logoServiceContent[locale].faqs}
         items={logoWorks.map((work) => ({
           type: "ImageObject",
           name: work.title,
@@ -301,7 +338,12 @@ export async function LogoPageContent({ locale }: { locale: Locale }) {
             </div>
           </div>
         </div>
+        <div className="section-shell mb-16 grid gap-5 sm:grid-cols-2">
+          <div className="stage grain relative aspect-square overflow-hidden rounded-md"><Sculpture /></div>
+          <div className="grid aspect-square place-items-center rounded-md bg-surface p-6"><LogoConstruction tr={locale === "tr"} /></div>
+        </div>
         <LogoShowcase locale={locale} works={logoWorks} />
+        <LogoServiceDetails locale={locale} />
       </section>
       <CTASection locale={locale} />
     </>

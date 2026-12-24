@@ -8,6 +8,19 @@ const testModule = { exports: {} }
 new Function('require', 'module', 'exports', bundled.outputFiles[0].text)(createRequire(import.meta.url), testModule, testModule.exports)
 const { createAssetHandler } = testModule.exports
 const manifest = { files: ['/index.html', '/index.txt', '/admin.html', '/admin.txt', '/admin.segments/_tree.segment.rsc', '/admin/login/__next._full.txt', '/404.html', '/x.css'], pages: { '/': { file: '/index.html', csp: "script-src 'sha256-test'" }, '/admin': { file: '/admin.html', csp: "script-src 'sha256-admin'" }, '/404': { file: '/404.html', csp: "default-src 'none'" } } }
+
+test('logo pricing and bilingual guide previews resolve to their own image assets', async () => {
+  const files = ['home', 'pricing-logo', 'logo-guide'].flatMap(key => ['tr', 'en'].map(locale => `/og-static/${key}-${locale}.png`))
+  const handle = createAssetHandler({ ...manifest, files: [...manifest.files, ...files] }, async () => new Response(null, { status: 401 }))
+  const env = { ASSETS: { fetch: async request => new Response(new URL(request.url).pathname) } }
+  for (const locale of ['tr', 'en']) {
+    for (const [key, expected] of [['pricing/logo', 'pricing-logo'], ['blog/logo-tasarimi-secim-ve-teslim-rehberi', 'logo-guide'], ['blog/logo-design-selection-and-delivery-guide', 'logo-guide'], ['logo-design-selection-and-delivery-guide', 'logo-guide'], ['__proto__', 'home']]) {
+      const response = await handle(new Request(`https://adakansoftware.com/og?page=${encodeURIComponent(key)}&locale=${locale}`), env)
+      assert.equal(response.status, 200)
+      assert.equal(await response.text(), `/og-static/${expected}-${locale}.png`)
+    }
+  }
+})
 const environment = { ASSETS: { fetch: async request => new Response(new URL(request.url).pathname, { headers: { 'Content-Type': 'text/html' } }) } }
 
 test('redirect normalization rejects external-authority and control-character paths', async () => {

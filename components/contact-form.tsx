@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useRef, useState } from "react"
+import { Suspense, useCallback, useId, useRef, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { ArrowRight, CheckCircle } from "lucide-react"
@@ -15,12 +15,14 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { getContactDeliveryState, type ContactDeliveryState } from "@/lib/contact-submission-feedback"
 import { withLocale, type Locale } from "@/lib/i18n"
+import { buildQuotedProject, getQuoteOption, getQuoteOptions, withQuotePackage } from "@/lib/quote-options"
+import { QuoteRequestFromUrl } from "@/components/quote-request-from-url"
 
 const formSchema = z.object({
   name: z.string().trim().min(2).max(80),
   email: z.string().trim().pipe(z.email().max(120)),
   phone: z.string().trim().max(40).optional(),
-  project: z.string().trim().min(10).max(4000),
+  project: z.string().trim().min(10).max(3800),
   website: z.string().optional(),
 })
 
@@ -108,12 +110,15 @@ const copy = {
 type TurnstileApi = {
   render: (container: HTMLElement, options: Record<string, unknown>) => string
   reset: (widgetId?: string) => void
+  remove: (widgetId: string) => void
 }
 
 const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()
 
 export function ContactForm({ locale }: { locale: Locale }) {
   const t = copy[locale]
+  const [selectedPackage, setSelectedPackage] = useState("")
+  const quoteOption = getQuoteOption(selectedPackage, locale)
   const formId = useId()
   const [deliveryState, setDeliveryState] = useState<ContactDeliveryState | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -123,7 +128,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
   const turnstileWidgetIdRef = useRef<string | null>(null)
   const prefersReducedMotion = useReducedMotion()
 
-  const renderTurnstile = () => {
+  const renderTurnstile = useCallback(() => {
     if (!turnstileSiteKey || turnstileWidgetIdRef.current !== null || !turnstileContainerRef.current) return
     const turnstile = (window as { turnstile?: TurnstileApi }).turnstile
     if (!turnstile) return
@@ -134,7 +139,18 @@ export function ContactForm({ locale }: { locale: Locale }) {
       "error-callback": () => setTurnstileToken(null),
       "expired-callback": () => setTurnstileToken(null),
     })
-  }
+  }, [])
+
+  const mountTurnstile = useCallback((container: HTMLDivElement | null) => {
+    const turnstile = (window as { turnstile?: TurnstileApi }).turnstile
+    if (turnstileWidgetIdRef.current !== null) {
+      turnstile?.remove(turnstileWidgetIdRef.current)
+      turnstileWidgetIdRef.current = null
+    }
+    setTurnstileToken(null)
+    turnstileContainerRef.current = container
+    if (container) renderTurnstile()
+  }, [renderTurnstile])
 
   const resetTurnstile = () => {
     setTurnstileToken(null)
@@ -143,10 +159,6 @@ export function ContactForm({ locale }: { locale: Locale }) {
       turnstile.reset(turnstileWidgetIdRef.current)
     }
   }
-
-  useEffect(() => {
-    renderTurnstile()
-  })
 
   const {
     register,
@@ -161,6 +173,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
   })
 
   const onSubmit = async (data: FormValues) => {
+    if (turnstileSiteKey && !turnstileToken) return
     setIsSubmitting(true)
     setSubmitError(null)
 
@@ -168,7 +181,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, locale, turnstileToken: turnstileToken ?? undefined }),
+        body: JSON.stringify({ ...data, project: buildQuotedProject(data.project, selectedPackage, locale), locale, turnstileToken: turnstileToken ?? undefined }),
       })
 
       const result = getContactDeliveryState(await response.json())
@@ -177,9 +190,9 @@ export function ContactForm({ locale }: { locale: Locale }) {
       }
 
       reset({ name: "", email: "", phone: "", project: "", website: "" })
-      resetTurnstile()
       setDeliveryState(result)
     } catch (error) {
+      resetTurnstile()
       setSubmitError(
         error instanceof Error && error.message === "rate-limited"
           ? t.rateLimited
@@ -191,7 +204,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
   }
 
   return (
-    <AnimatePresence mode="wait">
+    <><Suspense fallback={null}><QuoteRequestFromUrl onChange={setSelectedPackage} /></Suspense><AnimatePresence mode="wait">
       {deliveryState ? (
         <motion.div
           key="success"
@@ -206,13 +219,14 @@ export function ContactForm({ locale }: { locale: Locale }) {
         </motion.div>
       ) : (
         <motion.form
+          id="contact-form"
           key="form"
           aria-busy={isSubmitting}
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
           onSubmit={handleSubmit(onSubmit)}
-          className="space-y-5"
+          className="scroll-mt-24 space-y-5"
           noValidate
         >
           <input
@@ -275,12 +289,22 @@ export function ContactForm({ locale }: { locale: Locale }) {
             </div>
           </div>
           <div className="space-y-2">
+            <Label htmlFor="contact-package">{locale === "tr" ? "İlgilendiğiniz paket" : "Package of interest"}</Label>
+            <select id="contact-package" value={selectedPackage} disabled={isSubmitting} onChange={event => {
+              const id = event.target.value
+              window.history.replaceState(null, "", withQuotePackage(window.location.href, id))
+              setSelectedPackage(id)
+            }} className="min-h-11 w-full rounded-xl border border-border/50 bg-background px-3 py-2 text-sm">
+              <option value="">{locale === "tr" ? "Özel proje / henüz karar vermedim" : "Custom project / not decided yet"}</option>
+              {getQuoteOptions(locale).map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
+            </select>
+            {quoteOption && <p className="text-sm text-muted-foreground" aria-live="polite">{quoteOption.price}</p>}
             <Label htmlFor="contact-project">{t.project}</Label>
             <Textarea
               id="contact-project"
               rows={5}
               minLength={10}
-              maxLength={4000}
+              maxLength={3800}
               placeholder={t.projectPlaceholder}
               aria-invalid={errors.project ? "true" : "false"}
               aria-describedby={errors.project ? `${formId}-project-error` : undefined}
@@ -303,9 +327,9 @@ export function ContactForm({ locale }: { locale: Locale }) {
               <Script
                 src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
                 strategy="afterInteractive"
-                onLoad={renderTurnstile}
+                onReady={renderTurnstile}
               />
-              <div ref={turnstileContainerRef} aria-label="Cloudflare Turnstile verification" />
+              <div ref={mountTurnstile} aria-label="Cloudflare Turnstile verification" />
             </>
           ) : null}
           <div className="space-y-1 text-xs leading-5 text-muted-foreground">
@@ -320,7 +344,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
           </div>
           <Button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isSubmitting || Boolean(turnstileSiteKey && !turnstileToken)}
             size="lg"
             className="w-full rounded-full bg-accent py-7 text-base font-medium text-accent-foreground transition-colors hover:bg-accent/90 disabled:opacity-60 sm:w-auto sm:px-10"
           >
@@ -329,6 +353,6 @@ export function ContactForm({ locale }: { locale: Locale }) {
           </Button>
         </motion.form>
       )}
-    </AnimatePresence>
+    </AnimatePresence></>
   )
 }

@@ -1,5 +1,29 @@
 # Operations Runbook
 
+## Encrypted database backups
+
+Set `BACKUP_ENCRYPTION_KEY` to a separate random 32-byte base64url key in the
+local `.dev.vars` file. Keep a protected copy outside the machine holding backups;
+losing the key makes encrypted backups unreadable. Set `PG_BIN` to the directory
+containing compatible PostgreSQL tools, or install them on PATH. Windows also
+checks `.data/postgres-tools/pgsql/bin`.
+
+`npm run db:backup` reads the configured database and writes an encrypted
+custom-format dump under `.data/backups`. It does not schedule backups or copy
+them off the machine. `npm run db:verify-backup -- <encrypted-file>` restores only
+into a temporary local cluster, checks table counts, stops it and removes it.
+It never restores into `DATABASE_URL`. Counts establish readable restored tables,
+not comparison against a historical production manifest.
+
+CI runs `test:backup` and `test:backup:integration`. The latter creates two fresh
+local clusters and checks restoration of synthetic data using the repository
+schema, without loading production credentials. `test:ui` covers inbox races,
+pagination, Turnstile lifecycle and external HTTPS image rendering.
+
+Managed HTTPS images load directly in the browser; they do not pass through an
+unrestricted server image proxy. Both static and Next CSP allow HTTPS images,
+while script and connection policies retain their existing restrictions.
+
 ## Production contact delivery
 
 Set a verified `RESEND_API_KEY`, `RESEND_FROM_DOMAIN`, and
@@ -188,3 +212,22 @@ Cloudflare build output and local Next output are separate. `npm run build` and
 the original Next smoke commands still verify the development implementation.
 Rollback, if necessary, uses the prior Worker version; do not remove protection
 or increase paid quotas as a workaround for a failed verification.
+
+## SEO regression checks
+
+Locale switches and Open Graph image keys use `lib/generated-route-data.ts`.
+Edit the public route/content sources, then run `npm run generate:routes` and
+commit the generated file with the source change. Development and production
+builds regenerate it; CI rejects stale generated data. Full article content is
+not imported into the client language switcher or the Worker router.
+
+The Cloudflare build checks every sitemap page for its canonical URL, indexing
+directives, document language, reciprocal alternate declarations, H1 and WebPage
+schema before upload. It also checks every generated preview PNG's dimensions.
+`npm run verify:live` repeats the document checks against production responses,
+including `X-Robots-Tag`, alongside health and public database checks.
+
+`npm run test:worker:preview` includes the logo browser regression against the
+local Worker. `npm run test:seo:live` runs that browser check against production.
+For another preview, set `SMOKE_BASE_URL`; `SEO_CANONICAL_ORIGIN` defaults to the
+production origin because exported metadata retains production canonical URLs.

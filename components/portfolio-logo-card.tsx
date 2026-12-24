@@ -20,7 +20,7 @@ export function PortfolioLogoCard({ work, href }: { work: PortfolioLogoWork; hre
           {work.logoImage ? (
             <Image
               src={getOptimizedLogoImage(work.logoImage)}
-              unoptimized={work.logoImage === "/adakan-logo-v4.png"}
+              unoptimized={work.logoImage === "/adakan-logo-v4.png" || /^https:/i.test(work.logoImage)}
               alt={`${work.title} logo`}
               width={480}
               height={480}
@@ -39,8 +39,7 @@ export function PortfolioLogoCard({ work, href }: { work: PortfolioLogoWork; hre
           )}
         </div>
       </div>
-      <p className="text-xs font-medium tracking-widest text-accent uppercase">{work.category}</p>
-      <h3 className="mt-3 text-xl font-bold">{work.title}</h3>
+      <h3 className="text-xl font-bold">{work.title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{work.description}</p>
     </>
   )

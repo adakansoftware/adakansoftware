@@ -4,8 +4,9 @@ import type { Locale } from "./i18n.ts"
 type EditorialSource = { name: string; href: string }
 
 const relatedKeys: Record<BlogPostKey, BlogPostKey[]> = {
+  "logo-design-guide": ["corporate-website-cost", "website-vs-web-app"],
   "custom-software-guide": ["website-vs-web-app", "business-automation-guide"],
-  "corporate-website-cost": ["website-vs-web-app", "nextjs-seo-performance"],
+  "corporate-website-cost": ["logo-design-guide", "website-vs-web-app", "nextjs-seo-performance"],
   "nextjs-seo-performance": ["corporate-website-cost", "custom-software-guide"],
   "website-vs-web-app": ["custom-software-guide", "business-automation-guide"],
   "business-automation-guide": ["custom-software-guide", "website-vs-web-app"],
@@ -21,6 +22,10 @@ const sourceUrls = {
 } as const
 
 const sources: Record<BlogPostKey, Record<Locale, EditorialSource[]>> = {
+  "logo-design-guide": {
+    tr: [{ name: "MDN: SVG vektörel grafik biçimi", href: "https://developer.mozilla.org/en-US/docs/Web/SVG" }, { name: "MDN: Görsel dosya türleri", href: "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" }],
+    en: [{ name: "MDN: SVG vector graphics", href: "https://developer.mozilla.org/en-US/docs/Web/SVG" }, { name: "MDN: Image file types", href: "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" }],
+  },
   "custom-software-guide": {
     tr: [{ name: "OWASP Uygulama Güvenliği Doğrulama Standardı", href: sourceUrls.owaspAsvs }, { name: "MDN: Progressive web uygulamaları", href: sourceUrls.mdnPwa }],
     en: [{ name: "OWASP Application Security Verification Standard", href: sourceUrls.owaspAsvs }, { name: "MDN: Progressive web apps", href: sourceUrls.mdnPwa }],

@@ -1,3 +1,4 @@
+import { pricingRates, startingPrice } from "./pricing-rates.ts"
 import { vanServiceContent } from "./van-service-page.ts"
 import type { Locale } from "@/lib/i18n"
 
@@ -35,8 +36,8 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
     en: { title: "Logo Design Packages and Pricing", description: "Compare Basic, Standard and Premium logo design packages. Review concepts, revision rounds, logo variations and the files included in each package." },
   },
   pricingWeb: {
-    tr: { title: "Web Sitesi Paketleri ve Fiyatları", description: "₺15.000’den başlayan fiyatlarla Başlangıç, Profesyonel ve Premium web sitesi paketleri. Yönetim paneli, dil seçenekleri ve pakete göre SEO kapsamını karşılaştırın." },
-    en: { title: "Website Packages and Pricing", description: "Compare Starter, Professional and Premium website packages, starting at TRY 15,000. Review admin features, languages and SEO scope for each tier." },
+    tr: { title: "Web Sitesi Paketleri ve Fiyatları", description: `${startingPrice(pricingRates.web[0], "tr")} başlayan web sitesi paketleri. Sayfa sınırlarını, içerik yönetimini, dil seçeneklerini ve SEO teslim kapsamını karşılaştırın.` },
+    en: { title: "Website Packages and Pricing", description: `Website packages ${startingPrice(pricingRates.web[0], "en").toLowerCase()}. Compare page limits, content management, languages and SEO deliverables.` },
   },
   pricingSoftware: {
     tr: { title: "CRM, ERP Lite ve TableFlow İçin Teklif Alın", description: "CRM, yakında sunulacak ERP Lite ve TableFlow pilotu için teklif alın. Kurulum, veri aktarımı, eğitim ve aylık bakım kapsamını ayrı inceleyin." },
@@ -44,15 +45,15 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   home: {
     tr: {
-      title: "Yazılım Şirketi ve Özel Yazılım Geliştirme",
+      title: "Yazılım Şirketi, Web ve Logo Tasarımı",
       description:
-        "Van, İstanbul ve Türkiye genelindeki işletmelere özel yazılım, web sitesi ve iş otomasyonu. Adakan Software ile kapsamı net, ihtiyaca göre geliştirme.",
+        "Adakan Software; İstanbul, Van ve Türkiye genelindeki işletmelere özel yazılım, web sitesi ve logo tasarımı sunar. Hizmetleri ve paket kapsamlarını inceleyin.",
       keywords: ["yazılım şirketi", "yazılım firması", "özel yazılım geliştirme", "web tasarım ajansı", "kurumsal web sitesi", "Next.js geliştirme", "UI UX tasarımı", "İstanbul yazılım şirketi"],
     },
     en: {
-      title: "Software Company for Web and Business Applications",
+      title: "Software, Web and Logo Design",
       description:
-        "Istanbul-based software company building custom applications, websites and workflow automation for businesses in Turkey and international teams.",
+        "Adakan Software provides custom software, websites and logo design for businesses in Turkey and international teams. Explore services and package scopes.",
       keywords: ["software development company", "custom software development", "web design agency", "corporate website", "Next.js development", "UI UX design", "Istanbul software company"],
     },
   },
@@ -80,13 +81,13 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   blog: {
     tr: {
-      title: "Yazılım ve Web Geliştirme Rehberleri",
-      description: "Özel yazılım, web uygulaması, kurumsal web sitesi, Next.js, teknik SEO ve performans hakkında uygulamaya dönük kapsamlı rehberler.",
+      title: "Logo Tasarımı, Yazılım ve Web Rehberleri",
+      description: "Logo tasarımı, dosya teslimi, özel yazılım, kurumsal web sitesi, Next.js, teknik SEO ve performans hakkında uygulamaya dönük rehberler.",
       keywords: ["yazılım rehberi", "özel yazılım", "web uygulaması", "Next.js SEO", "kurumsal web sitesi"],
     },
     en: {
-      title: "Software and Web Development Guides",
-      description: "Practical guides to custom software, web applications, corporate websites, Next.js, technical SEO and web performance.",
+      title: "Logo Design, Software and Web Guides",
+      description: "Practical guides to logo design, file delivery, custom software, corporate websites, Next.js, technical SEO and web performance.",
       keywords: ["software development guides", "custom software", "web application", "Next.js SEO", "corporate website"],
     },
   },
@@ -138,13 +139,13 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   logo: {
     tr: {
-      title: "Logo Tasarımı",
-      description: "Adakan Software; konsept, revizyon, açık/koyu versiyon ve SVG/PNG teslimleriyle yalnızca logo tasarımı sunar.",
+      title: "Logo Tasarımı Hizmeti ve Vektörel Logo",
+      description: "İşletmenize özel logo tasarımı: konsept, revizyon, açık/koyu versiyon ve SVG/PNG teslimi. Logo örneklerini, Temel, Standart ve Premium paketleri inceleyin.",
       keywords: ["logo tasarımı", "logo fiyatları", "vektörel logo", "logo varyasyonları"],
     },
     en: {
-      title: "Logo Design",
-      description: "Adakan Software provides logo design with concepts, revision rounds, light/dark versions and SVG/PNG delivery.",
+      title: "Logo Design Services and Vector Logos",
+      description: "Custom logo design with concepts, revision rounds, light/dark versions and SVG/PNG files. Explore logo examples and Basic, Standard and Premium packages.",
       keywords: ["logo design", "logo pricing", "vector logo", "logo variations"],
     },
   },

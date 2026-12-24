@@ -8,6 +8,7 @@ export const vanServiceContent = {
     accent: "özel yazılım ve web tasarım",
     description: "Adakan Software, Van'daki işletmelere özel yazılım, web sitesi ve iş otomasyonu geliştirir. İstanbul merkezli ekibimizle müşteri takibi, teklif ve sipariş süreçlerinizi uzaktan planlayıp hayata geçirin.",
     services: [
+      { title: "Logo tasarımı", description: "İşletmenize özel logo konsepti, revizyon turları ve SVG/PNG teslimi. Paket kapsamını ve örnek çalışmaları inceleyin.", href: "/logo" },
       { title: "Özel yazılım geliştirme", description: "Müşteri, teklif ve sipariş kayıtlarını tek akışta yönetin. İlk sürümün ekranları ve kullanıcı yetkileri işinize göre belirlenir.", href: "/services/software-development" },
       { title: "CRM ve yönetim panelleri", description: "Excel ve mesajlarda kalan müşteri takibini web uygulamasına taşıyın. Veri aktarımı ve raporlar teklif öncesinde kapsamlandırılır.", href: "/services/web-application-development" },
       { title: "Van web tasarım hizmeti", description: "Hizmetlerinizi anlatan, mobil uyumlu kurumsal web sitesi. İletişim akışı, içerik ve dil seçenekleri birlikte planlanır.", href: "/services/web-development" },
@@ -37,6 +38,7 @@ export const vanServiceContent = {
     accent: "custom software and websites",
     description: "Bring customer records, quotes and daily operations into a clearer workflow. Work remotely with Istanbul-based Adakan Software from discovery through launch.",
     services: [
+      { title: "Logo design", description: "Logo concepts, revision rounds and SVG/PNG files for your business. Explore package scopes and examples of our work.", href: "/logo" },
       { title: "Custom software development", description: "Manage customers, quotes and orders in one workflow. Define the first release around the screens and permissions your team needs.", href: "/services/software-development" },
       { title: "CRM and admin panels", description: "Move customer tracking from spreadsheets and messages into a web application. Agree on migration and reporting scope before development.", href: "/services/web-application-development" },
       { title: "Web design for Van", description: "A responsive business website explaining your services. Plan enquiry forms, content and language options together.", href: "/services/web-development" },

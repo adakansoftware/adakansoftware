@@ -89,34 +89,34 @@ type ApproachContent = {
 const aboutPageContent: Record<Locale, AboutContent> = {
   tr: {
     header: {
-      title: "Tasarım ve yazılımı",
-      gradientText: "aynı masada topluyoruz",
+      title: "Tasarım ve yazılım",
+      gradientText: "aynı ekipte.",
       description:
-        "Adakan Software; büyümek isteyen markalar için stratejik web siteleri, logo tasarımları ve dijital ürün arayüzleri üreten bir tasarım ve yazılım stüdyosudur.",
+        "Adakan Software olarak önce işinizi nasıl yürüttüğünüzü dinliyoruz. Sitenize gelen ilk sorudan siparişin teslimine kadar müşterilerinizin ve ekibinizin kullandığı ekranları birlikte tasarlayıp geliştiriyoruz.",
       secondaryHref: "/projects",
-      secondaryLabel: "Projeleri Gör",
+      secondaryLabel: "Projeleri inceleyin",
     },
     cards: [
       {
-        title: "Netlik",
-        description: "Markanın ne anlattığını sadeleştirir, kullanıcıya ilk saniyede doğru sinyali veririz.",
+        title: "Önce sizi dinliyoruz",
+        description: "Müşterilerinizin en sık sorduğu soruları ve ekibinize zaman kaybettiren işleri öğreniyoruz. Öncelikleri bu örneklerle belirliyoruz.",
       },
       {
-        title: "Zanaat",
-        description: "Tipografi, boşluk, hız ve hareket detaylarını marka algısını güçlendirmek için kullanırız.",
+        title: "Ekranları birlikte inceliyoruz",
+        description: "Bir müşteri nasıl teklif isteyecek? Talebi ekibiniz nerede görecek? Bu adımları tasarım üzerinde birlikte değerlendiriyoruz.",
       },
       {
-        title: "Süreklilik",
-        description: "Teslim edilen işin yayından sonra da yönetilebilir ve geliştirilebilir kalmasını önemseriz.",
+        title: "Yayından sonrasını düşünüyoruz",
+        description: "Sık değişen içerikleri belirliyor, ekibinizin bunları nasıl güncelleyeceğini en baştan planlıyoruz.",
       },
     ],
   },
   en: {
     header: {
-      title: "We bring design",
-      gradientText: "and software together",
+      title: "One team for",
+      gradientText: "design and development.",
       description:
-        "Adakan Software is a design and software studio creating strategic websites, logo designs, and digital product interfaces for ambitious brands.",
+        "At Adakan Software, we start by learning how you work. Then we design and build the screens your customers and staff use, from the first enquiry to the final delivery.",
       primaryHref: "/en/contact",
       primaryLabel: "Start a Project",
       secondaryHref: "/en/projects",
@@ -124,16 +124,16 @@ const aboutPageContent: Record<Locale, AboutContent> = {
     },
     cards: [
       {
-        title: "Clarity",
-        description: "We simplify what the brand communicates and send the right signal in the first seconds.",
+        title: "We start by listening",
+        description: "We ask what customers call about most often and which tasks slow your team down. Those examples help us decide what to tackle first.",
       },
       {
-        title: "Craft",
-        description: "Typography, spacing, speed, and motion are used to strengthen brand perception.",
+        title: "We walk through the design together",
+        description: "How will a customer request a quote? Where will your team see it? We review each step with you before development.",
       },
       {
-        title: "Continuity",
-        description: "We care that the delivered work remains manageable and extensible after launch.",
+        title: "We plan for life after launch",
+        description: "We identify the content that changes most often and plan how your team will keep it up to date.",
       },
     ],
   },
@@ -237,10 +237,10 @@ const approachPageContent: Record<Locale, ApproachContent> = {
 const servicesPageContent: Record<Locale, ServicesContent> = {
   tr: {
     header: {
-      title: "Yazılım ve tasarım için",
-      gradientText: "net çözümler",
+      title: "Müşterileriniz için bir site,",
+      gradientText: "ekibiniz için yazılım.",
       description:
-        "Özel yazılım, kurumsal web sitesi, Next.js geliştirme, UI/UX ve logo tasarımını ayrı hedef ve çıktılarla ele alıyor; aynı büyüme amacında birleştiriyoruz.",
+        "Bir müşteri telefondan teklif istediğinde ekibiniz bu talebi nasıl takip ediyor? Web sitenizi, yönetim panelinizi ve aralarındaki bağlantıyı işinize göre tasarlıyoruz.",
       secondaryHref: "/projects",
       secondaryLabel: "Projeleri İncele",
     },
@@ -249,41 +249,41 @@ const servicesPageContent: Record<Locale, ServicesContent> = {
       {
         id: "web-design",
         title: "Web Tasarım",
-        outcome: "İlk izlenimi güçlendiren, hızlı ve satış odaklı web deneyimleri.",
+        outcome: "Ziyaretçileriniz hizmetlerinizi inceleyip telefondan kolayca teklif isteyebilsin.",
         items: ["Kurumsal web sitesi", "Landing page", "E-ticaret vitrinleri", "SEO uyumlu sayfa mimarisi"],
       },
       {
         id: "brand-identity",
         title: "Logo Tasarımı",
-        outcome: "Konsept, revizyon ve teslim dosyaları net olarak tanımlanmış logo tasarımı sunarız.",
+        outcome: "Logonuzu açık ve koyu zeminlerde, farklı boyutlarda deniyoruz. Teslim dosyalarını ve revizyon sayısını baştan belirliyoruz.",
         items: ["Logo konsepti", "Revizyon turları", "Açık/koyu versiyon", "SVG ve PNG teslimi"],
       },
       {
         id: "ui-ux",
         title: "UI/UX Tasarım",
-        outcome: "Ürün akışlarını sadeleştirir, kullanıcı kararlarını kolaylaştırırız.",
+        outcome: "Müşterinizin ilk ekrandan rezervasyon onayına kadar izlediği yolu kısaltıyoruz.",
         items: ["SaaS panel tasarımı", "Mobil uygulama arayüzleri", "Wireframe ve prototip", "Kullanıcı yolculuğu"],
       },
       {
         id: "software-development",
         title: "Özel Yazılım Geliştirme",
-        outcome: "İş süreçlerinize uyum sağlayan web uygulamaları, yönetim panelleri ve dijital ürünler geliştiririz.",
+        outcome: "Ekibiniz siparişleri, stok durumunu ve ödemeleri farklı tablolarda aramak yerine tek panelden izleyebilsin.",
         items: ["Web uygulaması", "Yönetim paneli", "API entegrasyonu", "İş akışı otomasyonu"],
       },
       {
         id: "frontend",
         title: "Frontend Geliştirme",
-        outcome: "Tasarımları performanslı ve sürdürülebilir Next.js arayüzlerine dönüştürürüz.",
+        outcome: "Onayladığınız tasarımları telefon, tablet ve bilgisayarda hızlı açılan Next.js sayfalarına dönüştürüyoruz.",
         items: ["Next.js geliştirme", "Responsive uygulama", "Animasyon sistemi", "Performans optimizasyonu"],
       },
     ],
   },
   en: {
     header: {
-      title: "Clear solutions",
-      gradientText: "for software and design",
+      title: "Websites for customers.",
+      gradientText: "Software for teams.",
       description:
-        "We connect custom software, corporate websites, Next.js development, UI/UX and logo design through clear goals, outputs and business impact.",
+        "When a customer requests a quote on their phone, what happens next? We design your website, your dashboard and the connection between them around how your team handles each enquiry.",
       primaryHref: "/en/contact",
       primaryLabel: "Start a Project",
       secondaryHref: "/en/projects",
@@ -294,31 +294,31 @@ const servicesPageContent: Record<Locale, ServicesContent> = {
       {
         id: "web-design",
         title: "Web Design",
-        outcome: "Fast, conversion-focused web experiences that strengthen the first impression.",
+        outcome: "Help visitors explore your services and request a quote from their phone.",
         items: ["Corporate websites", "Landing pages", "E-commerce storefronts", "SEO-friendly page architecture"],
       },
       {
         id: "brand-identity",
         title: "Logo Design",
-        outcome: "We offer logo design with clearly defined concepts, revision rounds and delivery files.",
+        outcome: "We check your logo at different sizes on light and dark backgrounds and agree on file formats and revisions up front.",
         items: ["Logo concept", "Revision rounds", "Light/dark versions", "SVG and PNG delivery"],
       },
       {
         id: "ui-ux",
         title: "UI/UX Design",
-        outcome: "We simplify product flows and make user decisions easier.",
+        outcome: "We shorten the path from the first screen to a confirmed booking.",
         items: ["SaaS dashboard design", "Mobile app interfaces", "Wireframes and prototypes", "User journeys"],
       },
       {
         id: "software-development",
         title: "Custom Software Development",
-        outcome: "We build web applications, admin dashboards and digital products shaped around your business processes.",
+        outcome: "Track orders, stock and payments in one dashboard instead of searching across spreadsheets.",
         items: ["Web applications", "Admin dashboards", "API integrations", "Workflow automation"],
       },
       {
         id: "frontend",
         title: "Frontend Development",
-        outcome: "We turn designs into performant and maintainable Next.js interfaces.",
+        outcome: "We turn approved designs into fast-loading Next.js pages for phones, tablets and desktops.",
         items: ["Next.js development", "Responsive implementation", "Motion systems", "Performance optimization"],
       },
     ],
@@ -328,12 +328,12 @@ const servicesPageContent: Record<Locale, ServicesContent> = {
 const projectsPageContent: Record<Locale, ProjectsContent> = {
   tr: {
     header: {
-      title: "Seçilmiş işler,",
-      gradientText: "ölçülebilir etki",
+      title: "Projelerimiz",
+      gradientText: "nasıl çalışıyor?",
       description:
-        "Her proje; marka anlatısı, kullanıcı deneyimi ve teknik uygulamanın aynı hedefe bağlandığı bir çalışma alanı olarak ele alındı.",
+        "Z Grup ve Salihoğulları için hazırladığımız sitelerde müşterilerin hizmetleri nasıl karşılaştırdığını, filoyu nasıl incelediğini ve teklif için firmaya nasıl ulaştığını görün.",
       primaryHref: "/contact",
-      primaryLabel: "Benzer Proje Başlat",
+      primaryLabel: "Benzer bir proje konuşalım",
       secondaryHref: "/services",
       secondaryLabel: "Hizmetleri Gör",
     },
@@ -344,12 +344,12 @@ const projectsPageContent: Record<Locale, ProjectsContent> = {
   },
   en: {
     header: {
-      title: "Selected work,",
-      gradientText: "measurable impact",
+      title: "Our work",
+      gradientText: "in action.",
       description:
-        "Each project connects brand storytelling, user experience, and technical execution around one clear objective.",
+        "Explore the websites we built for Z Grup and Salihoğulları. See how visitors compare services, browse equipment and get in touch for a quote.",
       primaryHref: "/en/contact",
-      primaryLabel: "Start a Similar Project",
+      primaryLabel: "Discuss a similar project",
       secondaryHref: "/en/services",
       secondaryLabel: "View Services",
     },
@@ -363,18 +363,18 @@ const projectsPageContent: Record<Locale, ProjectsContent> = {
 const contactPageContent: Record<Locale, ContactContent> = {
   tr: {
     header: {
-      title: "Projeni",
-      gradientText: "birlikte netleştirelim",
+      title: "Bize projenizi",
+      gradientText: "anlatın.",
       description:
-        "Yeni web siteniz, logo tasarımınız veya dijital ürününüz için hedefleri, kapsamı ve ilk teslim planını birlikte çıkaralım.",
-      primaryHref: getInquiryMailto(siteConfig.email, "tr"),
-      primaryLabel: "E-posta Gönder",
+        "Başlamak için birkaç cümle yeterli. Ne yapmak istediğinizi ve bugün sizi neyin zorladığını yazın. Kapsamı ve takvimi birlikte belirleyelim.",
+      primaryHref: "#contact-form",
+      primaryLabel: "Proje formuna geçin",
       secondaryHref: "/services",
       secondaryLabel: "Hizmetleri Gör",
     },
-    noteTitle: "Başlangıç için kısa not",
+    noteTitle: "Neler yazabilirsiniz?",
     noteDescription:
-      "Mail atarken proje türünü, varsa mevcut web sitenizi, hedeflediğiniz teslim tarihini ve beklentinizi yazmanız yeterli.",
+      "Varsa mevcut sitenizi ve hedeflediğiniz tarihi paylaşın. Henüz bir paket seçmediyseniz ihtiyacınızı kendi sözlerinizle anlatabilirsiniz.",
     tags: ["Web sitesi", "Logo tasarımı", "UI/UX", "Frontend geliştirme"],
     emailHref: getInquiryMailto(siteConfig.email, "tr"),
     emailLabel: siteConfig.email,
@@ -383,17 +383,17 @@ const contactPageContent: Record<Locale, ContactContent> = {
   },
   en: {
     header: {
-      title: "Let's clarify",
-      gradientText: "your project",
+      title: "Tell us about",
+      gradientText: "your project.",
       description:
-        "For your new website, logo design, or digital product, let's define goals, scope, and the first delivery plan together.",
-      primaryHref: getInquiryMailto(siteConfig.email, "en"),
-      primaryLabel: "Send Email",
+        "A few sentences are enough. Tell us what you want to do and what’s getting in the way. We’ll work out the scope and timeline together.",
+      primaryHref: "#contact-form",
+      primaryLabel: "Go to the project form",
       secondaryHref: "/en/services",
       secondaryLabel: "View Services",
     },
-    noteTitle: "A short note is enough to start",
-    noteDescription: "Include the project type, your current website if available, target timeline, and expectations.",
+    noteTitle: "What should I include?",
+    noteDescription: "Share your current site and target date if you have them. If you’re unsure which package fits, just describe what you need.",
     tags: ["Website", "Logo design", "UI/UX", "Frontend development"],
     emailHref: getInquiryMailto(siteConfig.email, "en"),
     emailLabel: siteConfig.email,
@@ -405,14 +405,14 @@ const contactPageContent: Record<Locale, ContactContent> = {
 const logoPageContent: Record<Locale, LogoContent> = {
   tr: {
     header: {
-      title: "Markanı tek bakışta",
-      gradientText: "tanınır hale getir",
+      title: "Logo tasarımı.",
+      gradientText: "Markana özel, kullanıma hazır.",
       description:
         "Logo tasarımı sunuyoruz. Konsept, revizyon ve teslim dosyaları seçilen pakete göre belirlenir; kurumsal kimlik çalışması dahil değildir.",
       primaryHref: "/contact",
       primaryLabel: "Logo Projesi Başlat",
-      secondaryHref: "/logo#logo-work",
-      secondaryLabel: "Örnekleri Gör",
+      secondaryHref: "/pricing/logo",
+      secondaryLabel: "Logo Paketlerini İncele",
     },
     sections: [
       {
@@ -434,14 +434,14 @@ const logoPageContent: Record<Locale, LogoContent> = {
   },
   en: {
     header: {
-      title: "Make your brand",
-      gradientText: "recognizable at a glance",
+      title: "Logo design.",
+      gradientText: "Made for your brand. Ready to use.",
       description:
         "We provide logo design. Concepts, revision rounds and delivery files depend on the selected package; corporate identity work is not included.",
       primaryHref: "/en/contact",
       primaryLabel: "Start a Logo Project",
-      secondaryHref: "/en/logo#logo-work",
-      secondaryLabel: "View Examples",
+      secondaryHref: "/en/pricing/logo",
+      secondaryLabel: "Explore Logo Packages",
     },
     sections: [
       {

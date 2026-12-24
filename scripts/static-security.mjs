@@ -35,7 +35,7 @@ export async function secureDocument(html, readAsset, { turnstile = false } = {}
     "default-src 'self'", "base-uri 'self'", "frame-ancestors 'none'", "form-action 'self' mailto:", "object-src 'none'",
     `script-src 'self' 'strict-dynamic' ${[...scripts].join(' ')}`, "script-src-attr 'none'",
     `style-src 'self' ${[...styles].join(' ')}`, "style-src-attr 'unsafe-inline'",
-    "img-src 'self' data: blob:", "font-src 'self' data:",
+    "img-src 'self' https: data: blob:", "font-src 'self' data:",
     `connect-src 'self'${turnstile ? ' https://challenges.cloudflare.com' : ''}`,
     `frame-src ${turnstile ? 'https://challenges.cloudflare.com' : "'none'"}`,
     "worker-src 'self' blob:", "manifest-src 'self'", 'upgrade-insecure-requests',

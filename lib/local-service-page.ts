@@ -28,6 +28,7 @@ const pages: Record<Locale, LocalSoftwarePage> = {
       { heading: "Doğru yazılım şirketini seçme kontrolü", paragraphs: ["Teklifleri yalnızca toplam fiyat üzerinden karşılaştırmak eksik kalır. Kapsam dışı maddeler, teslim ölçütleri, bakım sorumluluğu, servis hesaplarının mülkiyeti ve değişiklik süreci birlikte değerlendirilmelidir.", "İyi bir ekip belirsiz noktaları saklamaz; riskleri, bağımlılıkları ve alternatifleri açıklar. Proje başlamadan önce gerçek hedefi ve ilk sürüm sınırını birlikte netleştirmek uzun vadeli maliyeti azaltır."], bullets: ["Benzer problem çözme deneyimi", "Şeffaf kapsam ve takvim", "Güvenlik ve yedekleme yaklaşımı", "Yayın sonrası destek modeli"] },
     ],
     services: [
+      { title: "Logo tasarımı", description: "İşletmenize özel logo konsepti, revizyon turları ve SVG/PNG teslimi. Paket kapsamını ve örnek çalışmaları inceleyin.", href: "/logo" },
       { title: "Özel yazılım geliştirme", description: "Operasyon, yönetim paneli, API ve otomasyon ihtiyaçlarına göre geliştirilen sistemler.", href: "/services/software-development" },
       { title: "Web uygulaması", description: "SaaS, portal ve iş araçları için güvenli ve ölçeklenebilir web uygulamaları.", href: "/services/web-application-development" },
       { title: "Kurumsal web sitesi", description: "Markayı anlatan, hızlı, mobil uyumlu ve teknik SEO temeli güçlü web siteleri.", href: "/services/web-development" },
@@ -62,6 +63,7 @@ const pages: Record<Locale, LocalSoftwarePage> = {
       { heading: "How to assess a software company", paragraphs: ["Comparing proposals by total price alone hides important differences. Review exclusions, acceptance criteria, maintenance responsibilities, service account ownership and the change process together.", "A reliable team explains uncertainty, dependencies and alternatives. Defining the first release and its outcome before development reduces long-term cost."], bullets: ["Relevant problem-solving experience", "Transparent scope and schedule", "Security and backup approach", "Post-launch support model"] },
     ],
     services: [
+      { title: "Logo design", description: "Logo concepts, revision rounds and SVG/PNG files for your business. Explore package scopes and examples of our work.", href: "/logo" },
       { title: "Custom software development", description: "Systems shaped around operations, admin dashboards, APIs and automation.", href: "/services/software-development" },
       { title: "Web application development", description: "Secure and scalable SaaS products, portals and internal tools.", href: "/services/web-application-development" },
       { title: "Corporate websites", description: "Fast, responsive websites with clear messaging and a technical SEO foundation.", href: "/services/web-development" },

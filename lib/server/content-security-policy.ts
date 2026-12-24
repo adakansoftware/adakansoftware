@@ -18,7 +18,7 @@ export function buildContentSecurityPolicy(nonce: string, isProduction: boolean)
     "script-src-attr 'none'",
     `style-src 'self' 'nonce-${nonce}'`,
     "style-src-attr 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' https: data: blob:",
     "font-src 'self' data:",
     `connect-src 'self'${turnstileConfigured ? " https://challenges.cloudflare.com" : ""}${analyticsConfigured ? " https://cloudflareinsights.com" : ""}`,
     `frame-src ${turnstileConfigured ? "https://challenges.cloudflare.com" : "'none'"}`,

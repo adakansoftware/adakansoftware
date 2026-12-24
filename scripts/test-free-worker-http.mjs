@@ -1,12 +1,15 @@
 /* global process, console, fetch, URL */
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
+import { loadTypescript } from '../lib/test-support/load-typescript.mjs'
+const { publicRoutes, buildSitemapEntries } = loadTypescript()('lib/public-routes.ts')
 const origin = process.env.SMOKE_BASE_URL ?? 'http://127.0.0.1:8791'
 const sitemapResponse = await fetch(origin + '/sitemap.xml')
 assert.equal(sitemapResponse.status, 200)
 const sitemap = await sitemapResponse.text()
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]))
-assert.equal(urls.length, 60)
+const expectedPaths = buildSitemapEntries(publicRoutes, 'https://adakansoftware.com').map(entry => new URL(entry.url).pathname).sort()
+assert.deepEqual(urls.map(url => url.pathname).sort(), expectedPaths)
 for (const url of urls) {
   const response = await fetch(origin + url.pathname)
   assert.equal(response.status, 200, url.pathname)

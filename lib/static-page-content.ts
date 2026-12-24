@@ -3,16 +3,16 @@ import { siteConfig } from "@/lib/site-config"
 
 export const blogPageContent = {
   tr: {
-    title: "Yazılımı daha doğru",
-    gradientText: "planlamak için rehberler",
-    description: "Özel yazılım, web uygulamaları, kurumsal web siteleri, Next.js, SEO ve performans kararlarını açık biçimde anlatan uygulamalı rehberler.",
+    title: "Tasarım ve yazılım için",
+    gradientText: "karar rehberleri",
+    description: "Logo seçimi ve teslim dosyalarından özel yazılım, kurumsal web sitesi, Next.js, SEO ve performansa kadar açık ve uygulamalı rehberler.",
     secondaryHref: "/services",
     secondaryLabel: "Hizmetleri Gör",
   },
   en: {
     title: "Practical guides for",
-    gradientText: "better software decisions",
-    description: "Clear guides to custom software, web applications, corporate websites, Next.js, SEO and performance decisions.",
+    gradientText: "design and software decisions",
+    description: "Clear guides to logo selection and delivery files, custom software, corporate websites, Next.js, SEO and performance decisions.",
     primaryHref: "/en/contact",
     primaryLabel: "Contact Us",
     secondaryHref: "/en/services",

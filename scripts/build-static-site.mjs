@@ -6,6 +6,8 @@ import { spawnSync } from 'node:child_process'
 import { getBuildContentSnapshot } from './public-content-snapshot.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const routeGeneration = spawnSync(process.execPath, ['scripts/generate-route-data.mjs'], { cwd: root, stdio: 'inherit' })
+if (routeGeneration.status !== 0) process.exit(routeGeneration.status ?? 1)
 const staging = resolve(root, '.static-build')
 const assets = resolve(root, '.free-worker/assets')
 const snapshot = await getBuildContentSnapshot(root, process.argv.includes('--fixtures'))

@@ -30,7 +30,7 @@ try {
     await new Promise(resolve => setTimeout(resolve, 500))
   }
   if (!ready) throw new Error(`Worker did not become ready: ${logs}`)
-  for (const script of ['scripts/test-free-worker-http.mjs', ...(process.argv.includes('--browser') ? ['scripts/test-free-worker-browser.mjs'] : [])]) {
+  for (const script of ['scripts/test-free-worker-http.mjs', ...(process.argv.includes('--browser') ? ['scripts/test-free-worker-browser.mjs', 'scripts/test-logo-seo-browser.mjs', 'scripts/test-visitor-flow-browser.mjs'] : [])]) {
     const result = spawnSync(process.execPath, [script], { stdio: 'inherit', env: { ...process.env, SMOKE_BASE_URL: origin }, windowsHide: true })
     if (result.status !== 0) throw new Error(`${script} failed`)
   }

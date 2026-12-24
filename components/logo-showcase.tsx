@@ -12,8 +12,7 @@ export function LogoShowcase({ locale, works: managedWorks }: { locale: Locale; 
       <div className="section-frame px-5 py-8 sm:px-7 lg:px-10 lg:py-10">
         <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="section-kicker">{locale === "tr" ? "Seçilmiş çalışmalar" : "Selected work"}</p>
-            <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">
+            <h2 className="text-3xl font-bold tracking-tight md:text-5xl">
               {locale === "tr" ? "İşareti gerçek kullanımda gör" : "See the mark in use"}
             </h2>
           </div>
