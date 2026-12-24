@@ -31,6 +31,8 @@ async function cleanup() {
 }
 try {
   await runPg('initdb', ['-D', dataDirectory, '-U', 'backup_verifier', '--auth=scram-sha-256', '--pwfile', passwordFile, '--encoding=UTF8', '--locale=C'], environment)
+  // This temporary cluster accepts loopback TCP only, including on Linux CI runners.
+  await writeFile(join(dataDirectory, 'postgresql.auto.conf'), "\nunix_socket_directories = ''\n", { flag: 'a' })
   await runPg('pg_ctl', ['-D', dataDirectory, '-l', join(temporary, 'server.log'), '-o', `-h 127.0.0.1 -p ${port}`, '-w', 'start'], environment)
   started = true
   await runPg('createdb', ['--no-password', 'restore_verification'], environment)

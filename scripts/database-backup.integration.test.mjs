@@ -27,6 +27,8 @@ test('encrypted PostgreSQL dump restores into an isolated cluster with fixture r
   try {
     await writeFile(passwordFile, password, { flag: 'wx', mode: 0o600 })
     await runPg('initdb', ['-D', directory, '-U', 'backup_test', '--auth=scram-sha-256', '--pwfile', passwordFile, '--encoding=UTF8', '--locale=C'], environment)
+    // The fixture uses loopback TCP only. Do not depend on a writable system socket directory.
+    await writeFile(join(directory, 'postgresql.auto.conf'), "\nunix_socket_directories = ''\n", { flag: 'a' })
     await runPg('pg_ctl', ['-D', directory, '-l', join(temporary, 'server.log'), '-o', `-h 127.0.0.1 -p ${port}`, '-w', 'start'], environment)
     started = true
     await runPg('psql', ['-X', '--no-password', '--set=ON_ERROR_STOP=1'], environment, await readFile('neon/schema.sql'))
