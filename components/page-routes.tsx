@@ -66,7 +66,7 @@ export function AboutPageContent({ locale }: { locale: Locale }) {
         <AboutCards cards={content.cards} />
         <div className="section-shell mt-12">
           <h2 className="text-2xl font-bold">{locale === "tr" ? "Çalışmaları ve teslim kapsamını inceleyin" : "Review the work and delivery scope"}</h2>
-          <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{locale === "tr" ? "Z Grup İnşaat ve Salihoğulları Hafriyat için yayımlanan proje incelemelerinde arayüz kararlarını, teslim edilen işleri ve canlı siteleri görebilirsiniz. Projenizin kapsamını doğrudan bizimle görüşebilirsiniz." : "The Z Grup and Salihoğulları case studies show interface decisions, delivered work and links to the live websites. Contact us directly to discuss your project scope."}</p>
+          <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">{locale === "tr" ? "İnci Kuyumculuk, Z Grup İnşaat ve Salihoğulları Hafriyat için yayımlanan proje incelemelerinde arayüz kararlarını, teslim edilen işleri ve canlı siteleri görebilirsiniz. Projenizin kapsamını doğrudan bizimle görüşebilirsiniz." : "The İnci Kuyumculuk, Z Grup and Salihoğulları case studies show interface decisions, delivered work and links to the live websites. Contact us directly to discuss your project scope."}</p>
           <div className="mt-5 flex flex-wrap gap-6">
             <Link className="studio-link" href={withLocale("/projects", locale)}>{locale === "tr" ? "Proje incelemeleri" : "Case studies"}</Link>
             <Link className="studio-link" href={withLocale("/contact", locale)}>{locale === "tr" ? "Projenizi görüşün" : "Discuss your project"}</Link>

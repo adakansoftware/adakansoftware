@@ -331,7 +331,7 @@ const projectsPageContent: Record<Locale, ProjectsContent> = {
       title: "Projelerimiz",
       gradientText: "nasıl çalışıyor?",
       description:
-        "Z Grup ve Salihoğulları için hazırladığımız sitelerde müşterilerin hizmetleri nasıl karşılaştırdığını, filoyu nasıl incelediğini ve teklif için firmaya nasıl ulaştığını görün.",
+        "İnci Kuyumculuk’un dijital vitrininden Z Grup ve Salihoğulları’nın hizmet sayfalarına kadar, müşterilerin aradıkları ürüne veya hizmete nasıl ulaştığını inceleyin.",
       primaryHref: "/contact",
       primaryLabel: "Benzer bir proje konuşalım",
       secondaryHref: "/services",
@@ -347,7 +347,7 @@ const projectsPageContent: Record<Locale, ProjectsContent> = {
       title: "Our work",
       gradientText: "in action.",
       description:
-        "Explore the websites we built for Z Grup and Salihoğulları. See how visitors compare services, browse equipment and get in touch for a quote.",
+        "Explore how customers browse jewellery at İnci Kuyumculuk, compare services at Z Grup and find equipment at Salihoğulları.",
       primaryHref: "/en/contact",
       primaryLabel: "Discuss a similar project",
       secondaryHref: "/en/services",

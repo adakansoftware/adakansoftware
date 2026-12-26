@@ -86,8 +86,11 @@ const getCachedManagedLogoWorks = unstable_cache(readManagedLogoWorks, ["managed
   tags: [getManagedContentCacheTag("logo_works")],
 })
 
-export function getManagedProjects(locale: Locale) {
-  return getCachedManagedProjects(locale)
+export async function getManagedProjects(locale: Locale) {
+  const projects = await getCachedManagedProjects(locale)
+  const featured = getProjects(locale).find(project => project.liveUrl === "https://incikuyumculukvan.com")
+  if (!featured || projects.some(project => project.href === featured.href || project.title.trim().toLocaleLowerCase("tr") === featured.title.toLocaleLowerCase("tr"))) return projects
+  return [featured, ...projects]
 }
 
 export function getManagedLogoWorks(locale: Locale) {

@@ -95,6 +95,16 @@ export const servicesByLocale = {
 export const projectsByLocale = {
   tr: [
     {
+      title: "İnci Kuyumculuk",
+      href: "/projects/inci-kuyumculuk",
+      liveUrl: "https://incikuyumculukvan.com",
+      category: "Kuyumculuk ve ürün kataloğu",
+      year: "2026",
+      description: "İnci Kuyumculuk’un Van’daki mağazasını dijital bir vitrine taşıdık. Ziyaretçiler koleksiyonları inceleyip beğendikleri parçanın referansıyla mağazaya ulaşabiliyor.",
+      color: "#b98c4b",
+      coverImage: "/projects/optimized/inci-kuyumculuk.webp"
+    },
+    {
       title: "Z Grup İnşaat",
       href: "/projects/z-grup-insaat",
       liveUrl: "https://zgrupinsaat.com",
@@ -116,6 +126,16 @@ export const projectsByLocale = {
     },
   ],
   en: [
+    {
+      title: "İnci Kuyumculuk",
+      href: "/projects/inci-jewellery",
+      liveUrl: "https://incikuyumculukvan.com",
+      category: "Jewellery catalogue",
+      year: "2026",
+      description: "We built an online storefront for İnci Kuyumculuk in Van. Visitors can browse collections and share a product reference with the shop before visiting.",
+      color: "#b98c4b",
+      coverImage: "/projects/optimized/inci-kuyumculuk.webp"
+    },
     {
       title: "Z Grup İnşaat",
       href: "/projects/z-group-construction",

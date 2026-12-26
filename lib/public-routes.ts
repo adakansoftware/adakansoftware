@@ -31,7 +31,7 @@ const caseStudyPublicRoutes = getCaseStudyPaths().map((study) => ({
   metadataKey: "projects" as const,
   llms: true,
   lastModified: study.lastModified,
-  images: [study.key === "z-grup-insaat" ? "/projects/optimized/z-grup-insaat-cover.webp" : "/projects/optimized/sallihogullari-hafriyat-cover.webp"],
+  images: [study.key === "inci-kuyumculuk" ? "/projects/optimized/inci-kuyumculuk.webp" : study.key === "z-grup-insaat" ? "/projects/optimized/z-grup-insaat-cover.webp" : "/projects/optimized/sallihogullari-hafriyat-cover.webp"],
 }))
 
 export const publicRoutes = [
@@ -49,7 +49,7 @@ export const publicRoutes = [
   { path: "/privacy", metadataKey: "privacy", llms: false, lastModified: "2026-09-30" },
   { path: "/pricing", metadataKey: "pricing", llms: true, lastModified: "2026-11-28" },
   ...([{ id: "logo", metadataKey: "pricingLogo" }, { id: "web", metadataKey: "pricingWeb" }, { id: "yazilim", metadataKey: "pricingSoftware" }] as const).map(category => ({ path: `/pricing/${category.id}`, metadataKey: category.metadataKey, llms: true, lastModified: "2026-11-28" })),
-  { path: "/projects", metadataKey: "projects", llms: true, lastModified: "2026-12-18", images: ["/projects/optimized/tobilnet-logo.webp", "/projects/optimized/z-grup-insaat-cover.webp", "/projects/optimized/sallihogullari-hafriyat-cover.webp", "/projects/optimized/z-grup-logo.webp", "/projects/optimized/salihogullari-hafriyat-logo.webp", "/projects/optimized/adakan-hafriyat-insaat-logo.webp", "/projects/optimized/adakan-software-logo.webp"] },
+  { path: "/projects", metadataKey: "projects", llms: true, lastModified: "2026-12-18", images: ["/projects/optimized/inci-kuyumculuk.webp", "/projects/optimized/tobilnet-logo.webp", "/projects/optimized/z-grup-insaat-cover.webp", "/projects/optimized/sallihogullari-hafriyat-cover.webp", "/projects/optimized/z-grup-logo.webp", "/projects/optimized/salihogullari-hafriyat-logo.webp", "/projects/optimized/adakan-hafriyat-insaat-logo.webp", "/projects/optimized/adakan-software-logo.webp"] },
   ...caseStudyPublicRoutes,
   { path: "/services", metadataKey: "services", llms: true, lastModified: "2026-11-27" },
   { path: "/services/software-development", metadataKey: "services", llms: true, lastModified: "2026-11-18" },

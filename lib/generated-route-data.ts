@@ -199,6 +199,15 @@ export const generatedRoutes = [
     }
   },
   {
+    "tr": "/projects/inci-kuyumculuk",
+    "en": "/projects/inci-jewellery",
+    "key": "projects--inci-kuyumculuk",
+    "titles": {
+      "tr": "İnci Kuyumculuk Van web sitesi ve ürün kataloğu",
+      "en": "İnci Kuyumculuk jewellery website and catalogue"
+    }
+  },
+  {
     "tr": "/projects/z-grup-insaat",
     "en": "/projects/z-group-construction",
     "key": "projects--z-grup-insaat",

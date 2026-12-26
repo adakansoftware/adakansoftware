@@ -1,6 +1,6 @@
 import type { Locale } from "./i18n.ts"
 
-export const caseStudyKeys = ["z-grup-insaat", "salihogullari-hafriyat"] as const
+export const caseStudyKeys = ["inci-kuyumculuk", "z-grup-insaat", "salihogullari-hafriyat"] as const
 export type CaseStudyKey = (typeof caseStudyKeys)[number]
 
 type CaseStudy = {
@@ -14,7 +14,7 @@ type CaseStudy = {
   sector: string
   liveUrl: string
   coverImage: string
-  logoImage: string
+  logoImage?: string
   deliverables: string[]
   sections: Array<{ heading: string; paragraphs: string[]; bullets?: string[] }>
   faqs: Array<{ question: string; answer: string }>
@@ -23,6 +23,128 @@ type CaseStudy = {
 const lastModified = "2026-09-25"
 
 const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
+  "inci-kuyumculuk": {
+    tr: {
+      key: "inci-kuyumculuk",
+      title: "İnci Kuyumculuk",
+      year: "2026",
+      liveUrl: "https://incikuyumculukvan.com",
+      coverImage: "/projects/optimized/inci-kuyumculuk.webp",
+      slug: "inci-kuyumculuk",
+      eyebrow: "Van · Kuyumculuk",
+      sector: "Kuyumculuk",
+      summary: "İnci Kuyumculuk’un Van’daki mağazasını dijital bir vitrine taşıdık. Ziyaretçiler koleksiyonları inceleyip beğendikleri parçanın referansıyla mağazaya ulaşabiliyor.",
+      seo: {
+        title: "İnci Kuyumculuk Van web sitesi ve ürün kataloğu",
+        description: "İnci Kuyumculuk için hazırladığımız dijital vitrini, takı koleksiyonlarını ve ürün incelemesinden mağaza ziyaretine uzanan yolu keşfedin.",
+        keywords: [
+          "İnci Kuyumculuk",
+          "Van kuyumcu web sitesi",
+          "takı kataloğu"
+        ]
+      },
+      deliverables: [
+        "Mobil uyumlu dijital vitrin",
+        "Koleksiyon ve ürün sayfaları",
+        "Altın fiyatları ekranı",
+        "Mağaza bilgileri ve yol tarifi"
+      ],
+      sections: [
+        {
+          heading: "Vitrinde tek parça",
+          paragraphs: [
+            "Açılışta tek bir kolyeye yer verdik. Koyu bordo fon, altının dokusunu ve işçiliğini öne çıkarırken koleksiyon bağlantısı ziyaretçiyi kataloğa götürüyor."
+          ]
+        },
+        {
+          heading: "Aradığı modele ulaşmak",
+          paragraphs: [
+            "Alyans bakan bir çiftle bilezik arayan bir müşterinin mağazaya geliş sebebi farklı. Ürünleri koleksiyonlara ayırdık ve belirli bir model arayanlar için aramayı üst menüye yerleştirdik."
+          ]
+        },
+        {
+          heading: "Ekrandan İpekyolu’ndaki mağazaya",
+          paragraphs: [
+            "Müşteri bir parçayı yakından görmek istediğinde ürün referansını mağazayla paylaşabiliyor. Ziyaretini planlamak için adres ve yol tarifine aynı siteden ulaşabiliyor."
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "Hangi ürünler incelenebilir?",
+          answer: "Katalogda altın bilezik, kolye, alyans ve pırlanta yüzük gibi takılar yer alıyor."
+        },
+        {
+          question: "Bir model hakkında nasıl bilgi alınır?",
+          answer: "Ürün sayfasındaki referans numarasını mağazaya ileterek ilgili parçanın ölçü ve stok durumunu sorabilirsiniz."
+        },
+        {
+          question: "Mağazaya nasıl gidilir?",
+          answer: "Sitedeki yol tarifi bağlantısı Van’ın İpekyolu ilçesindeki mağazayı haritada açıyor."
+        }
+      ]
+    },
+    en: {
+      key: "inci-kuyumculuk",
+      title: "İnci Kuyumculuk",
+      year: "2026",
+      liveUrl: "https://incikuyumculukvan.com",
+      coverImage: "/projects/optimized/inci-kuyumculuk.webp",
+      slug: "inci-jewellery",
+      eyebrow: "Van · Jewellery",
+      sector: "Jewellery",
+      summary: "We built an online storefront for İnci Kuyumculuk in Van. Visitors can browse collections and share a product reference with the shop before visiting.",
+      seo: {
+        title: "İnci Kuyumculuk jewellery website and catalogue",
+        description: "Explore the storefront we built for İnci Kuyumculuk in Van, from browsing jewellery collections to planning a shop visit.",
+        keywords: [
+          "İnci Kuyumculuk",
+          "jewellery website",
+          "product catalogue"
+        ]
+      },
+      deliverables: [
+        "Mobile storefront",
+        "Collection and product pages",
+        "Gold price display",
+        "Shop details and directions"
+      ],
+      sections: [
+        {
+          heading: "One piece in focus",
+          paragraphs: [
+            "A single necklace fills the opening screen. Deep burgundy velvet brings out the detail of the gold, with a direct link to the collections."
+          ]
+        },
+        {
+          heading: "Finding the right piece",
+          paragraphs: [
+            "A couple looking for wedding bands and a visitor browsing bangles have different starting points. Collections give each a way in, while search helps visitors looking for a particular design."
+          ]
+        },
+        {
+          heading: "From browsing to a shop visit",
+          paragraphs: [
+            "Visitors can share the reference of a piece with the shop before travelling. The site also provides directions to the boutique in İpekyolu, Van."
+          ]
+        }
+      ],
+      faqs: [
+        {
+          question: "What does the catalogue include?",
+          answer: "Visitors can explore gold bangles, necklaces, wedding bands and diamond rings."
+        },
+        {
+          question: "How can visitors ask about a piece?",
+          answer: "They can share the reference on the product page with the shop to ask about sizing or availability."
+        },
+        {
+          question: "Where can visitors find directions?",
+          answer: "The directions link opens the location of the shop in İpekyolu, Van on a map."
+        }
+      ]
+    }
+  },
   "z-grup-insaat": {
     tr: {
       key: "z-grup-insaat", slug: "z-grup-insaat", title: "Z Grup İnşaat web sitesi", eyebrow: "Proje incelemesi · İnşaat ve hafriyat",
@@ -100,4 +222,4 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
 export function getCaseStudy(key: CaseStudyKey, locale: Locale) { return studies[key][locale] }
 export function isCaseStudySlug(slug: string, locale: Locale): boolean { return caseStudyKeys.some(key => studies[key][locale].slug === slug) }
 export function getCaseStudyBySlug(slug: string, locale: Locale) { const key = caseStudyKeys.find(item => studies[item][locale].slug === slug); return key ? studies[key][locale] : undefined }
-export function getCaseStudyPaths() { return caseStudyKeys.map(key => ({ key, tr: `/projects/${studies[key].tr.slug}`, en: `/projects/${studies[key].en.slug}`, lastModified })) }
+export function getCaseStudyPaths() { return caseStudyKeys.map(key => ({ key, tr: `/projects/${studies[key].tr.slug}`, en: `/projects/${studies[key].en.slug}`, lastModified: key === "inci-kuyumculuk" ? "2026-12-27" : lastModified })) }
