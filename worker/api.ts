@@ -1,3 +1,4 @@
+import * as google from "../app/api/admin/google/route"
 import * as contact from "../app/api/contact/route"
 import * as contactState from "../app/api/contact/state/route"
 import * as replay from "../app/api/contact/replay/route"
@@ -18,6 +19,7 @@ const routes = new Map<string, Route>([
   ["/api/contact/replay", replay],
   ["/api/contact/replay/cron", replayCron],
   ["/api/health", health],
+  ["/api/admin/google", google],
   ["/api/admin/login", login],
   ["/api/admin/logout", logout],
   ["/api/admin/session", session],

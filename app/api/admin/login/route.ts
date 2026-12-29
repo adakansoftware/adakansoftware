@@ -2,8 +2,7 @@ import { cookies } from "next/headers"
 import { adminCookie, adminSessionMaxAgeSeconds, cookieName, isAdmin } from "@/lib/admin-auth"
 import { adminFactors, beginEnrollment } from "@/lib/admin-totp"
 import { getNeonSql } from "@/lib/neon"
-import { matchesAdminCredentials } from "@/lib/admin-login-credentials"
-import { hasAdminLoginConfiguration } from "@/lib/admin-login-config"
+import { digest, flowCookie, googleConfig, googleOptions, readTicket, ticket } from "@/lib/admin-google"
 import { getAdminSessionMutationRequestError, readAdminLoginCredentials } from "@/lib/admin-session-request"
 import { getTrustedClientIp } from "@/lib/server/client-ip"
 import { logServerEvent } from "@/lib/server/logger"
@@ -48,39 +47,27 @@ async function login(request: Request, requestId: string, stage: (name: string) 
   const now = Date.now()
 
   const credentials = await readAdminLoginCredentials(request)
-  const rateLimitEmail = credentials.ok ? credentials.email : ""
+  if (!credentials.ok) return jsonResponse({ ok: false }, { status: credentials.status, requestId })
+  const { email } = googleConfig()
+  const jar = await cookies()
+  const session = jar.get(cookieName)?.value
+  stage("verify")
+  try {
+    const binding = await readTicket(jar.get(flowCookie)?.value ?? "", credentials.setup ? "setup" : "login")
+    if (credentials.setup && (!session || binding !== digest(session))) throw new Error()
+  } catch {
+    return jsonResponse({ ok: false, restart: true }, { status: 401, requestId })
+  }
   stage("limit")
-  if (await consumeAdminLoginAttempt(clientIp, now, rateLimitEmail)) {
+  if (await consumeAdminLoginAttempt(clientIp, now, email)) {
     return jsonResponse({ ok: false }, { status: 429, requestId })
   }
-
-  if (!hasAdminLoginConfiguration({
-    email: process.env.ADMIN_EMAIL,
-    passwordHash: process.env.ADMIN_PASSWORD_HASH,
-    sessionSecret: process.env.ADMIN_SESSION_SECRET,
-  })) {
-    return jsonResponse({ ok: false }, { status: 503, requestId })
-  }
-
-  if (!credentials.ok) {
-    return jsonResponse({ ok: false }, { status: credentials.status, requestId })
-  }
-  const { email, password } = credentials
-  stage("verify")
-  if (!await matchesAdminCredentials(email, password, {
-    email: process.env.ADMIN_EMAIL,
-    passwordHash: process.env.ADMIN_PASSWORD_HASH,
-  })) {
-    return jsonResponse({ ok: false }, { status: 401, requestId })
-  }
-
   stage("factor-read")
   const sql = getNeonSql()
   const factors = adminFactors((query, params) => sql.query(query, params))
   const current = await factors.current()
   if (credentials.setup) {
     stage("enroll")
-    const session = (await cookies()).get(cookieName)?.value
     if (!session || current || !(await isAdmin())) return jsonResponse({ ok: false }, { status: 403, requestId })
     if (!credentials.enrollment) {
       return jsonResponse(await beginEnrollment(email, session, Date.now()), { requestId })
@@ -104,6 +91,7 @@ async function login(request: Request, requestId: string, stage: (name: string) 
   stage("store")
   const cookie = await adminCookie(current?.id ?? null)
   stage("response")
+  response.cookies.set(flowCookie, await ticket("setup", digest(cookie)), googleOptions)
   response.cookies.set(cookieName, cookie, { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/", maxAge: adminSessionMaxAgeSeconds })
   return response
 }

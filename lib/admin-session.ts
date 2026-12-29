@@ -1,7 +1,8 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto"
 
 function signature(value: string, secret: string) {
-  return createHmac("sha256", secret).update(value).digest("hex")
+  // Sessions from the retired password login must not survive the Google cutover.
+  return createHmac("sha256", secret).update("adakan/google-session/v1:").update(value).digest("hex")
 }
 
 export function createAdminSession(email: string, secret: string, expiresAt: number) {

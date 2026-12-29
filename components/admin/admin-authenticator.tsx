@@ -32,16 +32,16 @@ export function AdminAuthenticator() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           setup: true,
-          email: account.email,
-          password: data.get("password"),
           enrollment: pending?.enrollment,
           code: data.get("code") ?? "",
         }),
       })
       if (response.status === 429)
         return setError("Deneme sınırına ulaştınız. Lütfen daha sonra tekrar deneyin.")
-      if (response.status === 401)
-        return setError("Şifreyi ve kodu kontrol edin. 10 dakika geçtiyse kurulumu yeniden başlatın.")
+      if (response.status === 401) {
+        const result = await response.json()
+        return setError(result.restart ? "Çıkış yapıp Google ile yeniden giriş yapın." : "Kodu kontrol edin veya kurulumu yeniden başlatın.")
+      }
       if (!response.ok) throw new Error()
       const result = await response.json()
       if (pending && result.ok) {
@@ -62,16 +62,7 @@ export function AdminAuthenticator() {
     <details className="mb-6 rounded-xl border p-5">
       <summary className="cursor-pointer font-semibold">Google Authenticator kurulumu</summary>
       <form onSubmit={submit} className="mt-4 grid max-w-lg gap-4 text-sm">
-        <label>
-          Mevcut yönetici şifreniz
-          <input
-            className="mt-2 block w-full rounded border bg-transparent p-3"
-            name="password"
-            type="password"
-            required
-            autoComplete="current-password"
-          />
-        </label>
+        <p>Kurulum için son 10 dakika içinde Google ile giriş yapmış olmanız gerekir.</p>
         {pending && (
           <>
             <p>
@@ -85,7 +76,7 @@ export function AdminAuthenticator() {
               title="Google Authenticator kurulum kodu"
             />
             <p>
-              Bu tek kullanımlık kurtarma kodlarını güvenli bir yerde saklayın. Her biri şifrenizle birlikte
+              Bu tek kullanımlık kurtarma kodlarını güvenli bir yerde saklayın. Her biri Google girişinden sonra
               bir kez kullanılabilir. Tekrar gösterilmezler.
             </p>
             <div className="grid gap-1 font-mono">
