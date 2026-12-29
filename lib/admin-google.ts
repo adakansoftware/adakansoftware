@@ -20,7 +20,7 @@ export async function verifyIdentity(token: string, nonce: string, resolver: JWT
   const { id, email } = googleConfig()
   const { payload } = await jwtVerify(token, resolver, {
     issuer: ["https://accounts.google.com", "accounts.google.com"], audience: id,
-    algorithms: ["RS256"], requiredClaims: ["exp", "iat", "sub"], maxTokenAge: "5m",
+    algorithms: ["RS256"], requiredClaims: ["exp", "iat", "sub"], maxTokenAge: "5m", clockTolerance: 10,
   })
   return Boolean(payload.sub && payload.nonce === nonce && payload.email_verified === true &&
     payload.email === email && payload.aud === id && (!payload.azp || payload.azp === id))
