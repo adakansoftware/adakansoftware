@@ -3,7 +3,7 @@ import type { Locale } from "./i18n.ts"
 export const vanServiceContent = {
   tr: {
     path: "/van-yazilim-firmasi",
-    seo: { title: "Van Yazılım Hizmetleri ve Web Tasarım", description: "Van’daki işletmeler için web tasarım, özel yazılım ve CRM geliştiriyoruz. İstanbul merkezli ekibimizle teklif, sipariş ve müşteri takibini planlayın.", keywords: ["Van yazılım şirketi", "Van yazılım firması", "Van yazılımcı", "Van web tasarım", "Van özel yazılım"] },
+    seo: { title: "Van Yazılım Hizmetleri ve Web Tasarım", description: "Van’da web tasarım ve özel yazılım hizmeti arayan işletmeler için kurumsal web sitesi ve CRM geliştiriyoruz. İstanbul merkezli ekibimizle uzaktan çalışın.", keywords: ["Van yazılım şirketi", "Van yazılım firması", "Van yazılımcı", "Van web tasarım", "Van özel yazılım"] },
     title: "Van yazılım hizmetleri",
     accent: "özel yazılım ve web tasarım",
     description: "Adakan Software, Van'daki işletmelere özel yazılım, web sitesi ve iş otomasyonu geliştirir. İstanbul merkezli ekibimizle müşteri takibi, teklif ve sipariş süreçlerinizi uzaktan planlayıp hayata geçirin.",

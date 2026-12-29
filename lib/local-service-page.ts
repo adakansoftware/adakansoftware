@@ -17,7 +17,7 @@ type LocalSoftwarePage = {
 const pages: Record<Locale, LocalSoftwarePage> = {
   tr: {
     path: "/istanbul-yazilim-sirketi",
-    seo: { title: "İstanbul Web Yazılım ve Özel Yazılım Hizmetleri", description: "İstanbul’daki ekibimiz kurumsal web siteleri, yönetim panelleri ve API entegrasyonları geliştiriyor. Proje örneklerini ve teklif sürecini inceleyin.", keywords: ["İstanbul yazılım şirketi", "İstanbul yazılım firması", "özel yazılım İstanbul", "İstanbul web tasarım", "web uygulaması geliştirme", "Next.js ajansı"] },
+    seo: { title: "İstanbul Web Yazılım ve Uygulama Geliştirme", description: "İstanbul merkezli yazılım şirketimiz kurumsal web tasarım, web uygulaması geliştirme ve API entegrasyonu hizmetleri sunuyor. Proje örneklerini inceleyin.", keywords: ["İstanbul yazılım şirketi", "İstanbul yazılım firması", "özel yazılım İstanbul", "İstanbul web tasarım", "web uygulaması geliştirme", "Next.js ajansı"] },
     title: "İstanbul'da işinize göre",
     accent: "yazılım ve web çözümleri",
     description: "Adakan Software, İstanbul merkezli işletmeler ve uzaktan çalışan ekipler için özel yazılım, web uygulaması ve kurumsal web sitesi tasarlayıp geliştirir.",

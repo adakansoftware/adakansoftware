@@ -8,8 +8,8 @@ export const logoDesignGuide = {
     title: "Logo tasarımı nasıl seçilir? Kapsam, revizyon ve teslim rehberi",
     excerpt: "Logo tekliflerini yalnızca fiyatla karşılaştırmayın. İşletmeniz için doğru briefi hazırlayın; konsept sayısı, revizyon, vektörel dosya ve kullanım varyasyonlarını birlikte değerlendirin.",
     seo: {
-      title: "Logo Tasarımı Seçimi ve Teslim Rehberi",
-      description: "Logo tasarımı alırken nelere bakılır? Brief, konsept, revizyon, SVG/PNG teslimi ve paket karşılaştırması için işletmelere yönelik karar rehberi.",
+      title: "Logo Yaptırırken Hangi Dosyaları Almalısınız?",
+      description: "Logo tasarımında brief nasıl hazırlanır? Konsept ve revizyon farkını, vektörel SVG ile PNG dosyalarının nerede kullanılacağını öğrenin.",
       keywords: ["logo tasarımı", "logo tasarım süreci", "vektörel logo", "logo teslim dosyaları"],
     },
     readingTime: "5 dakika",

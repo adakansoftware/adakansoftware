@@ -32,7 +32,7 @@ export const generatedRoutes = [
     "en": "/blog",
     "key": "blog",
     "titles": {
-      "tr": "Logo Tasarımı, Yazılım ve Web Rehberleri",
+      "tr": "Web Sitesi ve Yazılım Satın Alma Rehberleri",
       "en": "Logo Design, Software and Web Guides"
     }
   },
@@ -41,7 +41,7 @@ export const generatedRoutes = [
     "en": "/blog/logo-design-selection-and-delivery-guide",
     "key": "logo-guide",
     "titles": {
-      "tr": "Logo Tasarımı Seçimi ve Teslim Rehberi",
+      "tr": "Logo Yaptırırken Hangi Dosyaları Almalısınız?",
       "en": "Logo Design Selection and Delivery Guide"
     }
   },
@@ -50,7 +50,7 @@ export const generatedRoutes = [
     "en": "/blog/custom-software-development-guide",
     "key": "blog--ozel-yazilim-gelistirme-rehberi",
     "titles": {
-      "tr": "Özel Yazılım Geliştirme Rehberi",
+      "tr": "Özel Yazılım Maliyeti ve Süresi Nasıl Belirlenir?",
       "en": "Custom Software Development Guide"
     }
   },
@@ -59,7 +59,7 @@ export const generatedRoutes = [
     "en": "/blog/corporate-website-cost-and-scope",
     "key": "blog--kurumsal-web-sitesi-maliyeti",
     "titles": {
-      "tr": "Kurumsal Web Sitesi Maliyeti ve Kapsamı",
+      "tr": "Kurumsal Web Sitesi Maliyeti Nasıl Hesaplanır?",
       "en": "Corporate Website Cost and Scope Guide"
     }
   },
@@ -68,7 +68,7 @@ export const generatedRoutes = [
     "en": "/blog/nextjs-seo-performance-guide",
     "key": "blog--nextjs-seo-performans-rehberi",
     "titles": {
-      "tr": "Next.js SEO ve Performans Rehberi",
+      "tr": "Next.js SEO ve Site Hızı Nasıl İyileştirilir?",
       "en": "Next.js SEO and Performance Guide"
     }
   },
@@ -77,7 +77,7 @@ export const generatedRoutes = [
     "en": "/blog/website-vs-web-application",
     "key": "blog--web-sitesi-ve-web-uygulamasi-farki",
     "titles": {
-      "tr": "Web Sitesi ve Web Uygulaması Farkı",
+      "tr": "Web Sitesi mi, Web Uygulaması mı?",
       "en": "Website vs Web Application: Key Differences"
     }
   },
@@ -86,7 +86,7 @@ export const generatedRoutes = [
     "en": "/blog/business-process-automation-guide",
     "key": "blog--is-sureci-otomasyonu-rehberi",
     "titles": {
-      "tr": "İş Süreci Otomasyonu Rehberi",
+      "tr": "İş Süreçleri Otomasyonuna Nereden Başlanır?",
       "en": "Business Process Automation Guide"
     }
   },
@@ -95,7 +95,7 @@ export const generatedRoutes = [
     "en": "/blog/jewellery-website-catalogue-guide",
     "key": "blog--kuyumcu-web-sitesi-ve-urun-katalogu",
     "titles": {
-      "tr": "Kuyumcu web sitesi nasıl olmalı?",
+      "tr": "Kuyumcu Web Sitesi Nasıl Olmalı? Katalog Rehberi",
       "en": "Planning a jewellery website and catalogue"
     }
   },
@@ -104,7 +104,7 @@ export const generatedRoutes = [
     "en": "/blog/excavation-company-website-quote-guide",
     "key": "blog--hafriyat-firmasi-web-sitesi",
     "titles": {
-      "tr": "Hafriyat firması web sitesinde teklif süreci",
+      "tr": "Hafriyat Firması Web Sitesi Nasıl Tasarlanır?",
       "en": "Excavation websites and quote requests"
     }
   },
@@ -113,7 +113,7 @@ export const generatedRoutes = [
     "en": "/blog/restaurant-pos-demo-checklist",
     "key": "blog--restoran-adisyon-sistemi-demo-kontrolu",
     "titles": {
-      "tr": "Restoran adisyon sistemi nasıl test edilir?",
+      "tr": "Restoran Adisyon Programı Demo Kontrol Listesi",
       "en": "How to test a restaurant POS during a demo"
     }
   },
@@ -131,7 +131,7 @@ export const generatedRoutes = [
     "en": "/contact",
     "key": "contact",
     "titles": {
-      "tr": "Yazılım ve Web Projesi İçin İletişim",
+      "tr": "Web Tasarım ve Özel Yazılım Teklifi Alın",
       "en": "Contact for Software and Web Projects"
     }
   },
@@ -140,7 +140,7 @@ export const generatedRoutes = [
     "en": "/demos",
     "key": "demos",
     "titles": {
-      "tr": "Canlı Web Sitesi Demoları",
+      "tr": "Web Sitesi Demoları ve Adisyon Arayüzü",
       "en": "Live Website Demos"
     }
   },
@@ -149,7 +149,7 @@ export const generatedRoutes = [
     "en": "/istanbul-software-company",
     "key": "istanbul-yazilim-sirketi",
     "titles": {
-      "tr": "İstanbul Web Yazılım ve Özel Yazılım Hizmetleri",
+      "tr": "İstanbul Web Yazılım ve Uygulama Geliştirme",
       "en": "Istanbul Software Company and Web Design"
     }
   },
@@ -167,7 +167,7 @@ export const generatedRoutes = [
     "en": "/logo",
     "key": "logo",
     "titles": {
-      "tr": "Logo Tasarımı Hizmeti ve Vektörel Logo",
+      "tr": "İşletmelere Özel Vektörel Logo Tasarımı",
       "en": "Logo Design Services and Vector Logos"
     }
   },
@@ -185,7 +185,7 @@ export const generatedRoutes = [
     "en": "/pricing",
     "key": "pricing",
     "titles": {
-      "tr": "Logo, Web Sitesi ve Yazılım Paketleri",
+      "tr": "Web Tasarım, Logo ve Yazılım Fiyatları",
       "en": "Logo, Website and Software Packages"
     }
   },
@@ -194,7 +194,7 @@ export const generatedRoutes = [
     "en": "/pricing/logo",
     "key": "pricing-logo",
     "titles": {
-      "tr": "Logo Tasarımı Paketleri ve Fiyatları",
+      "tr": "Logo Tasarım Fiyatları ve Paket Karşılaştırması",
       "en": "Logo Design Packages and Pricing"
     }
   },
@@ -203,7 +203,7 @@ export const generatedRoutes = [
     "en": "/pricing/web",
     "key": "pricing--web",
     "titles": {
-      "tr": "Web Sitesi Paketleri ve Fiyatları",
+      "tr": "Web Sitesi Yaptırma Fiyatları ve Paketleri",
       "en": "Website Packages and Pricing"
     }
   },
@@ -212,7 +212,7 @@ export const generatedRoutes = [
     "en": "/pricing/yazilim",
     "key": "pricing--yazilim",
     "titles": {
-      "tr": "CRM, ERP Lite ve TableFlow İçin Teklif Alın",
+      "tr": "CRM Kurulumu ve Özel Yazılım İçin Teklif",
       "en": "CRM, ERP Lite and TableFlow Quotes"
     }
   },
@@ -221,7 +221,7 @@ export const generatedRoutes = [
     "en": "/projects",
     "key": "projects",
     "titles": {
-      "tr": "Yazılım ve Web Tasarım Projeleri",
+      "tr": "Web Tasarım Örnekleri ve Yazılım Projeleri",
       "en": "Software and Web Design Projects"
     }
   },
@@ -230,7 +230,7 @@ export const generatedRoutes = [
     "en": "/projects/inci-jewellery",
     "key": "projects--inci-kuyumculuk",
     "titles": {
-      "tr": "İnci Kuyumculuk Van web sitesi ve ürün kataloğu",
+      "tr": "İnci Kuyumculuk Van Web Sitesi ve Takı Kataloğu",
       "en": "İnci Kuyumculuk jewellery website and catalogue"
     }
   },
@@ -239,7 +239,7 @@ export const generatedRoutes = [
     "en": "/projects/z-group-construction",
     "key": "projects--z-grup-insaat",
     "titles": {
-      "tr": "Z Grup İnşaat Web Sitesi Projesi",
+      "tr": "Z Grup İnşaat Kurumsal Web Sitesi Örneği",
       "en": "Z Grup Construction Website Case Study"
     }
   },
@@ -248,7 +248,7 @@ export const generatedRoutes = [
     "en": "/projects/salihogullari-excavation",
     "key": "projects--salihogullari-hafriyat",
     "titles": {
-      "tr": "Salihoğulları Hafriyat Web Sitesi Projesi",
+      "tr": "Salihoğulları Hafriyat Web Tasarım Projesi",
       "en": "Salihoğulları Excavation Website Case Study"
     }
   },
@@ -266,7 +266,7 @@ export const generatedRoutes = [
     "en": "/services/software-development",
     "key": "services--software-development",
     "titles": {
-      "tr": "Özel Yazılım Geliştirme Şirketi",
+      "tr": "Özel Yazılım Geliştirme ve API Entegrasyonu",
       "en": "Custom Software Development Company"
     }
   },
@@ -275,7 +275,7 @@ export const generatedRoutes = [
     "en": "/services/web-development",
     "key": "services--web-development",
     "titles": {
-      "tr": "Kurumsal Web Tasarım ve Geliştirme",
+      "tr": "Kurumsal Web Tasarım ve Web Sitesi Geliştirme",
       "en": "Corporate Web Design and Development"
     }
   },
@@ -284,7 +284,7 @@ export const generatedRoutes = [
     "en": "/services/nextjs-development",
     "key": "services--nextjs-development",
     "titles": {
-      "tr": "Next.js Geliştirme ve Frontend Hizmeti",
+      "tr": "Next.js Yazılım Hizmeti ve React Geliştirme",
       "en": "Next.js Development and Frontend Services"
     }
   },
@@ -293,7 +293,7 @@ export const generatedRoutes = [
     "en": "/services/web-application-development",
     "key": "services--web-application-development",
     "titles": {
-      "tr": "Web Uygulaması Geliştirme Şirketi",
+      "tr": "Web Uygulaması ve SaaS Geliştirme",
       "en": "Web Application Development Company"
     }
   },
@@ -302,7 +302,7 @@ export const generatedRoutes = [
     "en": "/services/business-automation",
     "key": "services--business-automation",
     "titles": {
-      "tr": "İş Süreçleri Otomasyonu Çözümleri",
+      "tr": "İş Süreçleri Otomasyonu ve Raporlama",
       "en": "Business Process Automation Services"
     }
   },
@@ -311,7 +311,7 @@ export const generatedRoutes = [
     "en": "/services/ui-ux-design",
     "key": "services--ui-ux-design",
     "titles": {
-      "tr": "UI/UX Tasarım ve Ürün Arayüzü",
+      "tr": "Web ve Mobil Ürünler İçin UI/UX Tasarım Ajansı",
       "en": "UI/UX Design and Product Interfaces"
     }
   },

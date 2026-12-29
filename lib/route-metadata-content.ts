@@ -33,22 +33,22 @@ type MetadataContent = {
 export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, MetadataContent>> = {
   vanSoftwareCompany: { tr: vanServiceContent.tr.seo, en: vanServiceContent.en.seo },
   pricingLogo: {
-    tr: { title: "Logo Tasarımı Paketleri ve Fiyatları", description: "Temel, Standart ve Premium logo tasarımı paketlerini karşılaştırın. Konsept, revizyon, logo varyasyonları ve dosya teslim kapsamını inceleyin." },
+    tr: { title: "Logo Tasarım Fiyatları ve Paket Karşılaştırması", description: `${startingPrice(pricingRates.logo[0], "tr")} başlayan logo tasarım paketlerini konsept ve revizyon sayısına göre karşılaştırın. SVG, PNG ve kaynak dosya teslim koşullarını görün.` },
     en: { title: "Logo Design Packages and Pricing", description: "Compare Basic, Standard and Premium logo design packages. Review concepts, revision rounds, logo variations and the files included in each package." },
   },
   pricingWeb: {
-    tr: { title: "Web Sitesi Paketleri ve Fiyatları", description: `${startingPrice(pricingRates.web[0], "tr")} başlayan web sitesi paketleri. Sayfa sınırlarını, içerik yönetimini, dil seçeneklerini ve SEO teslim kapsamını karşılaştırın.` },
+    tr: { title: "Web Sitesi Yaptırma Fiyatları ve Paketleri", description: `${startingPrice(pricingRates.web[0], "tr")} başlayan web sitesi paketlerinde sayfa sayısını, yönetim panelini ve dil seçeneklerini karşılaştırın. Tüm paketlere teknik SEO ve iki revizyon turu dahil.` },
     en: { title: "Website Packages and Pricing", description: `Website packages ${startingPrice(pricingRates.web[0], "en").toLowerCase()}. Compare page limits, content management, languages and SEO deliverables.` },
   },
   pricingSoftware: {
-    tr: { title: "CRM, ERP Lite ve TableFlow İçin Teklif Alın", description: "CRM, yakında sunulacak ERP Lite ve TableFlow pilotu için teklif alın. Kurulum, veri aktarımı, eğitim ve aylık bakım kapsamını ayrı inceleyin." },
+    tr: { title: "CRM Kurulumu ve Özel Yazılım İçin Teklif", description: "CRM ve özel yazılım teklifinde veri aktarımı, kullanıcı rolleri ve eğitim kapsamını belirleyin. Kurulum bedeli ile aylık bakım giderlerini ayrı değerlendirin." },
     en: { title: "CRM, ERP Lite and TableFlow Quotes", description: "Request a quote for CRM, upcoming ERP Lite or the TableFlow pilot. Explore setup, data migration, training and monthly maintenance as separate scopes." },
   },
   home: {
     tr: {
       title: "Yazılım Şirketi, Web ve Logo Tasarımı",
       description:
-        "Adakan Software; İstanbul, Van ve Türkiye genelindeki işletmelere özel yazılım, web sitesi ve logo tasarımı sunar. Hizmetleri ve paket kapsamlarını inceleyin.",
+        "İstanbul merkezli Adakan Software, Türkiye genelinde kurumsal web siteleri, özel yazılım ve logo tasarımı sunuyor. Projeleri ve başlangıç fiyatlarını inceleyin.",
       keywords: ["yazılım şirketi", "yazılım firması", "özel yazılım geliştirme", "web tasarım ajansı", "kurumsal web sitesi", "Next.js geliştirme", "UI UX tasarımı", "İstanbul yazılım şirketi"],
     },
     en: {
@@ -73,7 +73,7 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   approach: {
     tr: {
       title: "Yazılım Projelerinde Çalışma Yaklaşımımız",
-      description: "Önce strateji, sonra zanaat. Adakan Software tasarım kararlarını marka, kullanıcı ve sürdürülebilirlik odağında kurar.",
+      description: "Web tasarım ve yazılım projelerinde hedefleri nasıl belirliyoruz? Kullanıcı ihtiyaçlarının tasarım kararlarına ve proje kapsamına nasıl yön verdiğini görün.",
     },
     en: {
       title: "Our Software Project Approach",
@@ -82,8 +82,8 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   blog: {
     tr: {
-      title: "Logo Tasarımı, Yazılım ve Web Rehberleri",
-      description: "Logo tasarımı, dosya teslimi, özel yazılım, kurumsal web sitesi, Next.js, teknik SEO ve performans hakkında uygulamaya dönük rehberler.",
+      title: "Web Sitesi ve Yazılım Satın Alma Rehberleri",
+      description: "Web sitesi bütçesi, özel yazılım seçimi ve logo teslimi hakkında pratik rehberler. Kuyumcu, hafriyat ve restoran projelerinden örneklerle karar verin.",
       keywords: ["yazılım rehberi", "özel yazılım", "web uygulaması", "Next.js SEO", "kurumsal web sitesi"],
     },
     en: {
@@ -104,8 +104,8 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   contact: {
     tr: {
-      title: "Yazılım ve Web Projesi İçin İletişim",
-      description: "Özel yazılım, kurumsal web sitesi, UI/UX veya logo tasarımı projenizin kapsamını ve teklif sürecini birlikte netleştirelim.",
+      title: "Web Tasarım ve Özel Yazılım Teklifi Alın",
+      description: "Web sitesi, özel yazılım, arayüz veya logo tasarımı için fiyat teklifi isteyin. İhtiyacınızı ve hedeflediğiniz teslim tarihini Adakan Software ile paylaşın.",
       keywords: ["yazılım projesi teklifi", "web sitesi teklifi", "yazılım firması iletişim", "web tasarım ajansı İstanbul"],
     },
     en: {
@@ -117,8 +117,8 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   istanbulSoftwareCompany: { tr: getLocalSoftwarePage("tr").seo, en: getLocalSoftwarePage("en").seo },
   demos: {
     tr: {
-      title: "Canlı Web Sitesi Demoları",
-      description: "Adakan Software tarafından tasarlanan diş kliniği, kurumsal hizmet ve farklı sektörlere yönelik canlı web sitesi demolarını inceleyin.",
+      title: "Web Sitesi Demoları ve Adisyon Arayüzü",
+      description: "Diş kliniği ve hafriyat firması web sitesi örneklerini canlı inceleyin. Restoranlar için TableFlow pilotunda adisyon ve sipariş arayüzünü deneyin.",
       keywords: ["web sitesi demo", "kurumsal web sitesi örnekleri", "diş kliniği web sitesi", "Next.js demo", "web tasarım örnekleri"],
     },
     en: {
@@ -129,8 +129,8 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   logo: {
     tr: {
-      title: "Logo Tasarımı Hizmeti ve Vektörel Logo",
-      description: "İşletmenize özel logo tasarımı: konsept, revizyon, açık/koyu versiyon ve SVG/PNG teslimi. Logo örneklerini, Temel, Standart ve Premium paketleri inceleyin.",
+      title: "İşletmelere Özel Vektörel Logo Tasarımı",
+      description: "Markanıza özel logo yaptırmak için tasarım örneklerini inceleyin. Açık ve koyu zeminde kullanım, SVG ve PNG dosyaları ile revizyon seçeneklerini karşılaştırın.",
       keywords: ["logo tasarımı", "logo fiyatları", "vektörel logo", "logo varyasyonları"],
     },
     en: {
@@ -151,8 +151,8 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   pricing: {
     tr: {
-      title: "Logo, Web Sitesi ve Yazılım Paketleri",
-      description: "Logo tasarımı ve web sitesi paketlerinin fiyatlarını, CRM, ERP Lite ve TableFlow için kurulum + aylık bakım modelini inceleyin.",
+      title: "Web Tasarım, Logo ve Yazılım Fiyatları",
+      description: "Web sitesi ve logo tasarım paketlerinin başlangıç fiyatlarını karşılaştırın. Özel yazılım teklifinde kurulum ve aylık bakımın nasıl ayrıldığını öğrenin.",
       keywords: ["yazılım fiyatları", "web tasarım fiyatları", "kurumsal web sitesi fiyatı", "özel yazılım maliyeti", "UI UX fiyatları"],
     },
     en: {
@@ -163,8 +163,8 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   projects: {
     tr: {
-      title: "Yazılım ve Web Tasarım Projeleri",
-      description: "Kurumsal web sitesi, Next.js geliştirme, UI/UX, logo tasarımı alanlarındaki seçili projelerimizi ve canlı işleri inceleyin.",
+      title: "Web Tasarım Örnekleri ve Yazılım Projeleri",
+      description: "İnci Kuyumculuk için hazırladığımız ürün kataloğunu, Salihoğulları Hafriyat ve Z Grup İnşaat için geliştirdiğimiz kurumsal web sitelerini inceleyin.",
       keywords: ["yazılım projeleri", "web tasarım örnekleri", "Next.js projeleri", "kurumsal web sitesi örnekleri", "UI UX portfolyo"],
     },
     en: {
@@ -176,7 +176,7 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   services: {
     tr: {
       title: "Yazılım Geliştirme ve Web Tasarım Hizmetleri",
-      description: "Özel yazılım, kurumsal web tasarımı, Next.js frontend, UI/UX, mobil arayüz, SEO altyapısı, logo tasarımı hizmetleri.",
+      description: "Web sitenizden gelen teklifleri ekibinizin yönetim paneline bağlayın. Web tasarım, özel yazılım ve arayüz hizmetlerimizin birlikte nasıl çalıştığını görün.",
       keywords: ["özel yazılım geliştirme", "web yazılım hizmetleri", "kurumsal web tasarım", "Next.js geliştirme", "frontend geliştirme", "UI UX tasarım", "mobil uygulama arayüzü"],
     },
     en: {

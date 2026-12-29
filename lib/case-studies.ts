@@ -35,8 +35,8 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
       sector: "Kuyumculuk",
       summary: "İnci Kuyumculuk’un Van’daki mağazasını dijital bir vitrine taşıdık. Ziyaretçiler koleksiyonları inceleyip beğendikleri parçanın referansıyla mağazaya ulaşabiliyor.",
       seo: {
-        title: "İnci Kuyumculuk Van web sitesi ve ürün kataloğu",
-        description: "İnci Kuyumculuk için hazırladığımız dijital vitrini, takı koleksiyonlarını ve ürün incelemesinden mağaza ziyaretine uzanan yolu keşfedin.",
+        title: "İnci Kuyumculuk Van Web Sitesi ve Takı Kataloğu",
+        description: "Van’daki İnci Kuyumculuk için hazırladığımız dijital vitrini inceleyin. Takı koleksiyonları, ürün referansları ve mağaza yol tarifini nasıl birleştirdik?",
         keywords: [
           "İnci Kuyumculuk",
           "Van kuyumcu web sitesi",
@@ -149,7 +149,7 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
     tr: {
       key: "z-grup-insaat", slug: "z-grup-insaat", title: "Z Grup İnşaat web sitesi", eyebrow: "Proje incelemesi · İnşaat ve hafriyat",
       summary: "Hafriyat, temel kazısı ve nakliyat hizmetlerini güçlü bir ilk ekran, açık hizmet yapısı ve erişilebilir teklif kanallarıyla anlatan kurumsal web sitesi.",
-      seo: { title: "Z Grup İnşaat Web Sitesi Projesi", description: "Z Grup İnşaat için hazırlanan hafriyat ve inşaat web sitesinin içerik mimarisini, mobil deneyimini, performans ve teklif akışını inceleyin.", keywords: ["inşaat web sitesi", "hafriyat web tasarım", "kurumsal web sitesi projesi", "Z Grup İnşaat", "Next.js web sitesi"] },
+      seo: { title: "Z Grup İnşaat Kurumsal Web Sitesi Örneği", description: "İnşaat firması web tasarımı örneğinde Z Grup’un hafriyat hizmetlerini, mobil sayfalarını ve teklif alma sürecini nasıl düzenlediğimizi inceleyin.", keywords: ["inşaat web sitesi", "hafriyat web tasarım", "kurumsal web sitesi projesi", "Z Grup İnşaat", "Next.js web sitesi"] },
       year: "2026", sector: "İnşaat, hafriyat ve nakliyat", liveUrl: "https://zgrupinsaat.com", coverImage: "/projects/z-grup-insaat-cover.png", logoImage: "/projects/z-grup-logo.svg",
       deliverables: ["Kurumsal web tasarımı", "Mobil uyumlu arayüz", "Hizmet ve proje bilgi mimarisi", "Teklif ve iletişim akışı", "Teknik SEO temeli", "Performans odaklı frontend"],
       sections: [
@@ -185,7 +185,7 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
     tr: {
       key: "salihogullari-hafriyat", slug: "salihogullari-hafriyat", title: "Salihoğulları Hafriyat web sitesi", eyebrow: "Proje incelemesi · Hafriyat ve iş makineleri",
       summary: "Adana merkezli hafriyat ve iş makinesi hizmetlerini marka güveni, hizmet kapsamı ve hızlı teklif akışı çevresinde düzenleyen kurumsal web deneyimi.",
-      seo: { title: "Salihoğulları Hafriyat Web Sitesi Projesi", description: "Salihoğulları Hafriyat için hazırlanan kurumsal web sitesinin hizmet anlatımını, mobil yapısını, marka kullanımını ve iletişim akışını inceleyin.", keywords: ["hafriyat web sitesi", "iş makinesi web tasarım", "Adana hafriyat sitesi", "kurumsal web tasarım projesi", "Salihoğulları Hafriyat"] },
+      seo: { title: "Salihoğulları Hafriyat Web Tasarım Projesi", description: "Adana merkezli Salihoğulları Hafriyat için hazırladığımız iş makinesi filosu, hizmet tanıtımı ve mobil teklif akışını içeren web sitesini inceleyin.", keywords: ["hafriyat web sitesi", "iş makinesi web tasarım", "Adana hafriyat sitesi", "kurumsal web tasarım projesi", "Salihoğulları Hafriyat"] },
       year: "2026", sector: "Hafriyat ve iş makineleri", liveUrl: "https://salihogullarihafriyat.com", coverImage: "/projects/sallihogullari-hafriyat-cover.png", logoImage: "/projects/salihogullari-hafriyat-logo.svg",
       deliverables: ["Kurumsal web arayüzü", "Mobil sayfa sistemi", "Hizmet içeriği kurgusu", "Logo ve renk uygulaması", "Teklif odaklı iletişim", "Teknik SEO temeli"],
       sections: [

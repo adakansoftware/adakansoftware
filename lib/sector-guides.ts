@@ -11,8 +11,8 @@ export const sectorGuides = {
       title: "Kuyumcu web sitesi nasıl olmalı?",
       excerpt: "İnci Kuyumculuk örneğiyle ürün kodu, koleksiyon sayfaları ve mağaza iletişimini planlayın. Katalog ile çevrim içi satış arasında nasıl seçim yapacağınızı görün.",
       seo: {
-        title: "Kuyumcu web sitesi nasıl olmalı?",
-        description: "İnci Kuyumculuk örneğiyle ürün kodu, koleksiyon sayfaları ve mağaza iletişimini planlayın. Katalog ile çevrim içi satış arasında nasıl seçim yapacağınızı görün.",
+        title: "Kuyumcu Web Sitesi Nasıl Olmalı? Katalog Rehberi",
+        description: "Kuyumcu web sitesi yaptırırken ürün kodlarını ve koleksiyonları nasıl düzenlemelisiniz? İnci Kuyumculuk örneğiyle katalog ve e-ticaret farkını inceleyin.",
         keywords: [
           "kuyumcu web sitesi",
           "takı kataloğu",
@@ -138,8 +138,8 @@ export const sectorGuides = {
       title: "Hafriyat firması web sitesinde teklif süreci",
       excerpt: "Z Grup ve Salihoğulları örnekleriyle hizmet sayfası, makine filosu ve saha bilgilerini müşterinin teklif isteyebileceği bir akışta birleştirin.",
       seo: {
-        title: "Hafriyat firması web sitesinde teklif süreci",
-        description: "Z Grup ve Salihoğulları örnekleriyle hizmet sayfası, makine filosu ve saha bilgilerini müşterinin teklif isteyebileceği bir akışta birleştirin.",
+        title: "Hafriyat Firması Web Sitesi Nasıl Tasarlanır?",
+        description: "Hafriyat ve iş makinesi hizmetleri için filo sayfasını ve teklif akışını Z Grup İnşaat ve Salihoğulları Hafriyat örnekleriyle inceleyin.",
         keywords: [
           "hafriyat firması web sitesi",
           "inşaat web tasarımı",
@@ -266,8 +266,8 @@ export const sectorGuides = {
       title: "Restoran adisyon sistemi nasıl test edilir?",
       excerpt: "TableFlow pilotundan hareketle masa taşıma, ek sipariş ve bölünmüş ödeme için bir servis provası hazırlayın. Teklif öncesi hangi sonuçları kontrol edeceğinizi görün.",
       seo: {
-        title: "Restoran adisyon sistemi nasıl test edilir?",
-        description: "TableFlow pilotundan hareketle masa taşıma, ek sipariş ve bölünmüş ödeme için bir servis provası hazırlayın. Teklif öncesi hangi sonuçları kontrol edeceğinizi görün.",
+        title: "Restoran Adisyon Programı Demo Kontrol Listesi",
+        description: "Restoran adisyon sistemi seçerken masa taşıma, ek sipariş ve hesap bölme işlemlerini nasıl test edersiniz? TableFlow pilotundan örneklerle hazırlanın.",
         keywords: [
           "restoran adisyon sistemi",
           "masa takibi",
