@@ -1,3 +1,4 @@
+import { getLocalSoftwarePage } from "./local-service-page.ts"
 import { pricingRates, startingPrice } from "./pricing-rates.ts"
 import { vanServiceContent } from "./van-service-page.ts"
 import type { Locale } from "@/lib/i18n"
@@ -113,18 +114,7 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
       keywords: ["software project quote", "website quote", "software company contact", "Istanbul web design agency"],
     },
   },
-  istanbulSoftwareCompany: {
-    tr: {
-      title: "İstanbul Yazılım Şirketi ve Web Tasarım",
-      description: "İstanbul merkezli Adakan Software; özel yazılım, web uygulaması, kurumsal web sitesi, Next.js, UI/UX ve iş otomasyonu hizmetleri sunar.",
-      keywords: ["İstanbul yazılım şirketi", "İstanbul yazılım firması", "özel yazılım İstanbul", "İstanbul web tasarım", "web uygulaması geliştirme"],
-    },
-    en: {
-      title: "Istanbul Software Company and Web Design",
-      description: "Istanbul-based Adakan Software delivers custom software, web applications, corporate websites, Next.js development, UI/UX and business automation.",
-      keywords: ["Istanbul software company", "custom software Istanbul", "Istanbul web design", "web application development", "Next.js agency"],
-    },
-  },
+  istanbulSoftwareCompany: { tr: getLocalSoftwarePage("tr").seo, en: getLocalSoftwarePage("en").seo },
   demos: {
     tr: {
       title: "Canlı Web Sitesi Demoları",

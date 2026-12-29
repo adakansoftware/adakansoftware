@@ -1,3 +1,4 @@
+import { englishCityRedirect } from '../lib/city-redirect'
 import { isSensitiveDotPath } from '../lib/server/sensitive-path'
 import { getOgPageKey } from '../lib/og-pages'
 import { getTrustedClientIp } from '../lib/server/client-ip'
@@ -48,6 +49,8 @@ export function createAssetHandler(manifest: Manifest, api: ApiHandler) {
       path.split('/').includes('..') || isSensitiveDotPath(path)) {
       return secure(new Response(null, { status: 404 }), head)
     }
+    const city = englishCityRedirect(path)
+    if (city) return secure(redirect(city + url.search, 308), head)
     if (path === '/tr' || path.startsWith('/tr/')) return secure(redirect((path.slice(3) || '/') + url.search), head)
     if (path.length > 1 && path.endsWith('/')) return secure(redirect(path.slice(0, -1) + url.search, 308), head)
     if (path === '/api' || path.startsWith('/api/')) {

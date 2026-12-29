@@ -79,3 +79,16 @@ test('authorized admin and HEAD responses stay private and bodyless', async () =
   assert.equal(await response.text(), '')
   assert.equal(response.headers.get('cache-control'), 'no-store, no-transform')
 })
+test('legacy city URLs redirect directly to English without losing the query', async () => {
+  const handle = createAssetHandler(manifest, async () => null)
+  for (const city of ['istanbul', 'van']) {
+    const path = '/' + city + '-software-company'
+    for (const suffix of ['', '/']) {
+      const response = await handle(new Request('https://adakansoftware.com' + path + suffix + '?ref=city'), environment)
+      assert.equal(response.status, 308)
+      assert.equal(response.headers.get('location'), '/en' + path + '?ref=city')
+    }
+    const target = await handle(new Request('https://adakansoftware.com/en' + path), environment)
+    assert.equal(target.headers.get('location'), null)
+  }
+})

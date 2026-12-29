@@ -2,13 +2,29 @@ import { getBlogPostPaths } from "@/lib/blog-posts"
 import { getCaseStudyPaths } from "@/lib/case-studies"
 import { withLocale, type Locale } from "@/lib/i18n"
 
-const destinations = [...getBlogPostPaths(), ...getCaseStudyPaths()]
+const destinations = [...getBlogPostPaths(), ...getCaseStudyPaths(), {
+  key: "van" as const,
+  tr: "/van-yazilim-firmasi",
+  en: "/van-software-company",
+}, {
+  key: "istanbul" as const,
+  tr: "/istanbul-yazilim-sirketi",
+  en: "/istanbul-software-company",
+}]
+const cityLabels = {
+  van: { tr: "Van yazılım hizmetleri", en: "Software services in Van" },
+  istanbul: { tr: "İstanbul web yazılım hizmetleri", en: "Web development in Istanbul" },
+}
 type Destination = (typeof destinations)[number]["key"] | "demos"
 type Reference = [tr: string, en: string, target: Destination]
 
 const references: Partial<Record<Destination | "software", Reference[]>> = {
-  "inci-kuyumculuk": [["ürün referansını", "reference of a piece", "jewelry-guide"]],
-  "salihogullari-hafriyat": [["Hafriyat ve iş makinesi hizmetlerinde", "Excavation and machinery", "excavation-guide"]],
+  "inci-kuyumculuk": [["Van’daki", "in Van", "van"], ["ürün referansını", "reference of a piece", "jewelry-guide"]],
+  "salihogullari-hafriyat": [
+    ["Hafriyat ve iş makinesi hizmetlerinde", "Excavation and machinery", "excavation-guide"],
+    ["hızlı teklif akışı", "direct quote journey", "van"],
+    ["kurumsal web deneyimi", "corporate web experience", "istanbul"],
+  ],
   "z-grup-insaat": [["nasıl teklif alacağını", "how to request a quote", "excavation-guide"]],
   software: [["TableFlow", "TableFlow", "restaurant-guide"]],
   "jewelry-guide": [["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"]],
@@ -26,13 +42,18 @@ export function ContextualCopy({ source, locale, text }: {
 }) {
   const parts = []
   let cursor = 0
-  for (const [tr, en, target] of references[source] ?? []) {
+  // The same phrases can appear in a different order in translation.
+  const matches = (references[source] ?? []).map(([tr, en, target]) => {
     const phrase = locale === "tr" ? tr : en
-    const index = text.indexOf(phrase, cursor)
-    if (index < 0) continue
+    return { phrase, target, index: text.indexOf(phrase) }
+  }).sort((a, b) => a.index - b.index)
+  for (const { phrase, target, index } of matches) {
+    if (index < cursor) continue
     const path = target === "demos" ? "/demos" : destinations.find(route => route.key === target)?.[locale]
     if (!path) continue
-    parts.push(text.slice(cursor, index), <a key={target} href={withLocale(path, locale)}>{phrase}</a>)
+    const city = target === "van" || target === "istanbul" ? cityLabels[target][locale] : undefined
+    parts.push(text.slice(cursor, index),
+      <a key={target} href={withLocale(path, locale)} title={city} aria-label={city && `${phrase} — ${city}`}>{phrase}</a>)
     cursor = index + phrase.length
   }
   return <>{parts}{text.slice(cursor)}</>

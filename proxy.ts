@@ -1,3 +1,4 @@
+import { englishCityRedirect } from "@/lib/city-redirect"
 import type { NextRequest } from "next/server"
 import { NextResponse } from "next/server"
 
@@ -65,6 +66,13 @@ export function proxy(request: NextRequest) {
 
   if (canonicalRedirectUrl) {
     return withSecurityHeaders(NextResponse.redirect(canonicalRedirectUrl, 308), contentSecurityPolicy)
+  }
+
+  const city = englishCityRedirect(pathname)
+  if (city) {
+    const target = request.nextUrl.clone()
+    target.pathname = city
+    return withSecurityHeaders(NextResponse.redirect(target, 308), contentSecurityPolicy)
   }
 
   if (isSensitiveDotPath(pathname)) {

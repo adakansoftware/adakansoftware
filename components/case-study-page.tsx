@@ -40,7 +40,7 @@ export function CaseStudyPage({ studyKey, locale }: { studyKey: CaseStudyKey; lo
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
             <div>
               <h1 className="max-w-4xl text-5xl font-bold tracking-tight md:text-7xl">{study.title}</h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground">{study.summary}</p>
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-muted-foreground"><ContextualCopy source={studyKey} locale={locale} text={study.summary} /></p>
             </div>
             <div className="grid grid-cols-2 gap-4 rounded-2xl border border-border/50 bg-card/30 p-6">
               <div><p className="text-xs uppercase tracking-widest text-muted-foreground">{locale === "tr" ? "Sektör" : "Sector"}</p><p className="mt-2 text-sm font-semibold">{study.sector}</p></div>
