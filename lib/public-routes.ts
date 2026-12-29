@@ -39,7 +39,7 @@ export const publicRoutes = [
   { path: "/", metadataKey: "home", llms: true, lastModified: "2026-11-28" },
   { path: "/about", metadataKey: "about", llms: true, lastModified: "2026-11-28" },
   { path: "/approach", metadataKey: "approach", llms: true, lastModified: "2026-11-28" },
-  { path: "/blog", metadataKey: "blog", llms: true, lastModified: "2026-11-26" },
+  { path: "/blog", metadataKey: "blog", llms: true, lastModified: "2026-12-29" },
   ...blogPublicRoutes,
   { path: "/careers", metadataKey: "careers", llms: false, indexable: false, lastModified: siteContentRevision },
   { path: "/contact", metadataKey: "contact", llms: true, lastModified: "2026-11-28" },

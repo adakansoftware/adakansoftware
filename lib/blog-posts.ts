@@ -1,3 +1,4 @@
+import { sectorGuides } from "./sector-guides.ts"
 import type { Locale } from "@/lib/i18n"
 import { logoDesignGuide } from "./logo-design-guide.ts"
 
@@ -8,6 +9,9 @@ export const blogPostKeys = [
   "nextjs-seo-performance",
   "website-vs-web-app",
   "business-automation-guide",
+  "jewelry-guide",
+  "excavation-guide",
+  "restaurant-guide",
 ] as const
 
 export type BlogPostKey = (typeof blogPostKeys)[number]
@@ -42,9 +46,13 @@ const postDates: Record<BlogPostKey, string> = {
   "nextjs-seo-performance": releaseDate,
   "website-vs-web-app": releaseDate,
   "business-automation-guide": "2026-11-07",
+  "jewelry-guide": "2026-12-29",
+  "excavation-guide": "2026-12-29",
+  "restaurant-guide": "2026-12-29",
 }
 
 const posts = {
+  ...sectorGuides,
   "logo-design-guide": logoDesignGuide,
   "custom-software-guide": {
     tr: {

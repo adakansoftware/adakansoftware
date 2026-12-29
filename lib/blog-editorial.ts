@@ -4,6 +4,9 @@ import type { Locale } from "./i18n.ts"
 type EditorialSource = { name: string; href: string }
 
 const relatedKeys: Record<BlogPostKey, BlogPostKey[]> = {
+  "jewelry-guide": ["corporate-website-cost", "website-vs-web-app"],
+  "excavation-guide": ["corporate-website-cost", "business-automation-guide"],
+  "restaurant-guide": ["custom-software-guide", "business-automation-guide"],
   "logo-design-guide": ["corporate-website-cost", "website-vs-web-app"],
   "custom-software-guide": ["website-vs-web-app", "business-automation-guide"],
   "corporate-website-cost": ["logo-design-guide", "website-vs-web-app", "nextjs-seo-performance"],
@@ -21,7 +24,23 @@ const sourceUrls = {
   mdnPwa: "https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps",
 } as const
 
+const sectorSources = {
+  "jewelry-guide": {
+    tr: [{ name: "İnci Kuyumculuk mağazası", href: "https://incikuyumculukvan.com/" }, { name: "İnci Kuyumculuk proje incelemesi", href: "https://adakansoftware.com/projects/inci-kuyumculuk" }],
+    en: [{ name: "İnci Kuyumculuk storefront", href: "https://incikuyumculukvan.com/" }, { name: "Jewellery catalogue case study", href: "https://adakansoftware.com/en/projects/inci-jewellery" }],
+  },
+  "excavation-guide": {
+    tr: [{ name: "Z Grup İnşaat hizmetleri", href: "https://zgrupinsaat.com/" }, { name: "Salihoğulları Hafriyat filosu", href: "https://salihogullarihafriyat.com/fleet" }],
+    en: [{ name: "Z Grup İnşaat services", href: "https://zgrupinsaat.com/" }, { name: "Salihoğulları equipment fleet", href: "https://salihogullarihafriyat.com/fleet" }],
+  },
+  "restaurant-guide": {
+    tr: [{ name: "TableFlow pilot arayüzü", href: "https://tableflow-pos-ui.vercel.app/" }, { name: "Yazılım proje kapsamları", href: "https://adakansoftware.com/pricing/yazilim" }],
+    en: [{ name: "TableFlow pilot interface", href: "https://tableflow-pos-ui.vercel.app/" }, { name: "Software project scope", href: "https://adakansoftware.com/en/pricing/yazilim" }],
+  },
+}
+
 const sources: Record<BlogPostKey, Record<Locale, EditorialSource[]>> = {
+  ...sectorSources,
   "logo-design-guide": {
     tr: [{ name: "MDN: SVG vektörel grafik biçimi", href: "https://developer.mozilla.org/en-US/docs/Web/SVG" }, { name: "MDN: Görsel dosya türleri", href: "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" }],
     en: [{ name: "MDN: SVG vector graphics", href: "https://developer.mozilla.org/en-US/docs/Web/SVG" }, { name: "MDN: Image file types", href: "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" }],
@@ -51,7 +70,11 @@ const sources: Record<BlogPostKey, Record<Locale, EditorialSource[]>> = {
 export function getBlogEditorial(key: BlogPostKey, locale: Locale) {
   return {
     author: { name: "Adakan Software", href: locale === "tr" ? "/about" : "/en/about" },
-    method: locale === "tr"
+    method: key in sectorSources
+      ? (locale === "tr"
+        ? "Adakan Software olarak geliştirdiğimiz projelerden yola çıktık. Örnek senaryoları, ihtiyaçlarınızı belirlemeniz ve teslim öncesi kendi sürecinizi denemeniz için hazırladık."
+        : "We drew on projects developed by Adakan Software. The scenarios are examples you can use to define requirements and test your own workflow before handover.")
+      : locale === "tr"
       ? "Bu rehber, Adakan Software’in yazılım ve web proje teslim yaklaşımı temel alınarak; birincil teknik dokümantasyon kontrol edilip karar noktaları uygulamaya dönük biçimde sadeleştirilerek hazırlanmıştır. İçerik reklam yerleşimi veya sponsor yönlendirmesi içermez."
       : "This guide is based on Adakan Software’s software and web delivery approach. Primary technical documentation was checked and the main decision points were translated into practical guidance. The content contains no paid placement or sponsored recommendation.",
     sources: sources[key][locale],

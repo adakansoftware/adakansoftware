@@ -91,6 +91,33 @@ export const generatedRoutes = [
     }
   },
   {
+    "tr": "/blog/kuyumcu-web-sitesi-ve-urun-katalogu",
+    "en": "/blog/jewellery-website-catalogue-guide",
+    "key": "blog--kuyumcu-web-sitesi-ve-urun-katalogu",
+    "titles": {
+      "tr": "Kuyumcu web sitesi nasıl olmalı?",
+      "en": "Planning a jewellery website and catalogue"
+    }
+  },
+  {
+    "tr": "/blog/hafriyat-firmasi-web-sitesi",
+    "en": "/blog/excavation-company-website-quote-guide",
+    "key": "blog--hafriyat-firmasi-web-sitesi",
+    "titles": {
+      "tr": "Hafriyat firması web sitesinde teklif süreci",
+      "en": "Excavation websites and quote requests"
+    }
+  },
+  {
+    "tr": "/blog/restoran-adisyon-sistemi-demo-kontrolu",
+    "en": "/blog/restaurant-pos-demo-checklist",
+    "key": "blog--restoran-adisyon-sistemi-demo-kontrolu",
+    "titles": {
+      "tr": "Restoran adisyon sistemi nasıl test edilir?",
+      "en": "How to test a restaurant POS during a demo"
+    }
+  },
+  {
     "tr": "/careers",
     "en": "/careers",
     "key": "careers",
