@@ -1,3 +1,4 @@
+import { generatedRoutes } from "@/lib/generated-route-data"
 import { buildLlmsText, publicRoutes } from "@/lib/public-routes"
 import { siteConfig } from "@/lib/site-config"
 import { whatsAppPhoneNumber } from "@/lib/contact-links"
@@ -8,6 +9,7 @@ export function GET() {
     location: siteConfig.location.en,
     baseUrl: siteConfig.url,
     routes: publicRoutes,
+    pageTitles: generatedRoutes,
     phone: whatsAppPhoneNumber,
   })
 

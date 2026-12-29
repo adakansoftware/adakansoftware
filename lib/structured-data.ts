@@ -1,3 +1,5 @@
+import { pricingRates, startingAmount } from "./pricing-rates.ts"
+import { getQuoteOption } from "./quote-options.ts"
 import { whatsAppPhoneNumber } from "./contact-links.ts"
 
 type PublicRouteLike = {
@@ -197,6 +199,33 @@ export function createServiceSchema({ locale, url, name, description, serviceTyp
   }
 }
 
+export function createPackageSchema(locale: StructuredDataLocale, url: string, category: "web" | "logo", content: PageContent) {
+  const serviceType = category === "web"
+    ? (locale === "tr" ? "Web tasarımı" : "Web design")
+    : (locale === "tr" ? "Logo tasarımı" : "Logo design")
+  const service = createServiceSchema({ locale, url, name: content.title, description: content.description, serviceTypes: [serviceType] })
+  return {
+    ...service,
+    offers: pricingRates[category].map((amount, index) => {
+      const id = category + "-" + index
+      const option = getQuoteOption(id, locale)
+      if (!option) throw new Error("Missing pricing option " + id)
+      return {
+        "@type": "Offer",
+        "@id": url + "#" + id,
+        name: option.label,
+        url,
+        seller: service.provider,
+        priceSpecification: {
+          "@type": "PriceSpecification",
+          minPrice: startingAmount(amount, locale),
+          priceCurrency: locale === "tr" ? "TRY" : "USD",
+        },
+      }
+    }),
+  }
+}
+
 export function createBreadcrumbSchema({
   locale,
   url,
@@ -276,6 +305,7 @@ export function createItemListSchema({
       position: index + 1,
       item: {
         "@type": item.type,
+        ...(item.type === "CreativeWork" && item.url?.startsWith(new URL(url).origin + "/") && /^\/(en\/)?projects\/[^/]+$/.test(new URL(item.url).pathname) ? { "@id": item.url + "#project" } : {}),
         name: item.name,
         description: item.description,
         ...(item.url ? { url: item.url } : {}),

@@ -8,8 +8,12 @@ export const pricingRates = {
 // ECB reference rates, 2026-12-23. Keep the same snapshot across pages and quotes.
 const tryPerUsd = 54.9524 / 1.0678
 
+export function startingAmount(amount: number, locale: Locale) {
+  return locale === "tr" ? amount : Math.round(amount / tryPerUsd)
+}
+
 export function startingPrice(amount: number, locale: Locale) {
   if (locale === "tr") return `₺${amount.toLocaleString("tr-TR")}’den`
-  const dollars = Math.round(amount / tryPerUsd)
+  const dollars = startingAmount(amount, locale)
   return `From $${dollars.toLocaleString("en-US")}`
 }

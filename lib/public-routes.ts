@@ -1,3 +1,4 @@
+import { pricingRates, startingPrice } from "./pricing-rates.ts"
 import type { Locale } from "./i18n"
 import type { RouteMetadataKey } from "./route-metadata-content"
 import { getBlogPostPaths, type BlogPostKey } from "./blog-posts.ts"
@@ -117,12 +118,14 @@ export function buildLlmsText({
   baseUrl,
   routes,
   phone,
+  pageTitles,
 }: {
   name: string
   location: string
   baseUrl: string
   routes: readonly PublicRoute[]
   phone: string
+  pageTitles: readonly { tr: string; titles: { tr: string; en: string } }[]
 }) {
   const digits = phone.replace(/\D/g, "")
   const contact = digits
@@ -131,11 +134,17 @@ export function buildLlmsText({
   const links = routes
     .filter((route) => route.llms && route.indexable !== false)
     .map((route) => {
-      const label = route.path === "/" ? name : route.path.slice(1)
-      const en = route.localizedPaths?.en ?? route.path
-      return `- [${label}](${getPublicUrl(route, "tr", baseUrl)}) · [${en === "/" ? name : en.slice(1)} (EN)](${getPublicUrl(route, "en", baseUrl)})`
+      const titles = pageTitles.find(entry => entry.tr === route.path)?.titles
+      const label = titles?.tr ?? name
+      const en = titles?.en ?? name
+      return `- [${label}](${getPublicUrl(route, "tr", baseUrl)}) · [${en} (EN)](${getPublicUrl(route, "en", baseUrl)})`
     })
     .join("\n")
 
-  return `# ${name}\n\n> ${location}. Web design, custom software, workflow automation, UI/UX and logo design.\n\n${contact}## Canonical public pages\n\nTurkish pages are paired with their English versions. Pricing is in TRY for Turkish pages and USD for English pages.\n\n${links}\n`
+  const prices = (["logo", "web"] as const).map(category => {
+    const amount = pricingRates[category][0]
+    const label = category === "logo" ? "Logo tasarımı / Logo design" : "Web sitesi / Website"
+    return label + " — " + startingPrice(amount, "tr") + " (TRY) · " + startingPrice(amount, "en") + " (USD)"
+  }).join("\n\n")
+  return `# ${name}\n\n> ${location}. Web design, custom software, workflow automation, UI/UX and logo design.\n\n${contact}## Başlangıç fiyatları / Starting prices\n\n${prices}\n\nÖzel yazılım için kapsam belirlenerek teklif verilir. / Custom software is quoted by scope.\n\n## Canonical public pages\n\nTurkish pages are paired with their English versions. Pricing is in TRY for Turkish pages and USD for English pages.\n\n${links}\n`
 }
