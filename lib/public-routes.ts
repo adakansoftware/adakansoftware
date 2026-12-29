@@ -116,12 +116,18 @@ export function buildLlmsText({
   location,
   baseUrl,
   routes,
+  phone,
 }: {
   name: string
   location: string
   baseUrl: string
   routes: readonly PublicRoute[]
+  phone: string
 }) {
+  const digits = phone.replace(/\D/g, "")
+  const contact = digits
+    ? `## İletişim / Contact\n\nTelefon / Phone: [+${digits}](tel:+${digits}) · [WhatsApp](https://wa.me/${digits})\n\n[İletişim](${baseUrl}/contact) · [Contact](${baseUrl}/en/contact)\n\n`
+    : ""
   const links = routes
     .filter((route) => route.llms && route.indexable !== false)
     .map((route) => {
@@ -131,5 +137,5 @@ export function buildLlmsText({
     })
     .join("\n")
 
-  return `# ${name}\n\n> ${location}. Web design, custom software, workflow automation, UI/UX and logo design.\n\n## Canonical public pages\n\nTurkish pages are paired with their English versions. Pricing is in TRY for Turkish pages and USD for English pages.\n\n${links}\n`
+  return `# ${name}\n\n> ${location}. Web design, custom software, workflow automation, UI/UX and logo design.\n\n${contact}## Canonical public pages\n\nTurkish pages are paired with their English versions. Pricing is in TRY for Turkish pages and USD for English pages.\n\n${links}\n`
 }
