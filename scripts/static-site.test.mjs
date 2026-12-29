@@ -4,10 +4,47 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { readSitemapEntries, verifySeoDocument } from './seo-document.mjs'
 import { ogPages } from '../lib/og-pages.ts'
-import { getBlogPostPaths } from '../lib/blog-posts.ts'
+import { getBlogPostPaths, getBlogPosts } from '../lib/blog-posts.ts'
 import { getCaseStudyPaths } from '../lib/case-studies.ts'
 
 const assets = new URL('../.free-worker/assets/', import.meta.url)
+test('published guides, projects and packages reference real entities in the same language', async () => {
+  const entities = new Map()
+  const entries = readSitemapEntries(await readFile(new URL('sitemap.xml', assets), 'utf8'))
+  for (const { url } of entries) {
+    const path = new URL(url).pathname.slice(1) || 'index'
+    const html = await readFile(new URL(path + '.html', assets), 'utf8')
+    for (const match of html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)) {
+      const data = JSON.parse(match[1])
+      for (const entity of [data['@graph'] ?? data].flat()) {
+        if (entity['@id'] && entity.url === url) entities.set(entity['@id'], entity)
+      }
+    }
+  }
+  for (const locale of ['tr', 'en']) {
+    const base = 'https://adakansoftware.com' + (locale === 'tr' ? '' : '/en')
+    for (const post of getBlogPosts(locale)) {
+      const id = base + '/blog/' + post.slug + '#article'
+      const service = base + post.relatedService.href + '#service'
+      assert.equal(entities.get(id)?.about?.['@id'], service, id)
+      assert.ok(entities.get(service)?.subjectOf?.some(ref => ref['@id'] === id), service)
+    }
+    const web = base + '/services/web-development#service'
+    for (const study of getCaseStudyPaths()) {
+      const id = base + study[locale] + '#project'
+      const key = study.key === 'inci-kuyumculuk' ? 'jewelry-guide' : 'excavation-guide'
+      const guide = base + getBlogPostPaths().find(post => post.key === key)[locale] + '#article'
+      assert.equal(entities.get(id)?.subjectOf?.['@id'], guide, id)
+      assert.ok(entities.get(guide)?.mentions?.some(ref => ref['@id'] === id), guide)
+      assert.ok(entities.get(web)?.serviceOutput?.some(ref => ref['@id'] === id), id)
+    }
+    for (const [service, category] of [[web, 'web'], [base + '/logo#service', 'logo']]) {
+      const pricing = base + '/pricing/' + category + '#service'
+      assert.equal(entities.get(service)?.isRelatedTo?.['@id'], pricing)
+      assert.equal(entities.get(pricing)?.isRelatedTo?.['@id'], service)
+    }
+  }
+})
 test('localized feeds cover all articles and sector guides have contextual links', async () => {
   for (const locale of ['tr', 'en']) {
     const prefix = locale === 'tr' ? '' : '/en'

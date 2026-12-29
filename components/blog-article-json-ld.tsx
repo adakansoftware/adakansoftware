@@ -1,5 +1,6 @@
 import type { Locale } from "@/lib/i18n"
 import type { BlogPost } from "@/lib/blog-posts"
+import { schemaRelations } from "@/lib/schema-relations"
 import { getBlogEditorial } from "@/lib/blog-editorial"
 import { serializeJsonLd } from "@/lib/json-ld"
 import { siteConfig } from "@/lib/site-config"
@@ -27,16 +28,19 @@ export function BlogArticleJsonLd({ locale, post }: { locale: Locale; post: Blog
       pageName: post.title,
       parents: [{ name: locale === "tr" ? "Rehberler" : "Insights", url: new URL(locale === "tr" ? "/blog" : "/en/blog", siteConfig.url).href }],
     }),
-    createArticleSchema({
-      locale,
-      url,
-      headline: post.title,
-      description: post.seo.description,
-      publishedAt: post.publishedAt,
-      modifiedAt: post.modifiedAt,
-      image: imageUrl.href,
-      citations: editorial.sources.map(source => source.href),
-    }),
+    {
+      ...schemaRelations(locale, siteConfig.url).article(post),
+      ...createArticleSchema({
+        locale,
+        url,
+        headline: post.title,
+        description: post.seo.description,
+        publishedAt: post.publishedAt,
+        modifiedAt: post.modifiedAt,
+        image: imageUrl.href,
+        citations: editorial.sources.map(source => source.href),
+      }),
+    },
     createFaqSchema({ url, faqs: post.faqs }),
   ]
 

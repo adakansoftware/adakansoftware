@@ -2,6 +2,7 @@ import type { Locale } from "@/lib/i18n"
 import { getPublicRouteByPath, getPublicUrl } from "@/lib/public-routes"
 import { routeMetadataContent } from "@/lib/route-metadata-content"
 import { siteConfig } from "@/lib/site-config"
+import { schemaRelations } from "@/lib/schema-relations"
 import { createPackageSchema, createBreadcrumbSchema, createFaqSchema, createItemListSchema, createServiceSchema, createWebPageSchema, type StructuredDataItem } from "@/lib/structured-data"
 import { serializeJsonLd } from "@/lib/json-ld"
 import { NonceScript } from "@/components/nonce-script"
@@ -22,11 +23,15 @@ export function PageJsonLd({ locale, path, content: contentOverride, serviceType
   }))
   const category = path === "/pricing/web" ? "web" : path === "/pricing/logo" ? "logo" : undefined
   const isService = route.metadataKey === "services" || logoService
+  const service = category
+    ? createPackageSchema(locale, url, category, content)
+    : isService
+      ? createServiceSchema({ locale, url, name: content.title, description: content.description, serviceTypes: logoService ? [locale === "tr" ? "Logo Tasarımı" : "Logo Design"] : serviceTypes })
+      : null
   const schemas = [
     createWebPageSchema({ route, locale, url, content, mainEntityId: isService || category ? `${url}#service` : absoluteItems?.length ? `${url}#item-list` : undefined }),
     ...(path === "/" ? [] : [createBreadcrumbSchema({ locale, url, pageName: content.title })]),
-    ...(category ? [createPackageSchema(locale, url, category, content)] : []),
-    ...(isService ? [createServiceSchema({ locale, url, name: content.title, description: content.description, serviceTypes: logoService ? [locale === "tr" ? "Logo Tasarımı" : "Logo Design"] : serviceTypes })] : []),
+    ...(service ? [{ ...service, ...schemaRelations(locale, siteConfig.url).service(path) }] : []),
     ...(faqs?.length ? [createFaqSchema({ url, faqs })] : []),
     ...(absoluteItems?.length ? [createItemListSchema({ url, name: content.title, items: absoluteItems })] : []),
   ]

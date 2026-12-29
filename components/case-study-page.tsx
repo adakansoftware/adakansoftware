@@ -11,6 +11,7 @@ import { withLocale } from "@/lib/i18n"
 import type { CaseStudyKey } from "@/lib/case-studies"
 import { getCaseStudy, getCaseStudyPaths } from "@/lib/case-studies"
 import { siteConfig } from "@/lib/site-config"
+import { schemaRelations } from "@/lib/schema-relations"
 import { createBreadcrumbSchema, createCreativeWorkSchema, createFaqSchema, createWebPageSchema } from "@/lib/structured-data"
 import { NonceScript } from "@/components/nonce-script"
 
@@ -24,7 +25,10 @@ export function CaseStudyPage({ studyKey, locale }: { studyKey: CaseStudyKey; lo
   const webPage = createWebPageSchema({ route: { path, metadataKey: "projects" }, locale, url, content: study.seo, mainEntityId: `${url}#project` })
   const schemas = [
     webPage,
-    createCreativeWorkSchema({ locale, url, name: study.title, description: study.summary, image, liveUrl: study.liveUrl }),
+    {
+      ...createCreativeWorkSchema({ locale, url, name: study.title, description: study.summary, image, liveUrl: study.liveUrl }),
+      ...schemaRelations(locale, siteConfig.url).project(studyKey),
+    },
     createBreadcrumbSchema({ locale, url, pageName: study.title, parents: [{ name: locale === "tr" ? "Projeler" : "Projects", url: projectsUrl }] }),
     createFaqSchema({ url, faqs: study.faqs }),
   ]
