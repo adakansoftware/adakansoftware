@@ -1,3 +1,4 @@
+import { PhoneLink } from "@/components/phone-link"
 import { withLocale, type Locale } from '@/lib/i18n'
 import { ArrowLink } from '@/components/editorial/links'
 import { Reveal } from '@/components/editorial/reveal'
@@ -30,7 +31,7 @@ export function CTASection({ locale = 'tr' }: { locale?: Locale }) {
 
         <Reveal
           delay={160}
-          className="mt-14 flex flex-col gap-5 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between md:mt-20"
+          className="mt-14 flex flex-col gap-5 border-t border-line pt-7 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between md:mt-20"
         >
           <a
             href={`mailto:${site.email}`}
@@ -38,6 +39,7 @@ export function CTASection({ locale = 'tr' }: { locale?: Locale }) {
           >
             {site.email}
           </a>
+          <PhoneLink locale={locale} />
           <p className="text-[14px] text-muted-foreground">{tr ? "İstanbul, Türkiye" : "Istanbul, Türkiye"}</p>
         </Reveal>
       </div>

@@ -1,3 +1,4 @@
+import { PhoneLink } from "@/components/phone-link"
 import Image from "next/image"
 import { Sculpture } from "@/components/brand/sculpture"
 import { LogoConstruction } from "@/components/editorial/diagrams"
@@ -363,6 +364,7 @@ export function ContactPageContent({ locale }: { locale: Locale }) {
             <h2 className="text-3xl font-bold">{content.noteTitle}</h2>
             <p className="mt-4 text-muted-foreground">{content.noteDescription}</p>
 
+            <div className="mt-4 text-lg"><PhoneLink locale={locale} /></div>
             <div className="mt-8">
               <ContactForm locale={locale} />
             </div>
