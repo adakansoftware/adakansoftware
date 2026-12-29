@@ -11,7 +11,7 @@ const checks = [
   { path: "/privacy", status: 200, htmlLang: "tr", includes: ["Gizlilik"] },
   { path: "/terms", status: 200, htmlLang: "tr", includes: ["Kullanım"] },
   { path: "/en/about", status: 200, htmlLang: "en", includes: ["About", "/en/services"] },
-  { path: "/en/contact", status: 200, htmlLang: "en", includes: ["WhatsApp", "Send Email"] },
+  { path: "/en/contact", status: 200, htmlLang: "en", includes: ["WhatsApp", "mailto:", "tel:+", "contact-project"] },
   { path: "/en/privacy", status: 200, htmlLang: "en", includes: ["Privacy"] },
   { path: "/en/terms", status: 200, htmlLang: "en", includes: ["Terms"] },
   { path: "/tr/about", status: 307, locationPath: "/about" },

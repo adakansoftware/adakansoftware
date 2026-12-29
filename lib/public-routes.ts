@@ -123,9 +123,13 @@ export function buildLlmsText({
   routes: readonly PublicRoute[]
 }) {
   const links = routes
-    .filter((route) => route.llms)
-    .map((route) => `- [${route.path === "/" ? name : route.path.slice(1)}](${getPublicUrl(route, "tr", baseUrl)})`)
+    .filter((route) => route.llms && route.indexable !== false)
+    .map((route) => {
+      const label = route.path === "/" ? name : route.path.slice(1)
+      const en = route.localizedPaths?.en ?? route.path
+      return `- [${label}](${getPublicUrl(route, "tr", baseUrl)}) · [${en === "/" ? name : en.slice(1)} (EN)](${getPublicUrl(route, "en", baseUrl)})`
+    })
     .join("\n")
 
-  return `# ${name}\n\n${location}. Design, logo design, and web development studio.\n\n## Canonical public pages\n${links}\n\nEnglish equivalents are available under /en.\n`
+  return `# ${name}\n\n> ${location}. Web design, custom software, workflow automation, UI/UX and logo design.\n\n## Canonical public pages\n\nTurkish pages are paired with their English versions. Pricing is in TRY for Turkish pages and USD for English pages.\n\n${links}\n`
 }

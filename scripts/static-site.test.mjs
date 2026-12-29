@@ -23,6 +23,9 @@ test('every sitemap page has correct canonical, indexing, alternates and schema 
     const path = new URL(entry.url).pathname
     const html = await readFile(new URL(path === '/' ? 'index.html' : `${path.slice(1)}.html`, assets), 'utf8')
     verifySeoDocument(html, entry)
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? ''
+    assert.match(main, /<h1\b/i, `Missing server-rendered heading on ${path}`)
+    assert.doesNotMatch(main, /Yükleniyor · Loading/, path)
   }
 })
 test('static HTML retains Turkish and English language, metadata, and JSON-LD', async () => {
@@ -39,4 +42,21 @@ test('static admin shell never publishes server configured identity', async () =
   const html = await readFile(new URL('admin.html', assets), 'utf8')
   assert.doesNotMatch(html, /static-export-secret-identity@example\.invalid/)
   assert.match(html, /Yönetici/)
+})
+
+test('crawler files publish sitemap, protected path exclusions and valid localized links', async () => {
+  const robots = await readFile(new URL('robots.txt', assets), 'utf8')
+  for (const line of ['User-Agent: *', 'Allow: /', 'Disallow: /api/', 'Disallow: /admin', 'Disallow: /en/admin', 'Sitemap: https://adakansoftware.com/sitemap.xml']) {
+    assert.ok(robots.split(/\r?\n/).includes(line), line)
+  }
+  const urls = new Set(readSitemapEntries(await readFile(new URL('sitemap.xml', assets), 'utf8')).map(entry => new URL(entry.url).href))
+  const index = await readFile(new URL('llms.txt', assets), 'utf8')
+  const pairs = index.split('\n').filter(line => line.startsWith('- ['))
+  assert.ok(pairs.length > 0)
+  for (const line of pairs) {
+    const links = [...line.matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(match => new URL(match[1]))
+    assert.equal(links.length, 2, line)
+    assert.match(links[1].pathname, /^\/en(?:\/|$)/)
+    for (const link of links) assert.ok(urls.has(link.href), link.href)
+  }
 })

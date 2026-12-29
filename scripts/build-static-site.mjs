@@ -22,7 +22,8 @@ for (const name of ['app', 'components', 'hooks', 'lib', 'public', 'styles', 'pa
   try {
     await cp(resolve(root, name), resolve(staging, name), {
       recursive: true,
-      filter: (source) => !['app/api', 'app/og'].includes(relative(root, source).replaceAll('\\', '/')),
+      // Export complete HTML instead of streaming the main content behind a loading boundary.
+      filter: (source) => !['app/api', 'app/og', 'app/loading.tsx', 'app/[locale]/loading.tsx'].includes(relative(root, source).replaceAll('\\', '/')),
     })
   } catch (error) {
     if (error.code !== 'ENOENT' || !['hooks', 'styles', 'next-env.d.ts'].includes(name)) throw error
@@ -38,7 +39,7 @@ await writeFile(resolve(staging, 'components/static-root-layout.tsx'), layout.re
 await rm(resolve(staging, 'app/layout.tsx'))
 await mkdir(resolve(staging, 'app/(tr)'), { recursive: true })
 for (const entry of await readdir(resolve(staging, 'app'), { withFileTypes: true })) {
-  if (['(tr)', '[locale]'].includes(entry.name) || entry.name.endsWith('.css')) continue
+  if (['(tr)', '[locale]', 'robots.ts'].includes(entry.name) || entry.name.endsWith('.css')) continue
   await rename(resolve(staging, 'app', entry.name), resolve(staging, 'app/(tr)', entry.name))
 }
 await writeFile(resolve(staging, 'app/(tr)/layout.tsx'), `import RootLayout from '@/components/static-root-layout'\nexport { metadata, viewport } from '@/components/static-root-layout'\nexport default function Layout({children}: {children: React.ReactNode}) { return <RootLayout params={Promise.resolve({locale:'tr'})}>{children}</RootLayout> }\n`)

@@ -1,3 +1,5 @@
+import { whatsAppPhoneNumber } from "./contact-links.ts"
+
 type PublicRouteLike = {
   path: string
   metadataKey: string
@@ -35,6 +37,8 @@ export function createOrganizationSchema({
   logo: string
   sameAs: string[]
 }) {
+  const digits = whatsAppPhoneNumber.replace(/\D/g, "")
+  const telephone = digits ? `+${digits}` : undefined
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -43,6 +47,7 @@ export function createOrganizationSchema({
     alternateName: ["Adakan", "Adakan Yazılım"],
     url,
     email,
+    telephone,
     logo,
     image: `${url}/og`,
     description: locale === "tr"
@@ -56,7 +61,8 @@ export function createOrganizationSchema({
     contactPoint: {
       "@type": "ContactPoint",
       email,
-      url: `${url}/contact`,
+      telephone,
+      url: `${url}${locale === "en" ? "/en" : ""}/contact`,
       contactType: "customer service",
       availableLanguage: ["Turkish", "English"],
     },
