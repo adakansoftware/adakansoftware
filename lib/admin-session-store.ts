@@ -10,14 +10,14 @@ function sessionIdHash(sessionId: string) {
 
 export function createAdminSessionStore(query: Query) {
   return {
-    async create(sessionId: string, email: string, expiresAt: number) {
+    async create(sessionId: string, email: string, expiresAt: number, factorId: string | null = null) {
       await query(
         `with expired as (
            delete from admin_sessions where expires_at <= now()
          )
-         insert into admin_sessions (session_id_hash, email, expires_at)
-         values ($1, $2, to_timestamp($3 / 1000.0))`,
-        [sessionIdHash(sessionId), email, expiresAt],
+         insert into admin_sessions (session_id_hash, email, expires_at, factor_id)
+         values ($1, $2, to_timestamp($3 / 1000.0), $4)`,
+        [sessionIdHash(sessionId), email, expiresAt, factorId],
       )
     },
 
@@ -26,6 +26,7 @@ export function createAdminSessionStore(query: Query) {
         `select exists(
            select 1 from admin_sessions
            where session_id_hash = $1 and revoked_at is null
+             and factor_id is not distinct from (select factor_id from admin_totp where singleton)
              and expires_at > to_timestamp($2 / 1000.0)
          ) as active`,
         [sessionIdHash(sessionId), now],

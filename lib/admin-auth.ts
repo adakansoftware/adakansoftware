@@ -28,7 +28,7 @@ export async function isAdmin() {
   }
 }
 
-export async function adminCookie() {
+export async function adminCookie(factorId: string | null) {
   if (!hasAdminSessionConfiguration()) {
     throw new Error("Admin session configuration is incomplete.")
   }
@@ -45,7 +45,7 @@ export async function adminCookie() {
     Date.now(),
   )
   if (!session) throw new Error("Admin session could not be created.")
-  await getAdminSessionStore().create(session.sessionId, session.email, session.expiresAt)
+  await getAdminSessionStore().create(session.sessionId, session.email, session.expiresAt, factorId)
   return value
 }
 export { cookieName }

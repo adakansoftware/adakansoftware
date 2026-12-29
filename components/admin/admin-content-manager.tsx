@@ -4,6 +4,7 @@ import { FormEvent, useEffect, useMemo, useState } from "react"
 import { Archive, Eye, LogOut, Plus, RotateCcw, Save, Trash2 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { AdminAuthenticator } from "./admin-authenticator"
 import { AdminContactInbox } from "@/components/admin/admin-contact-inbox"
 
 type ContentKind = "projects" | "logo_works"
@@ -79,6 +80,7 @@ export function AdminContentManager({ email, requiresPublish = false }: { email:
 
   return <div className="mx-auto min-h-screen max-w-6xl px-5 py-10 sm:px-8">
     <header className="mb-10 flex flex-col gap-5 border-b border-border/50 pb-7 sm:flex-row sm:items-end sm:justify-between"><div><p className="section-kicker">Yönetim paneli</p><h1 className="mt-3 text-3xl font-bold">İçerikleri yönet</h1><p className="mt-2 text-sm text-muted-foreground">{email}</p></div><Button variant="outline" onClick={() => void logout()}><LogOut /> Çıkış</Button></header>
+    <AdminAuthenticator />
     <div className="mb-8 flex gap-2">{(["projects", "logo_works"] as const).map((item) => <Button key={item} variant={kind === item ? "default" : "outline"} onClick={() => setKind(item)}>{item === "projects" ? "Projeler" : "Logolar"}</Button>)}<Button variant="ghost" onClick={() => setEditing(emptyRow(kind))}><Plus /> Yeni ekle</Button></div>
     <div className="mb-8 grid gap-3 sm:grid-cols-3">{[{ label: "Yayında", value: stats.published }, { label: "Taslak", value: stats.draft }, { label: "Arşiv", value: stats.archived }].map((item) => <div key={item.label} className="rounded-xl border border-border/50 bg-card/25 p-4"><p className="text-xs text-muted-foreground">{item.label}</p><p className="mt-1 text-2xl font-bold">{item.value}</p></div>)}</div>
     <div className="mb-5 flex flex-col gap-3 sm:flex-row"><label className="sr-only" htmlFor="content-search">İçerik ara</label><input id="content-search" className="h-10 flex-1 rounded-md border border-border/60 bg-background/50 px-3 text-sm" placeholder="İçerik ara…" value={query} onChange={(event) => setQuery(event.target.value)} /><label className="sr-only" htmlFor="content-status">İçerik durumu</label><select id="content-status" className="h-10 rounded-md border border-border/60 bg-background/50 px-3 text-sm" value={status} onChange={(event) => setStatus(event.target.value as typeof status)}><option value="all">Tümü</option><option value="published">Yayında</option><option value="draft">Taslak</option><option value="archived">Arşiv</option></select></div>

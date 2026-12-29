@@ -1,4 +1,7 @@
-import { adminCookie, adminSessionMaxAgeSeconds, cookieName } from "@/lib/admin-auth"
+import { cookies } from "next/headers"
+import { adminCookie, adminSessionMaxAgeSeconds, cookieName, isAdmin } from "@/lib/admin-auth"
+import { adminFactors, beginEnrollment } from "@/lib/admin-totp"
+import { getNeonSql } from "@/lib/neon"
 import { matchesAdminCredentials } from "@/lib/admin-login-credentials"
 import { hasAdminLoginConfiguration } from "@/lib/admin-login-config"
 import { getAdminSessionMutationRequestError, readAdminLoginCredentials } from "@/lib/admin-session-request"
@@ -55,8 +58,29 @@ export async function POST(request: Request) {
     return jsonResponse({ ok: false }, { status: 401, requestId })
   }
 
+  const sql = getNeonSql()
+  const factors = adminFactors((query, params) => sql.query(query, params))
+  const current = await factors.current()
+  if (credentials.setup) {
+    const session = (await cookies()).get(cookieName)?.value
+    if (!session || current || !(await isAdmin())) return jsonResponse({ ok: false }, { status: 403, requestId })
+    if (!credentials.enrollment) {
+      return jsonResponse(await beginEnrollment(email, session, Date.now()), { requestId })
+    }
+    if (!(await factors.activate(email, session, credentials.enrollment, credentials.code, Date.now()))) {
+      return jsonResponse({ ok: false }, { status: 401, requestId })
+    }
+    await clearAdminLoginFailures(clientIp, email)
+    return jsonResponse({ ok: true }, { requestId })
+  }
+  if (current && !credentials.code) {
+    return jsonResponse({ requiresCode: true }, { status: 401, requestId })
+  }
+  if (current && !(await factors.consume(current, credentials.code, Date.now()))) {
+    return jsonResponse({ ok: false }, { status: 401, requestId })
+  }
   await clearAdminLoginFailures(clientIp, email)
   const response = jsonResponse({ ok: true, email }, { requestId })
-  response.cookies.set(cookieName, await adminCookie(), { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/", maxAge: adminSessionMaxAgeSeconds })
+  response.cookies.set(cookieName, await adminCookie(current?.id ?? null), { httpOnly: true, sameSite: "strict", secure: process.env.NODE_ENV === "production", path: "/", maxAge: adminSessionMaxAgeSeconds })
   return response
 }

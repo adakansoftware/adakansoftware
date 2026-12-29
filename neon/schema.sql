@@ -87,3 +87,14 @@ create table if not exists admin_sessions (
 );
 
 create index if not exists admin_sessions_expires_at_idx on admin_sessions (expires_at);
+
+create table if not exists admin_totp (
+  singleton boolean primary key default true check (singleton),
+  factor_id uuid not null unique,
+  encrypted_seed text not null,
+  last_step bigint not null,
+  recovery_hashes text[] not null,
+  created_at timestamptz not null default now()
+);
+
+alter table admin_sessions add column if not exists factor_id uuid;
