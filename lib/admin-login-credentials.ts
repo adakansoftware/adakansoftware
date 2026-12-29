@@ -1,3 +1,6 @@
+import { pbkdf2Async } from "@noble/hashes/pbkdf2.js"
+import { sha256 } from "@noble/hashes/sha2.js"
+
 const encoder = new TextEncoder()
 const algorithm = "pbkdf2-sha256"
 const digestLength = 32
@@ -47,13 +50,20 @@ function constantTimeEqual(left: Uint8Array, right: Uint8Array) {
 }
 
 async function derivePassword(password: string, salt: Uint8Array, iterations: number) {
-  const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"])
-  const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations },
-    key,
-    digestLength * 8,
-  )
-  return new Uint8Array(bits)
+  const bytes = encoder.encode(password)
+  try {
+    const key = await crypto.subtle.importKey("raw", bytes, "PBKDF2", false, ["deriveBits"])
+    const bits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", hash: "SHA-256", salt: salt as BufferSource, iterations },
+      key,
+      digestLength * 8,
+    )
+    return new Uint8Array(bits)
+  } catch (error) {
+    if (!(error instanceof Error) || error.name !== "NotSupportedError") throw error
+    // Some Worker runtimes restrict native PBKDF2. Keep the exact stored parameters.
+    return pbkdf2Async(sha256, bytes, salt, { c: iterations, dkLen: digestLength })
+  }
 }
 
 export function isAdminPasswordHash(value: string | undefined) {
