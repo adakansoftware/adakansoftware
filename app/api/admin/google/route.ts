@@ -38,11 +38,12 @@ export async function GET(request: Request) {
     if (!code || url.searchParams.get("state") !== digest("state:" + verifier)) return failed()
     stage = "exchange"
     const res = await fetch("https://oauth2.googleapis.com/token", {
-      method: "POST", redirect: "error", headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      // Workers supports manual redirects. Never forward the client secret to a redirect target.
+      method: "POST", redirect: "manual", headers: { "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ client_id: id, client_secret: secret, code, code_verifier: verifier,
         grant_type: "authorization_code", redirect_uri: callback }).toString(),
     })
-    if (!res.ok) return failed("HTTP" + res.status)
+    if (res.status !== 200) return failed("HTTP" + res.status)
     stage = "identity"
     const data = await res.json() as { id_token?: string }
     if (!data.id_token || !await verifyIdentity(data.id_token, digest("nonce:" + verifier))) return failed()
