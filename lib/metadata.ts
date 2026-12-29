@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { blogFeedPath } from "./blog-feed"
 
 import type { Locale } from "@/lib/i18n"
 import { siteConfig } from "@/lib/site-config"
@@ -51,6 +52,7 @@ export function createPageMetadata({
     description,
     keywords,
     alternates: {
+      types: { "application/atom+xml": createAbsolutePageUrl(blogFeedPath(locale)) },
       canonical: canonicalUrl,
       languages: {
         tr: createAbsolutePageUrl(paths.tr),

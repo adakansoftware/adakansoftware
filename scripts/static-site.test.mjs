@@ -4,8 +4,36 @@ import { readFile } from 'node:fs/promises'
 import test from 'node:test'
 import { readSitemapEntries, verifySeoDocument } from './seo-document.mjs'
 import { ogPages } from '../lib/og-pages.ts'
+import { getBlogPostPaths } from '../lib/blog-posts.ts'
+import { getCaseStudyPaths } from '../lib/case-studies.ts'
 
 const assets = new URL('../.free-worker/assets/', import.meta.url)
+test('localized feeds cover all articles and sector guides have contextual links', async () => {
+  for (const locale of ['tr', 'en']) {
+    const prefix = locale === 'tr' ? '' : '/en'
+    const feed = locale === 'tr' ? 'feed.xml' : 'feed-en.xml'
+    const xml = await readFile(new URL(feed, assets), 'utf8')
+    const posts = getBlogPostPaths()
+    assert.equal(xml.match(/<entry>/g)?.length, posts.length)
+    for (const post of posts) {
+      assert.ok(xml.includes(`<id>https://adakansoftware.com${prefix}${post[locale]}</id>`))
+    }
+    const routes = [...posts, ...getCaseStudyPaths()]
+    const path = key => prefix + routes.find(route => route.key === key)[locale]
+    async function checkLink(from, to) {
+      const html = await readFile(new URL(from.slice(1) + '.html', assets), 'utf8')
+      assert.ok(html.includes(`href="https://adakansoftware.com/${feed}"`), from)
+      assert.ok(html.includes(`href="${to}"`), `${from} → ${to}`)
+    }
+    for (const study of getCaseStudyPaths()) {
+      const guide = path(study.key === 'inci-kuyumculuk' ? 'jewelry-guide' : 'excavation-guide')
+      await checkLink(path(study.key), guide)
+      await checkLink(guide, path(study.key))
+    }
+    await checkLink(prefix + '/pricing/yazilim', path('restaurant-guide'))
+    await checkLink(path('restaurant-guide'), prefix + '/demos')
+  }
+})
 test('all registered preview images are valid 1200 by 630 PNG assets', async () => {
   for (const key of Object.keys(ogPages)) {
     for (const locale of ['tr', 'en']) {

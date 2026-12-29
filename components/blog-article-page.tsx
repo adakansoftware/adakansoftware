@@ -1,3 +1,4 @@
+import { ContextualCopy } from "@/components/contextual-copy"
 import Link from "next/link"
 import { ArrowLeft, ArrowRight, Check } from "lucide-react"
 
@@ -48,7 +49,7 @@ export function BlogArticlePage({ locale, post }: { locale: Locale; post: BlogPo
             <section key={section.heading} className="mb-14 scroll-mt-28">
               <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">{section.heading}</h2>
               <div className="mt-5 space-y-5 text-[1.05rem] leading-8 text-muted-foreground">
-                {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                {section.paragraphs.map((paragraph) => <p key={paragraph}><ContextualCopy source={post.key} locale={locale} text={paragraph} /></p>)}
               </div>
               {section.bullets?.length ? (
                 <ul className="mt-6 grid gap-3 rounded-2xl border border-border/60 bg-card/35 p-5 sm:grid-cols-2 sm:p-6">

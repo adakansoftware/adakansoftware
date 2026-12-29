@@ -1,3 +1,4 @@
+import { ContextualCopy } from "@/components/contextual-copy"
 import { pricingRates, startingPrice } from "@/lib/pricing-rates"
 import { pricingTerms } from "@/lib/pricing-terms"
 import { quoteHref } from "@/lib/quote-options"
@@ -146,7 +147,7 @@ export function PricingSection({ locale, category, asPage = false, compact = fal
     <section key={section.id} id={section.id} className={`studio-section studio-soft${asPage ? " studio-pricing-page" : ""}`}>
       <div className="studio-container">
         <Heading>{section.title}</Heading>
-        <p className="studio-section-description">{section.description}{category && index === 0 && copy.groups.map((group) => <span key={group.id}> · <Link className="studio-link" href={withLocale(`/pricing/${group.id}`, locale)}>{group.title}</Link></span>)}</p>
+        <p className="studio-section-description"><ContextualCopy source={"software"} locale={locale} text={section.description} />{category && index === 0 && copy.groups.map((group) => <span key={group.id}> · <Link className="studio-link" href={withLocale(`/pricing/${group.id}`, locale)}>{group.title}</Link></span>)}</p>
         <p className="mt-4 text-sm text-muted-foreground">{category === "logo" ? (locale === "tr" ? "Logo bedeli tek seferliktir. Ek tasarım talepleri ayrıca fiyatlanır; vergi durumu ve nihai toplam yazılı teklifte belirtilir." : "Logo design is a one-off fee. Extra design requests are quoted separately; tax treatment and the final total are stated in writing.") : locale === "tr" ? "Proje bedeli tek seferliktir. Alan adı, barındırma ve isteğe bağlı bakım ayrıca fiyatlanır. Vergi durumu ve nihai toplam yazılı teklifte belirtilir." : "Project fees are one-off. Domain, hosting and optional maintenance are priced separately. Tax treatment and the final total are stated in the written quote."}</p>
         <div className="studio-pricing">{section.items.map((item, itemIndex) => (
           <article key={item.name} className={"studio-price-card" + (item.featured ? " studio-price-featured" : "")}>

@@ -1,3 +1,4 @@
+import { ContextualCopy } from "@/components/contextual-copy"
 import { getOptimizedProjectImage } from "@/lib/project-image-assets"
 import Image from "next/image"
 import Link from "next/link"
@@ -65,7 +66,7 @@ export function CaseStudyPage({ studyKey, locale }: { studyKey: CaseStudyKey; lo
             {study.sections.map(section => (
               <section key={section.heading}>
                 <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{section.heading}</h2>
-                <div className="mt-6 space-y-5 text-base leading-8 text-muted-foreground">{section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+                <div className="mt-6 space-y-5 text-base leading-8 text-muted-foreground">{section.paragraphs.map(paragraph => <p key={paragraph}><ContextualCopy source={studyKey} locale={locale} text={paragraph} /></p>)}</div>
                 {section.bullets ? <ul className="mt-6 grid gap-3 sm:grid-cols-2">{section.bullets.map(item => <li key={item} className="rounded-xl border border-border/40 bg-background/40 p-4 text-sm">{item}</li>)}</ul> : null}
               </section>
             ))}

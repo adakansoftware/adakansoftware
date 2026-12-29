@@ -87,6 +87,7 @@ export function createAssetHandler(manifest: Manifest, api: ApiHandler) {
     const headers = new Headers(asset.headers)
     headers.delete('set-cookie')
     headers.set('Cache-Control', admin ? 'no-store' : file.startsWith('/_next/static/') ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate')
+    if (file === '/feed.xml' || file === '/feed-en.xml') headers.set('Content-Type', 'application/atom+xml; charset=utf-8')
     if (file.endsWith('.txt') || file.endsWith('.rsc')) headers.set('Content-Type', file === '/robots.txt' || file === '/llms.txt' || file.startsWith('/.well-known/') ? 'text/plain; charset=utf-8' : 'text/x-component')
     headers.set('Vary', 'RSC')
     return secure(new Response(asset.body, { status, headers }), head, file.endsWith('.html') ? csp : undefined, admin)
