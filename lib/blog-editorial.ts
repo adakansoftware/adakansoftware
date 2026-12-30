@@ -4,18 +4,21 @@ import type { Locale } from "./i18n.ts"
 type EditorialSource = { name: string; href: string }
 
 const relatedKeys: Record<BlogPostKey, BlogPostKey[]> = {
+  "search-visibility-guide": ["nextjs-seo-performance", "corporate-website-cost"],
   "jewelry-guide": ["corporate-website-cost", "website-vs-web-app"],
   "excavation-guide": ["corporate-website-cost", "business-automation-guide"],
   "restaurant-guide": ["custom-software-guide", "business-automation-guide"],
   "logo-design-guide": ["corporate-website-cost", "website-vs-web-app"],
   "custom-software-guide": ["website-vs-web-app", "business-automation-guide"],
   "corporate-website-cost": ["logo-design-guide", "website-vs-web-app", "nextjs-seo-performance"],
-  "nextjs-seo-performance": ["corporate-website-cost", "custom-software-guide"],
+  "nextjs-seo-performance": ["corporate-website-cost", "custom-software-guide", "search-visibility-guide"],
   "website-vs-web-app": ["custom-software-guide", "business-automation-guide"],
   "business-automation-guide": ["custom-software-guide", "website-vs-web-app"],
 }
 
 const sourceUrls = {
+  aiSearch: "https://developers.google.com/search/docs/fundamentals/ai-optimization-guide",
+  schema: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies",
   helpfulContent: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content",
   crawlableLinks: "https://developers.google.com/search/docs/crawling-indexing/links-crawlable",
   javascriptSeo: "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics",
@@ -40,6 +43,10 @@ const sectorSources = {
 }
 
 const sources: Record<BlogPostKey, Record<Locale, EditorialSource[]>> = {
+  "search-visibility-guide": {
+    tr: [{ name: "Google Arama’da üretken yapay zekâ", href: sourceUrls.aiSearch }, { name: "Google yapılandırılmış veri kuralları", href: sourceUrls.schema }],
+    en: [{ name: "Google Search guidance on generative AI", href: sourceUrls.aiSearch }, { name: "Google structured data guidelines", href: sourceUrls.schema }],
+  },
   ...sectorSources,
   "logo-design-guide": {
     tr: [{ name: "MDN: SVG vektörel grafik biçimi", href: "https://developer.mozilla.org/en-US/docs/Web/SVG" }, { name: "MDN: Görsel dosya türleri", href: "https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types" }],

@@ -37,6 +37,15 @@ export const generatedRoutes = [
     }
   },
   {
+    "tr": "/blog/seo-geo-hizmeti-teklif-rehberi",
+    "en": "/blog/seo-geo-service-proposal-guide",
+    "key": "blog--seo-geo-hizmeti-teklif-rehberi",
+    "titles": {
+      "tr": "SEO ve GEO Hizmeti Neleri Kapsar? Teklif Rehberi",
+      "en": "SEO and GEO Services | Proposal Checklist"
+    }
+  },
+  {
     "tr": "/blog/logo-tasarimi-secim-ve-teslim-rehberi",
     "en": "/blog/logo-design-selection-and-delivery-guide",
     "key": "logo-guide",

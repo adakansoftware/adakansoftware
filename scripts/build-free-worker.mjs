@@ -6,7 +6,6 @@ import { resolve, dirname, relative, isAbsolute } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { secureDocument } from './static-security.mjs'
-import { ogPages } from '../lib/og-pages.ts'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 process.chdir(root)
@@ -15,6 +14,8 @@ if (!process.argv.includes('--skip-static')) {
   const child = spawnSync(process.execPath, ['scripts/build-static-site.mjs', ...(process.argv.includes('--fixtures') ? ['--fixtures'] : [])], { stdio: 'inherit', env: process.env })
   if (child.status !== 0) process.exit(child.status ?? 1)
 }
+// The static build regenerates the route list used by ogPages.
+const { ogPages } = await import('../lib/og-pages.ts')
 const output = resolve(root, '.free-worker')
 const assets = resolve(output, 'assets')
 await mkdir(resolve(assets, 'og-static'), { recursive: true })

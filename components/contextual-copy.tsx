@@ -26,7 +26,12 @@ type Reference = [tr: string, en: string, target: Destination]
 const references: Partial<Record<Destination | ServicePageSlug | "software", Reference[]>> = {
   "software-development": [["Çalışma yöntemimiz", "Our delivery process", "approach"]],
   "web-application-development": [["Çalışma yöntemimiz", "Our delivery process", "approach"]],
+  "search-visibility-guide": [
+    ["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"],
+    ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],
+  ],
   "web-development": [
+    ["SEO ve GEO", "SEO and GEO", "search-visibility-guide"],
     ["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"],
     ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],
   ],

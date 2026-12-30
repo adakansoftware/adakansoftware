@@ -1,8 +1,10 @@
 import { sectorGuides } from "./sector-guides.ts"
+import { searchVisibilityGuide } from "./search-visibility-guide.ts"
 import type { Locale } from "@/lib/i18n"
 import { logoDesignGuide } from "./logo-design-guide.ts"
 
 export const blogPostKeys = [
+  "search-visibility-guide",
   "logo-design-guide",
   "custom-software-guide",
   "corporate-website-cost",
@@ -40,6 +42,7 @@ export type BlogPost = {
 const releaseDate = "2026-09-25"
 
 const postDates: Record<BlogPostKey, string> = {
+  "search-visibility-guide": "2026-12-31",
   "logo-design-guide": "2026-11-26",
   "custom-software-guide": releaseDate,
   "corporate-website-cost": releaseDate,
@@ -52,6 +55,7 @@ const postDates: Record<BlogPostKey, string> = {
 }
 
 const posts = {
+  "search-visibility-guide": searchVisibilityGuide,
   ...sectorGuides,
   "logo-design-guide": logoDesignGuide,
   "custom-software-guide": {
