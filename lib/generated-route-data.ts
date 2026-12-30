@@ -149,7 +149,7 @@ export const generatedRoutes = [
     "en": "/istanbul-software-company",
     "key": "istanbul-yazilim-sirketi",
     "titles": {
-      "tr": "İstanbul Web Yazılım ve Uygulama Geliştirme",
+      "tr": "İstanbul Yazılım Şirketi | Web Yazılım ve CRM",
       "en": "Istanbul Software Company and Web Design"
     }
   },
@@ -158,7 +158,7 @@ export const generatedRoutes = [
     "en": "/van-software-company",
     "key": "van-yazilim-firmasi",
     "titles": {
-      "tr": "Van Yazılım Hizmetleri ve Web Tasarım",
+      "tr": "Van Yazılım Firması | Web Tasarım ve Özel Yazılım",
       "en": "Software Development and Web Design for Van"
     }
   },

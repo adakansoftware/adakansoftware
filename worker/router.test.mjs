@@ -9,6 +9,17 @@ new Function('require', 'module', 'exports', bundled.outputFiles[0].text)(create
 const { createAssetHandler } = testModule.exports
 const manifest = { files: ['/index.html', '/index.txt', '/admin.html', '/admin.txt', '/admin.segments/_tree.segment.rsc', '/admin/login/__next._full.txt', '/404.html', '/x.css'], pages: { '/': { file: '/index.html', csp: "script-src 'sha256-test'" }, '/admin': { file: '/admin.html', csp: "script-src 'sha256-admin'" }, '/404': { file: '/404.html', csp: "default-src 'none'" } } }
 
+test('IndexNow verification returns plain text without changing React payloads', async () => {
+  const file = '/' + 'a'.repeat(32) + '.txt'
+  const handle = createAssetHandler({ ...manifest, files: [...manifest.files, file] }, async () => null)
+  const env = { ASSETS: { fetch: async () => new Response('test') } }
+  for (const [path, type] of [[file, 'text/plain'], ['/index.txt', 'text/x-component']]) {
+    const response = await handle(new Request('https://adakansoftware.com' + path), env)
+    assert.equal(response.status, 200)
+    assert.equal(response.headers.get('content-type').split(';')[0], type)
+  }
+})
+
 test('logo pricing and bilingual guide previews resolve to their own image assets', async () => {
   const files = ['home', 'pricing-logo', 'logo-guide'].flatMap(key => ['tr', 'en'].map(locale => `/og-static/${key}-${locale}.png`))
   const handle = createAssetHandler({ ...manifest, files: [...manifest.files, ...files] }, async () => new Response(null, { status: 401 }))

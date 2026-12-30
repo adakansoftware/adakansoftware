@@ -19,6 +19,14 @@ type Destination = (typeof destinations)[number]["key"] | "demos"
 type Reference = [tr: string, en: string, target: Destination]
 
 const references: Partial<Record<Destination | "software", Reference[]>> = {
+  van: [
+    ["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"],
+    ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],
+  ],
+  istanbul: [
+    ["Z Grup İnşaat", "Z Grup İnşaat", "z-grup-insaat"],
+    ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],
+  ],
   "inci-kuyumculuk": [["Van’daki", "in Van", "van"], ["ürün referansını", "reference of a piece", "jewelry-guide"]],
   "salihogullari-hafriyat": [
     ["Hafriyat ve iş makinesi hizmetlerinde", "Excavation and machinery", "excavation-guide"],

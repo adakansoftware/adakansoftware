@@ -44,8 +44,8 @@ export const publicRoutes = [
   { path: "/careers", metadataKey: "careers", llms: false, indexable: false, lastModified: siteContentRevision },
   { path: "/contact", metadataKey: "contact", llms: true, lastModified: "2026-11-28" },
   { path: "/demos", metadataKey: "demos", llms: true, lastModified: siteContentRevision, images: ["/demos/tableflow-pos-dashboard.png", "/projects/optimized/z-grup-insaat-cover.webp", "/demos/adakan-dental-clinic.png", "/projects/optimized/sallihogullari-hafriyat-cover.webp"] },
-  { path: "/istanbul-yazilim-sirketi", localizedPaths: { tr: "/istanbul-yazilim-sirketi", en: "/istanbul-software-company" }, metadataKey: "istanbulSoftwareCompany", llms: true, lastModified: "2026-12-29" },
-  { path: "/van-yazilim-firmasi", localizedPaths: { tr: "/van-yazilim-firmasi", en: "/van-software-company" }, metadataKey: "vanSoftwareCompany", llms: true, lastModified: "2026-12-29" },
+  { path: "/istanbul-yazilim-sirketi", localizedPaths: { tr: "/istanbul-yazilim-sirketi", en: "/istanbul-software-company" }, metadataKey: "istanbulSoftwareCompany", llms: true, lastModified: "2026-12-30" },
+  { path: "/van-yazilim-firmasi", localizedPaths: { tr: "/van-yazilim-firmasi", en: "/van-software-company" }, metadataKey: "vanSoftwareCompany", llms: true, lastModified: "2026-12-30" },
   { path: "/logo", metadataKey: "logo", llms: true, lastModified: "2026-12-18", images: ["/projects/optimized/tobilnet-logo.webp", "/projects/optimized/z-grup-logo.webp", "/projects/optimized/salihogullari-hafriyat-logo.webp", "/projects/optimized/adakan-hafriyat-insaat-logo.webp", "/projects/optimized/adakan-software-logo.webp"] },
   { path: "/privacy", metadataKey: "privacy", llms: false, lastModified: "2026-09-30" },
   { path: "/pricing", metadataKey: "pricing", llms: true, lastModified: "2026-11-28" },
@@ -55,7 +55,7 @@ export const publicRoutes = [
   { path: "/services", metadataKey: "services", llms: true, lastModified: "2026-11-27" },
   { path: "/services/software-development", metadataKey: "services", llms: true, lastModified: "2026-11-18" },
   { path: "/services/web-development", metadataKey: "services", llms: true, lastModified: "2026-11-27" },
-  { path: "/services/nextjs-development", metadataKey: "services", llms: true, lastModified: "2026-11-18" },
+  { path: "/services/nextjs-development", metadataKey: "services", llms: true, lastModified: "2026-12-30" },
   { path: "/services/web-application-development", metadataKey: "services", llms: true, lastModified: "2026-11-18" },
   { path: "/services/business-automation", metadataKey: "services", llms: true, lastModified: "2026-11-18" },
   { path: "/services/ui-ux-design", metadataKey: "services", llms: true, lastModified: "2026-11-18" },
@@ -146,5 +146,5 @@ export function buildLlmsText({
     const label = category === "logo" ? "Logo tasarımı / Logo design" : "Web sitesi / Website"
     return label + " — " + startingPrice(amount, "tr") + " (TRY) · " + startingPrice(amount, "en") + " (USD)"
   }).join("\n\n")
-  return `# ${name}\n\n> ${location}. Web design, custom software, workflow automation, UI/UX and logo design.\n\n${contact}## Başlangıç fiyatları / Starting prices\n\n${prices}\n\nÖzel yazılım için kapsam belirlenerek teklif verilir. / Custom software is quoted by scope.\n\n## Canonical public pages\n\nTurkish pages are paired with their English versions. Pricing is in TRY for Turkish pages and USD for English pages.\n\n${links}\n`
+  return `# ${name}\n\n> ${location}. Web design, custom software, workflow automation, UI/UX and logo design.\n\nAdakan Software İstanbul merkezlidir. Van’daki işletmelere uzaktan hizmet verir. İnci Kuyumculuk için Van’da ürün kataloğu, Salihoğulları Hafriyat için Adana’da hizmet ve filo sayfaları geliştirdi.\n\n${contact}## Başlangıç fiyatları / Starting prices\n\n${prices}\n\nÖzel yazılım için kapsam belirlenerek teklif verilir. / Custom software is quoted by scope.\n\n## Canonical public pages\n\nTurkish pages are paired with their English versions. Pricing is in TRY for Turkish pages and USD for English pages.\n\n${links}\n`
 }

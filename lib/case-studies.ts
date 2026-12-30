@@ -51,9 +51,9 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
       ],
       sections: [
         {
-          heading: "Vitrinde tek parça",
+          heading: "Van’daki mağazanın dijital vitrini",
           paragraphs: [
-            "Açılışta tek bir kolyeye yer verdik. Koyu bordo fon, altının dokusunu ve işçiliğini öne çıkarırken koleksiyon bağlantısı ziyaretçiyi kataloğa götürüyor."
+            "Açılışta tek bir kolyeye yer verdik. Koyu bordo fon, altının dokusunu ve işçiliğini öne çıkarırken koleksiyon bağlantısı ziyaretçiyi kataloğa götürüyor. Altın fiyatlarına bakmak için gelenler ise üst bölümden gram altını görebiliyor ve detaylı fiyat ekranına geçebiliyor. Böylece piyasa takibi ve takı seçimi için iki ayrı yol sunuyoruz."
           ]
         },
         {
@@ -65,7 +65,7 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
         {
           heading: "Ekrandan İpekyolu’ndaki mağazaya",
           paragraphs: [
-            "Müşteri bir parçayı yakından görmek istediğinde ürün referansını mağazayla paylaşabiliyor. Ziyaretini planlamak için adres ve yol tarifine aynı siteden ulaşabiliyor."
+            "Müşteri bir parçayı yakından görmek istediğinde ürün referansını mağazayla paylaşabiliyor. Örneğin iki benzer alyans arasında kalan bir çift, modellerin referanslarını ileterek kendi ölçülerinde hangi seçeneklerin bulunduğunu sorabiliyor. Stok ve ölçü bilgisini mağaza teyit ediyor. Ziyaretini planlamak için adres ve yol tarifine aynı siteden ulaşabiliyor."
           ]
         }
       ],
@@ -113,7 +113,7 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
         {
           heading: "One piece in focus",
           paragraphs: [
-            "A single necklace fills the opening screen. Deep burgundy velvet brings out the detail of the gold, with a direct link to the collections."
+            "A single necklace fills the opening screen. Deep burgundy velvet brings out the detail of the gold, with a direct link to the collections. Visitors checking the market can see the gold price per gram at the top and open the detailed price screen without browsing the jewellery catalogue."
           ]
         },
         {
@@ -125,7 +125,7 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
         {
           heading: "From browsing to a shop visit",
           paragraphs: [
-            "Visitors can share the reference of a piece with the shop before travelling. The site also provides directions to the boutique in İpekyolu, Van."
+            "Visitors can share the reference of a piece with the shop before travelling. A couple comparing similar wedding bands can send both references and ask which designs are available in their sizes. The shop confirms availability directly. The site also provides directions to the boutique in İpekyolu, Van."
           ]
         }
       ],
@@ -191,7 +191,7 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
       sections: [
         { heading: "Hizmetin anlaşılır hale gelmesi", paragraphs: ["Hafriyat ve iş makinesi hizmetlerinde ziyaretçinin ihtiyacı çoğu zaman nettir: yapılacak iş, konum, makine türü ve takvim. İçerik bu bilgileri karşılayacak hizmet grupları ve doğrudan iletişim seçenekleri etrafında düzenlendi.", "Kurumsal anlatı gereksiz teknik ifadelerle uzatılmadı. Firma adı, çalışma alanı ve hizmet başlıkları ziyaretçinin aradığı bilgiyi kısa sürede bulmasına yardımcı olacak şekilde öne çıkarıldı."], bullets: ["Hafriyat ve kazı hizmetlerinin ayrıştırılması", "İş makinesi ihtiyacının görünür anlatımı", "Teklif için gerekli bilgilerin yönlendirilmesi"] },
         { heading: "Marka dili ve responsive tasarım", paragraphs: ["Sarı ve turuncu tonlar iş makinesi sembolüyle birlikte tutarlı biçimde kullanıldı. Koyu yüzeyler saha karakterini taşırken açık içerik alanları metinlerin rahat okunmasını sağlar.", "Kartlar, menü ve iletişim düğmeleri küçük ekranlarda yeniden sıralanır. Görsel dil korunurken temel aksiyonlar başparmak erişimine uygun hale gelir."] },
-        { heading: "Arama ve bakım temeli", paragraphs: ["Sayfa başlıkları gerçek hizmet adlarına göre düzenlendi; görsel açıklamaları ve meta bilgiler marka ile hizmet bağlamını destekler. Bileşen temelli yapı yeni hizmet ya da proje içeriğinin eklenmesini kolaylaştırır.", "Bu inceleme doğrulanmamış performans veya ticari sonuç ileri sürmez. Yayımlanan arayüzün kapsamını ve kullanılan yaklaşımı açıkça gösterir."], bullets: ["Hizmet odaklı bilgi mimarisi", "Semantik içerik sırası", "Mobil iletişim yolları", "Genişletilebilir bileşen yapısı"] },
+        { heading: "Arama ve bakım temeli", paragraphs: ["Sayfa başlıkları gerçek hizmet adlarına göre düzenlendi; görsel açıklamaları ve meta bilgiler marka ile hizmet bağlamını destekler. Bileşen temelli yapı yeni hizmet ya da proje içeriğinin eklenmesini kolaylaştırır.", "Örneğin bir ziyaretçi lowbed ile makine taşıma hizmetini incelerken filoya da bakabilir. İşin başlangıç ve varış noktalarını, taşınacak makineyi ve tarihi belirterek WhatsApp üzerinden teklif isteyebilir."], bullets: ["Hizmet odaklı bilgi mimarisi", "Semantik içerik sırası", "Mobil iletişim yolları", "Genişletilebilir bileşen yapısı"] },
       ],
       faqs: [
         { question: "Hafriyat firması web sitesinde hangi bilgiler olmalı?", answer: "Hizmet türleri, kullanılan makineler, çalışma bölgesi, örnek işler ve teklif için gerekli iletişim bilgileri açık biçimde yer almalıdır." },
@@ -208,7 +208,7 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
       sections: [
         { heading: "Making the service easy to understand", paragraphs: ["Excavation and machinery visitors often arrive with a defined need: work type, location, equipment and schedule. The content is structured around service groups and direct contact options that support those questions.", "The company story stays concise. Name, service area and primary capabilities receive enough emphasis for visitors to find relevant information quickly."], bullets: ["Separate excavation and digging services", "Explain machinery availability", "Guide the details needed for a quote"] },
         { heading: "Brand language and responsive design", paragraphs: ["Yellow and orange accents support the machinery symbol consistently. Dark surfaces carry the field-oriented character while lighter content areas keep text comfortable to read.", "Cards, navigation and contact actions reorder on small screens. The visual identity remains consistent while the main controls stay easy to reach." ] },
-        { heading: "Search and maintenance foundation", paragraphs: ["Headings use real service terminology, while image descriptions and metadata reinforce the brand and service context. A component-based structure makes new services or project entries easier to add.", "This review makes no unverified performance or commercial claims. It documents the scope and approach visible in the published interface."], bullets: ["Service-led information architecture", "Semantic content order", "Mobile contact paths", "Extensible component structure"] },
+        { heading: "Search and maintenance foundation", paragraphs: ["Headings use real service terminology, while image descriptions and metadata reinforce the brand and service context. A component-based structure makes new services or project entries easier to add.", "For example, a visitor planning a low-loader move can check the fleet and send the machine details, collection point, destination and date via WhatsApp to request a quote."], bullets: ["Service-led information architecture", "Semantic content order", "Mobile contact paths", "Extensible component structure"] },
       ],
       faqs: [
         { question: "What information should an excavation website contain?", answer: "It should clearly present service types, machinery, service area, example work and the contact details needed to request a quote." },
@@ -222,4 +222,4 @@ const studies: Record<CaseStudyKey, Record<Locale, CaseStudy>> = {
 export function getCaseStudy(key: CaseStudyKey, locale: Locale) { return studies[key][locale] }
 export function isCaseStudySlug(slug: string, locale: Locale): boolean { return caseStudyKeys.some(key => studies[key][locale].slug === slug) }
 export function getCaseStudyBySlug(slug: string, locale: Locale) { const key = caseStudyKeys.find(item => studies[item][locale].slug === slug); return key ? studies[key][locale] : undefined }
-export function getCaseStudyPaths() { return caseStudyKeys.map(key => ({ key, tr: `/projects/${studies[key].tr.slug}`, en: `/projects/${studies[key].en.slug}`, lastModified: key === "inci-kuyumculuk" ? "2026-12-27" : lastModified })) }
+export function getCaseStudyPaths() { return caseStudyKeys.map(key => ({ key, tr: `/projects/${studies[key].tr.slug}`, en: `/projects/${studies[key].en.slug}`, lastModified: key === "z-grup-insaat" ? lastModified : "2026-12-30" })) }
