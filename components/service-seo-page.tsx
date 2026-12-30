@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight, Check } from "lucide-react"
 
 import { CTASection } from "@/components/cta-section"
+import { ContextualCopy } from "@/components/contextual-copy"
 import { PageHeader } from "@/components/page-header"
 import { PageJsonLd } from "@/components/page-json-ld"
 import { withLocale, type Locale } from "@/lib/i18n"
@@ -28,7 +29,7 @@ export function ServiceSeoPage({ slug, locale }: { slug: ServicePageSlug; locale
         <div className="section-frame grid gap-10 px-6 py-10 lg:grid-cols-[1.1fr_.9fr] lg:px-10 lg:py-14">
           <div>
             <h2 className="text-3xl font-bold tracking-tight md:text-4xl">{page.overviewTitle}</h2>
-            <p className="mt-5 max-w-3xl leading-8 text-muted-foreground">{page.overview}</p>
+            <p className="mt-5 max-w-3xl leading-8 text-muted-foreground"><ContextualCopy source={slug} locale={locale} text={page.overview} /></p>
           </div>
           <div className="rounded-2xl border border-border/50 bg-background/55 p-6">
             <h2 className="text-xl font-bold">{page.capabilitiesTitle}</h2>

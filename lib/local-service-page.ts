@@ -1,3 +1,4 @@
+import { pricingRates, startingPrice } from "./pricing-rates.ts"
 import { vanServiceContent } from "./van-service-page.ts"
 import type { Locale } from "./i18n.ts"
 
@@ -17,7 +18,7 @@ type LocalSoftwarePage = {
 const pages: Record<Locale, LocalSoftwarePage> = {
   tr: {
     path: "/istanbul-yazilim-sirketi",
-    seo: { title: "İstanbul Yazılım Şirketi | Web Yazılım ve CRM", description: "İstanbul’da web yazılım, CRM ve özel uygulama geliştirme hizmeti alın. Z Grup İnşaat örneğinde teklif toplama sürecini inceleyin ve proje kapsamını karşılaştırın.", keywords: ["İstanbul yazılım şirketi", "İstanbul yazılım firması", "özel yazılım İstanbul", "İstanbul web tasarım", "web uygulaması geliştirme", "Next.js ajansı"] },
+    seo: { title: "İstanbul Yazılım Şirketi – Web Yazılım ve CRM", description: "İstanbul’da web sitesi ve özel CRM için bütçenizi planlayın. Başlangıç fiyatını, teklif takibi örneğini ve yazılım tesliminde kontrol edilecek maddeleri inceleyin.", keywords: ["İstanbul yazılım şirketi", "İstanbul yazılım firması", "özel yazılım İstanbul", "İstanbul web tasarım", "web uygulaması geliştirme", "Next.js ajansı"] },
     title: "İstanbul'da işinize göre",
     accent: "yazılım ve web çözümleri",
     description: "Adakan Software, İstanbul merkezli işletmeler ve uzaktan çalışan ekipler için özel yazılım, web uygulaması ve kurumsal web sitesi tasarlayıp geliştirir.",
@@ -43,7 +44,7 @@ const pages: Record<Locale, LocalSoftwarePage> = {
       { title: "Yayın ve bakım", description: "Kontroller tamamlanır; izleme, bakım ve sonraki adımlar planlanır." },
     ],
     faqs: [
-      { question: "İstanbul'da özel yazılım geliştirme maliyeti nasıl belirlenir?", answer: "Maliyet kullanıcı rolleri, ekranlar, veri modeli, entegrasyonlar, güvenlik gereksinimleri ve teslim takvimine göre hesaplanır. Keşif sonrasında kapsam ve bütçe aralığı yazılı paylaşılır." },
+      { question: "İstanbul’da web sitesi ile özel CRM için nasıl teklif alabilirim?", answer: `Web sitesi paketleri ${startingPrice(pricingRates.web[0], "tr")} başlıyor. Özel CRM için ekibin kullandığı bir teklif formunu kişisel bilgileri silerek paylaşın. Müşteri kaydı, fiyat onayı, muhasebe bağlantısı ve eski verilerin aktarımını ayrı ayrı değerlendiririz. Böylece ilk sürüm için gerekenlerle sonraya bırakabileceklerinizi görebilirsiniz.` },
       { question: "Yüz yüze çalışmak zorunlu mu?", answer: "Hayır. Keşif ve kritik toplantılar ihtiyaca göre yüz yüze veya çevrim içi yapılabilir. Proje kararları ve teslimler dijital olarak izlenebilir tutulur." },
       { question: "Web sitesi SEO çalışması içeriyor mu?", answer: "Projeye göre teknik SEO temeli; metadata, canonical, sitemap, yapılandırılmış veri, semantik içerik ve performans kontrollerini içerir. Organik sıralama içerik kalitesi, rekabet ve zaman gibi dış etkenlere de bağlıdır." },
       { question: "Yayın sonrası destek veriliyor mu?", answer: "Evet. Hata takibi, güvenlik ve bağımlılık güncellemeleri, performans iyileştirmeleri ve yeni özellikler için ihtiyaca uygun bakım kapsamı hazırlanır." },
@@ -78,7 +79,7 @@ const pages: Record<Locale, LocalSoftwarePage> = {
       { title: "Launch and maintenance", description: "Checks are completed and monitoring, support and next steps are planned." },
     ],
     faqs: [
-      { question: "How is custom software priced in Istanbul?", answer: "Pricing depends on user roles, screens, data models, integrations, security requirements and schedule. A written scope and budget range follows discovery." },
+      { question: "How do I budget for a website and a custom CRM in Istanbul?", answer: `Website packages are available ${startingPrice(pricingRates.web[0], "en").toLowerCase()}. For a custom CRM, send a sample quote form with personal details removed. We assess customer records, price approvals, accounting integration and migration separately so you can decide what belongs in the first release.` },
       { question: "Is in-person work required?", answer: "No. Discovery and critical meetings can be in person or remote. Decisions and deliverables remain digitally traceable." },
       { question: "Does a website project include SEO?", answer: "Depending on scope, the technical foundation includes metadata, canonicals, sitemap, structured data, semantic content and performance checks. Organic ranking also depends on content quality, competition and time." },
       { question: "Is post-launch support available?", answer: "Yes. Maintenance can cover issue monitoring, security and dependency updates, performance improvements and continued feature development." },

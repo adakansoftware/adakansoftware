@@ -77,6 +77,13 @@ test('localized feeds cover all articles and sector guides have contextual links
     await checkLink(van, excavation)
     await checkLink(istanbul, excavation)
     await checkLink(istanbul, path('z-grup-insaat'))
+    await checkLink(prefix + '/services/web-development', path('inci-kuyumculuk'))
+    await checkLink(prefix + '/services/web-development', excavation)
+    await checkLink(prefix + '/services/ui-ux-design', path('inci-kuyumculuk'))
+    await checkLink(prefix + '/services/business-automation', path('custom-software-guide'))
+    for (const service of ['software-development', 'web-application-development']) {
+      await checkLink(prefix + '/services/' + service, prefix + '/approach')
+    }
     await checkLink(excavation, locale === 'tr' ? '/van-yazilim-firmasi' : '/en/van-software-company')
     await checkLink(excavation, locale === 'tr' ? '/istanbul-yazilim-sirketi' : '/en/istanbul-software-company')
   }

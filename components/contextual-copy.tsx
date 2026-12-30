@@ -1,8 +1,13 @@
 import { getBlogPostPaths } from "@/lib/blog-posts"
 import { getCaseStudyPaths } from "@/lib/case-studies"
 import { withLocale, type Locale } from "@/lib/i18n"
+import type { ServicePageSlug } from "@/lib/service-pages"
 
 const destinations = [...getBlogPostPaths(), ...getCaseStudyPaths(), {
+  key: "approach" as const,
+  tr: "/approach",
+  en: "/approach",
+}, {
   key: "van" as const,
   tr: "/van-yazilim-firmasi",
   en: "/van-software-company",
@@ -18,7 +23,15 @@ const cityLabels = {
 type Destination = (typeof destinations)[number]["key"] | "demos"
 type Reference = [tr: string, en: string, target: Destination]
 
-const references: Partial<Record<Destination | "software", Reference[]>> = {
+const references: Partial<Record<Destination | ServicePageSlug | "software", Reference[]>> = {
+  "software-development": [["Çalışma yöntemimiz", "Our delivery process", "approach"]],
+  "web-application-development": [["Çalışma yöntemimiz", "Our delivery process", "approach"]],
+  "web-development": [
+    ["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"],
+    ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],
+  ],
+  "business-automation": [["özel yazılım", "custom software", "custom-software-guide"]],
+  "ui-ux-design": [["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"]],
   van: [
     ["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"],
     ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],

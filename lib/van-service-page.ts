@@ -1,9 +1,10 @@
+import { pricingRates, startingPrice } from "./pricing-rates.ts"
 import type { Locale } from "./i18n.ts"
 
 export const vanServiceContent = {
   tr: {
     path: "/van-yazilim-firmasi",
-    seo: { title: "Van Yazılım Firması | Web Tasarım ve Özel Yazılım", description: "Van’da web tasarım ve özel yazılım için İnci Kuyumculuk projemizi inceleyin. İstanbul merkezli ekibimizle katalog, CRM ve web sitesi kapsamını karşılaştırın.", keywords: ["Van yazılım şirketi", "Van yazılım firması", "Van yazılımcı", "Van web tasarım", "Van özel yazılım"] },
+    seo: { title: "Van Web Tasarım ve Özel Yazılım Hizmetleri", description: "Van’da web sitesi yaptırmak için paket fiyatlarını ve İnci Kuyumculuk örneğini inceleyin. İstanbul merkezli ekibimizle özel yazılım ve CRM ihtiyaçlarınızı planlayın.", keywords: ["Van yazılım şirketi", "Van yazılım firması", "Van yazılımcı", "Van web tasarım", "Van özel yazılım"] },
     title: "Van yazılım hizmetleri",
     accent: "özel yazılım ve web tasarım",
     description: "Adakan Software, Van'daki işletmelere özel yazılım, web sitesi ve iş otomasyonu geliştirir. İstanbul merkezli ekibimizle müşteri takibi, teklif ve sipariş süreçlerinizi uzaktan planlayıp hayata geçirin.",
@@ -25,7 +26,7 @@ export const vanServiceContent = {
     faqs: [
       { question: "Van'da yazılımcı seçerken teklifte nelere bakmalıyım?", answer: "Yalnızca toplam fiyatı karşılaştırmayın. Kullanıcı rolleri, ekranlar, entegrasyonlar, veri aktarımı, kaynak kod ve hesap teslimi, test ölçütleri ve bakım sorumluluğu yazılı olsun. Örnek bir iş akışı paylaşın; teklifin bu akışı hangi teslimlerle çözdüğünü sorun." },
       { question: "Van'daki projeleri nasıl yürütüyorsunuz?", answer: "Adakan Software İstanbul merkezlidir. Van'daki işletmelere çevrim içi görüşmeler, paylaşılan önizlemeler ve yazılı teslim planıyla hizmet verir." },
-      { question: "Web sitesi fiyatlarını nereden görebilirim?", answer: "Web sitesi paketleri fiyat sayfasında ayrı listelenir. Sayfa sayısı, yönetim paneli, dil ve SEO kapsamını karşılaştırabilirsiniz. Özel yazılımın fiyatı iş akışları ve entegrasyonlar belirlendikten sonra teklif edilir." },
+      { question: "Van’da web sitesi yaptırmak ne kadar tutar?", answer: `Kurumsal web sitesi paketlerimiz ${startingPrice(pricingRates.web[0], "tr")} başlıyor. Bir kuyumcu için koleksiyonları sergilemekle her ürünün stok bilgisini mağaza sistemiyle eşitlemek farklı işlerdir. Teklif için ürün sayısını, fotoğrafları kimin hazırlayacağını ve fiyatları nereden güncellediğinizi paylaşın. Stok entegrasyonunu ayrıca fiyatlandırıyoruz.` },
       { question: "Mevcut Excel kayıtları yazılıma aktarılabilir mi?", answer: "Dosya yapısı, veri kalitesi ve hedef sistem incelendikten sonra aktarım planlanabilir. Temizleme, eşleştirme ve örnek aktarımın kapsamı teklif aşamasında yazılır." },
       { question: "Yayın sonrasında destek nasıl işler?", answer: "Web projelerinde ilk ay hata düzeltme dahildir; yeni özellikler buna dahil değildir. Yazılım ürünlerinde barındırma, yedekleme ve hata düzeltme için aylık bakım kapsamı ayrıca belirlenir." },
     ],
@@ -55,7 +56,7 @@ export const vanServiceContent = {
     faqs: [
       { question: "What should I check when choosing a software developer in Van?", answer: "Compare more than the total price. Ask for written scope covering roles, screens, integrations, data migration, code and account handover, acceptance tests and maintenance responsibilities. Share a sample workflow and ask which deliverables address it." },
       { question: "How do you deliver projects for businesses in Van?", answer: "Adakan Software is based in Istanbul. We serve businesses in Van through online meetings, shared previews and a written delivery plan." },
-      { question: "Where can I compare website prices?", answer: "The website pricing page lists packages separately, including page scope, admin features, languages and SEO deliverables. Custom software is quoted after workflows and integrations are defined." },
+      { question: "How much does a website for a business in Van cost?", answer: `Website packages are available ${startingPrice(pricingRates.web[0], "en").toLowerCase()}. For a jewellery shop, displaying collections and synchronising stock with the store system are separate tasks. Tell us how many pieces you carry, who supplies photos and where you update prices. We quote stock integration separately.` },
       { question: "Can existing spreadsheet records be migrated?", answer: "Migration depends on file structure, data quality and the target system. Data cleaning, field mapping and sample imports are scoped before work begins." },
       { question: "How does support work after launch?", answer: "Website projects include first-month bug fixes, excluding new features. Software products have a separately agreed monthly maintenance scope for hosting, backups and bug fixes." },
     ],
