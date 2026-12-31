@@ -2,7 +2,8 @@ import { pricingRates, startingPrice } from "./pricing-rates.ts"
 import type { Locale } from "./i18n"
 import type { RouteMetadataKey } from "./route-metadata-content"
 import { getBlogPostPaths, type BlogPostKey } from "./blog-posts.ts"
-import { getCaseStudyPaths } from "./case-studies.ts"
+import { getOptimizedProjectImage } from "./project-image-assets.ts"
+import { getCaseStudy, getCaseStudyPaths, type CaseStudyKey } from "./case-studies.ts"
 
 export type PublicRoute = {
   path: string
@@ -26,33 +27,39 @@ const blogPublicRoutes = getBlogPostPaths().map((post) => ({
   blogPostKey: post.key,
 }))
 
+const serviceImages = ["/editorial/project-web.webp", "/editorial/project-erp-lite.webp", "/editorial/project-application.webp", "/editorial/project-hotel.webp"]
+const portfolioLogos = ["/projects/optimized/tobilnet-logo.webp", "/projects/z-grup-logo.svg", "/projects/salihogullari-hafriyat-logo.svg", "/projects/adakan-hafriyat-logo.svg", "/adakan-logo-v4.png"]
+const cover = (key: CaseStudyKey) => getOptimizedProjectImage(getCaseStudy(key, "tr").coverImage)
+const tableFlowDashboard = "/demos/tableflow-pos-dashboard.png"
+const tableFlowMobile = "/editorial/tableflow-mobile.png"
+
 const caseStudyPublicRoutes = getCaseStudyPaths().map((study) => ({
   path: study.tr,
   localizedPaths: { tr: study.tr, en: study.en },
   metadataKey: "projects" as const,
   llms: true,
   lastModified: study.lastModified,
-  images: [study.key === "inci-kuyumculuk" ? "/projects/optimized/inci-kuyumculuk.webp" : study.key === "z-grup-insaat" ? "/projects/optimized/z-grup-insaat-cover.webp" : "/projects/optimized/sallihogullari-hafriyat-cover.webp"],
+  images: [cover(study.key)],
 }))
 
 export const publicRoutes = [
-  { path: "/", metadataKey: "home", llms: true, lastModified: "2026-11-28" },
-  { path: "/about", metadataKey: "about", llms: true, lastModified: "2026-11-28" },
+  { path: "/", metadataKey: "home", llms: true, lastModified: "2026-11-28", images: [cover("inci-kuyumculuk"), cover("z-grup-insaat"), ...serviceImages, tableFlowDashboard, tableFlowMobile] },
+  { path: "/about", metadataKey: "about", llms: true, lastModified: "2026-11-28", images: ["/editorial/project-erp-lite.webp", "/editorial/project-hotel.webp", tableFlowMobile] },
   { path: "/approach", metadataKey: "approach", llms: true, lastModified: "2026-11-28" },
   { path: "/blog", metadataKey: "blog", llms: true, lastModified: "2026-12-31" },
   ...blogPublicRoutes,
   { path: "/careers", metadataKey: "careers", llms: false, indexable: false, lastModified: siteContentRevision },
   { path: "/contact", metadataKey: "contact", llms: true, lastModified: "2026-11-28" },
-  { path: "/demos", metadataKey: "demos", llms: true, lastModified: siteContentRevision, images: ["/demos/tableflow-pos-dashboard.png", "/projects/optimized/z-grup-insaat-cover.webp", "/demos/adakan-dental-clinic.png", "/projects/optimized/sallihogullari-hafriyat-cover.webp"] },
+  { path: "/demos", metadataKey: "demos", llms: true, lastModified: siteContentRevision, images: [tableFlowDashboard, cover("z-grup-insaat"), "/demos/adakan-dental-clinic.png", cover("salihogullari-hafriyat")] },
   { path: "/istanbul-yazilim-sirketi", localizedPaths: { tr: "/istanbul-yazilim-sirketi", en: "/istanbul-software-company" }, metadataKey: "istanbulSoftwareCompany", llms: true, lastModified: "2026-12-30" },
   { path: "/van-yazilim-firmasi", localizedPaths: { tr: "/van-yazilim-firmasi", en: "/van-software-company" }, metadataKey: "vanSoftwareCompany", llms: true, lastModified: "2026-12-30" },
-  { path: "/logo", metadataKey: "logo", llms: true, lastModified: "2026-12-18", images: ["/projects/optimized/tobilnet-logo.webp", "/projects/optimized/z-grup-logo.webp", "/projects/optimized/salihogullari-hafriyat-logo.webp", "/projects/optimized/adakan-hafriyat-insaat-logo.webp", "/projects/optimized/adakan-software-logo.webp"] },
+  { path: "/logo", metadataKey: "logo", llms: true, lastModified: "2026-12-18", images: portfolioLogos },
   { path: "/privacy", metadataKey: "privacy", llms: false, lastModified: "2026-09-30" },
   { path: "/pricing", metadataKey: "pricing", llms: true, lastModified: "2026-11-28" },
   ...([{ id: "logo", metadataKey: "pricingLogo" }, { id: "web", metadataKey: "pricingWeb" }, { id: "yazilim", metadataKey: "pricingSoftware" }] as const).map(category => ({ path: `/pricing/${category.id}`, metadataKey: category.metadataKey, llms: true, lastModified: "2026-11-28" })),
-  { path: "/projects", metadataKey: "projects", llms: true, lastModified: "2026-12-18", images: ["/projects/optimized/inci-kuyumculuk.webp", "/projects/optimized/tobilnet-logo.webp", "/projects/optimized/z-grup-insaat-cover.webp", "/projects/optimized/sallihogullari-hafriyat-cover.webp", "/projects/optimized/z-grup-logo.webp", "/projects/optimized/salihogullari-hafriyat-logo.webp", "/projects/optimized/adakan-hafriyat-insaat-logo.webp", "/projects/optimized/adakan-software-logo.webp"] },
+  { path: "/projects", metadataKey: "projects", llms: true, lastModified: "2026-12-18", images: [...caseStudyPublicRoutes.flatMap(study => study.images), ...portfolioLogos] },
   ...caseStudyPublicRoutes,
-  { path: "/services", metadataKey: "services", llms: true, lastModified: "2026-11-27" },
+  { path: "/services", metadataKey: "services", llms: true, lastModified: "2026-11-27", images: serviceImages },
   { path: "/services/software-development", metadataKey: "services", llms: true, lastModified: "2026-12-30" },
   { path: "/services/web-development", metadataKey: "services", llms: true, lastModified: "2026-12-31" },
   { path: "/services/nextjs-development", metadataKey: "services", llms: true, lastModified: "2026-12-30" },

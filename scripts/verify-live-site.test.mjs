@@ -13,6 +13,17 @@ function fixture(origin) {
   return { html, entry: { url, alternates }, links }
 }
 
+test('sitemap images must be unique and present in the rendered page', () => {
+  const { html, entry } = fixture('https://example.com')
+  const image = 'https://example.com/demo.webp'
+  const [parsed] = readSitemapEntries(`<url><loc>${entry.url}</loc><image:image><image:loc>${image}</image:loc></image:image></url>`)
+  assert.deepEqual(parsed.images, [image])
+  const page = html.replace('</body>', '<img src="/demo.webp" alt="Demo"/></body>')
+  verifySeoDocument(page, { ...entry, images: [image] })
+  assert.throws(() => verifySeoDocument(html, { ...entry, images: [image] }), /missing from page/)
+  assert.throws(() => verifySeoDocument(page, { ...entry, images: [image, image] }), /Duplicate/)
+})
+
 test('SEO verification rejects successful HTML with broken search metadata', () => {
   const { html, entry } = fixture('https://example.com')
   verifySeoDocument(html, entry)

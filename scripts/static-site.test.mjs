@@ -111,6 +111,10 @@ test('every sitemap page has correct canonical, indexing, alternates and schema 
     const path = new URL(entry.url).pathname
     const html = await readFile(new URL(path === '/' ? 'index.html' : `${path.slice(1)}.html`, assets), 'utf8')
     verifySeoDocument(html, entry)
+    for (const image of entry.images) {
+      const file = new URL(new URL(image).pathname.slice(1), assets)
+      assert.ok((await readFile(file)).length > 0, image)
+    }
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? ''
     assert.match(main, /<h1\b/i, `Missing server-rendered heading on ${path}`)
     assert.doesNotMatch(main, /Yükleniyor · Loading/, path)

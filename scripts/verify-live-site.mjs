@@ -53,6 +53,7 @@ const sitemapResponse = await fetchWithRetry(`${origin}/sitemap.xml`)
 const sitemap = await sitemapResponse.text()
 const entries = readSitemapEntries(sitemap)
 const urls = entries.map(entry => entry.url)
+const images = new Set()
 
 if (urls.length === 0) throw new Error("The production sitemap did not contain any URLs")
 
@@ -68,6 +69,15 @@ for (const entry of entries) {
   const html = await response.text()
   if (!html.includes("</html>")) throw new Error(`${url} did not return a complete HTML document`)
   verifySeoDocument(html, entry, response.headers)
+  for (const image of entry.images) images.add(image)
 }
 
+for (const image of images) {
+  const response = await fetchWithRetry(image)
+  await response.body?.cancel()
+  if (!response.headers.get('content-type')?.startsWith('image/') || response.redirected) {
+    throw new Error('Expected a direct image response: ' + image)
+  }
+}
+console.log('Verified sitemap images:', images.size)
 console.log(`Live verification passed for ${urls.length} sitemap routes (canonical, indexing, language alternates, headings and schema), health and public database content`)

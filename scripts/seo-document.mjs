@@ -13,17 +13,26 @@ export function readSitemapEntries(xml) {
     const url = decode(body.match(/<loc>([^<]+)<\/loc>/)?.[1] ?? '')
     assert.ok(url, 'Sitemap entry needs a URL')
     const alternates = Object.fromEntries(tags(body, 'xhtml:link').filter(tag => tag.rel === 'alternate').map(tag => [tag.hreflang, tag.href]))
-    return { url, alternates }
+    const images = [...body.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(match => decode(match[1]))
+    return { url, alternates, images }
   })
 }
 
-export function verifySeoDocument(html, { url, alternates }, headers = new Headers()) {
+export function verifySeoDocument(html, { url, alternates, images = [] }, headers = new Headers()) {
   const fail = message => `${url}: ${message}`
   assert.doesNotMatch(headers.get('x-robots-tag') ?? '', /\b(noindex|none)\b/i, fail('X-Robots-Tag blocks indexing'))
   const clean = html.replace(/<!--[\s\S]*?-->/g, '')
   const markup = clean.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
   const head = markup.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i)?.[1] ?? ''
   const links = tags(head, 'link')
+  if (images.length) {
+    const sources = new Set(tags(markup, 'img').filter(tag => tag.src).map(tag => new URL(tag.src, url).href))
+    assert.equal(new Set(images).size, images.length, fail('Duplicate sitemap image'))
+    for (const image of images) {
+      assert.equal(new URL(image).origin, new URL(url).origin, fail('Unexpected image origin'))
+      assert.ok(sources.has(image), fail('Image missing from page: ' + image))
+    }
+  }
   const canonicals = links.filter(tag => tag.rel === 'canonical')
   assert.equal(canonicals.length, 1, fail('Expected one canonical'))
   assert.ok(sameUrl(canonicals[0].href, url), fail('Wrong canonical'))
