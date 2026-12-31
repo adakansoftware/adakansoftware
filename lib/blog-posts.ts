@@ -1,3 +1,4 @@
+import { pricingRates, startingPrice } from "./pricing-rates.ts"
 import { sectorGuides } from "./sector-guides.ts"
 import { searchVisibilityGuide } from "./search-visibility-guide.ts"
 import type { Locale } from "@/lib/i18n"
@@ -54,6 +55,12 @@ const postDates: Record<BlogPostKey, string> = {
   "restaurant-guide": "2026-12-29",
 }
 
+const revisions: Partial<Record<BlogPostKey, string>> = {
+  "custom-software-guide": "2027-01-01",
+  "corporate-website-cost": "2027-01-01",
+  "business-automation-guide": "2027-01-01",
+}
+
 const posts = {
   "search-visibility-guide": searchVisibilityGuide,
   ...sectorGuides,
@@ -75,6 +82,7 @@ const posts = {
           heading: "Özel yazılım ne zaman anlamlıdır?",
           paragraphs: [
             "Özel yazılım, bir işletmenin kendine özgü operasyonunu hazır araçların sınırlarına uydurmak yerine sistemi gerçek iş akışına göre kurar. Tekrarlanan veri girişi, dağınık tablolar, farklı platformlarda kalan müşteri bilgileri veya manuel onay zincirleri büyümeyi yavaşlatıyorsa özel çözüm anlamlı hale gelir. Amaç yalnızca yeni ekranlar üretmek değil, işi daha izlenebilir ve ölçülebilir bir yapıya taşımaktır.",
+            `İstanbul’da teklif takibi yapan bir satış ekibini düşünün. CRM müşteriye verilen son fiyatı tutar. ERP ise sipariş onaylandığında stok ve tahsilatı günceller. İki sistemin birlikte çalışması gerekiyorsa paket fiyatlarını karşılaştırırken veri aktarımını ayrı bir kalem olarak isteyin. İlk denemede iptal edilen bir siparişin stoğa nasıl döndüğünü kontrol edin.`,
             "Her ihtiyaç özel geliştirme gerektirmez. Standart muhasebe, e-posta veya dosya paylaşımı gibi alanlarda olgun ürünler daha ekonomik olabilir. Karar verirken hazır aracın lisans maliyetini değil; eksik entegrasyonların, tekrar eden emeğin, veri hatalarının ve kaçan fırsatların toplam maliyetini değerlendirmek gerekir. Özel yazılım bu toplam yükü belirgin biçimde azaltabiliyorsa yatırıma dönüşür.",
           ],
           bullets: ["Tekrarlanan ve kurallı operasyonlar", "Birden fazla sistem arasında veri aktarımı", "Role göre değişen yönetim ve onay akışları", "İşletmeye özgü raporlama ihtiyacı"],
@@ -127,6 +135,7 @@ const posts = {
           heading: "When does custom software make sense?",
           paragraphs: [
             "Custom software fits a real operating model instead of forcing a business into the limits of a generic tool. It becomes relevant when repeated data entry, disconnected spreadsheets, fragmented customer records, or manual approval chains slow down delivery. The goal is not to add more screens. It is to make the work traceable, consistent, and easier to measure across the team.",
+            `Consider a sales team handling quote tracking in Istanbul. Its CRM records the last price offered to a customer. Its ERP tracks stock and payments once an order is confirmed. When comparing package prices, ask for a separate estimate for data transfer. In the first trial, cancel an order and check whether the stock becomes available again.`,
             "Not every requirement deserves a custom build. Mature products are usually better for standard accounting, email, and file sharing. The useful comparison includes more than subscription fees: measure the labor spent moving data, the cost of mistakes, missing integrations, and opportunities lost because information arrives late. A custom system earns its place when it can reduce that combined burden in a meaningful way.",
           ],
           bullets: ["Repeated rules-based operations", "Data moving between several systems", "Role-specific approval flows", "Business-specific reporting"],
@@ -181,6 +190,7 @@ const posts = {
           heading: "Fiyat neden yalnızca sayfa sayısına bağlı değildir?",
           paragraphs: [
             "Kurumsal bir web sitesinin maliyeti menüde görünen sayfaların toplamından ibaret değildir. Benzer sayıda sayfaya sahip iki projeden biri hazır içerikle ilerlerken diğeri mesaj mimarisi, fotoğraf seçimi, çok dil, form akışları ve özel entegrasyon gerektirebilir. Gerçek kapsam; her sayfanın hangi iş hedefini desteklediği, hangi içeriğin üretileceği ve hangi sistemlerle konuşacağı üzerinden belirlenir.",
+            `Adakan Software web sitesi paketlerini ${startingPrice(pricingRates.web[0], "tr")} başlayan fiyatlarla sunuyor. Katalog için teklif alırken kaç ürünü kimin gireceğini yazın. Van’daki İnci Kuyumculuk örneğinde müşteri beğendiği ürünün referansını mağazaya iletiyor. Sepet, ödeme ve stok eşitlemesi isterseniz bunların her birini ayrıca fiyatlandırın.`,
             "Teklifleri karşılaştırırken sadece toplam rakama bakmak yanıltıcıdır. Strateji, içerik girişi, responsive tasarım, erişilebilirlik, analitik kurulum, yönlendirmeler ve yayın desteği kalemlerinin dahil olup olmadığını sorun. Düşük başlangıç bedeli; eksik içerik, yavaş sayfalar veya yayın sonrasında ayrı ayrı ücretlendirilen işler nedeniyle toplamda daha yüksek maliyet yaratabilir.",
           ],
           bullets: ["İçerik ve mesaj mimarisi", "Özgün arayüz kapsamı", "Çok dil ve entegrasyonlar", "Taşıma ve yönlendirme", "Yayın sonrası destek"],
@@ -233,6 +243,7 @@ const posts = {
           heading: "Why is price not just a page count?",
           paragraphs: [
             "The cost of a corporate website is not the number of links in its navigation. Two sites with similar page counts can have very different requirements: one may arrive with finished content while another needs message architecture, image direction, multiple languages, form journeys, and integrations. Real scope comes from the role each page plays, the content that must be produced, and the systems it needs to connect with.",
+            `Adakan Software offers website packages ${startingPrice(pricingRates.web[0], "en").toLowerCase()}. For a catalogue, specify who will enter the products and how many. At İnci Kuyumculuk in Van, a shopper can send a product reference to the shop. Ask for separate estimates for a cart, checkout and stock synchronisation if you need them.`,
             "Comparing proposals only by the final number hides important gaps. Ask whether strategy, content entry, responsive design, accessibility, analytics, redirects, and launch support are included. A low initial fee can become the more expensive option when content is missing, pages are slow, or essential launch work appears later as separate charges.",
           ],
           bullets: ["Content and message architecture", "Original interface scope", "Languages and integrations", "Migration and redirects", "Post-launch support"],
@@ -524,6 +535,7 @@ const posts = {
           paragraphs: [
             "Getiri hesabı sadece lisans veya geliştirme maliyetiyle yapılmaz. Kazanılan saat, önlenen hatalar, kısalan işlem süresi ve müşteriye daha hızlı dönüş gibi kalemler birlikte değerlendirilmelidir. Haftada beş saat elle yapılan bir işi otomasyona bağlamak yılda iki yüz elli saatin ötesinde, hata düzeltme emeğini ve iş kaybını da ortadan kaldırır. Bu kalemler yazılı hale gelmeden otomasyon yatırımı savunulamaz.",
             "Maliyet tarafında sadece kurulum değil, bakım da hesaba katılmalıdır: sistem değiştiğinde entegrasyonların güncellenmesi, kullanıcı desteği ve yeni istisnaların sürece eklenmesi. Bu yüzden iyi otomasyon projesi en karmaşık değil, en sürdürülebilir olanıdır. Basit, izlenebilir ve adım adım büyüyen bir sistem, kapsamlı ama kırılgan bir sistemden her zaman daha iyi yatırım yapar.",
+            `Örneğin diş kliniği demosunda bir randevu talebi oluşturma adımlarını inceleyin. Ardından ekibinize aynı saat için ikinci bir talep gelirse ne yapılacağını sorun. Talep toplamak ile takvimde yer ayırmak farklı işlerdir. İlk yıl için yazılım fiyatlarını karşılaştırırken kurulum bedeline 12 aylık bakım ve varsa takvim bağlantısı giderini ekleyin.`,
           ],
           bullets: ["Kazanılan saat", "Önlenen hata maliyeti", "Kısalan işlem süresi", "Bakım ve güncelleme yükü"],
         },
@@ -576,6 +588,7 @@ const posts = {
           paragraphs: [
             "Return is not calculated from license or development cost alone. Hours saved, errors prevented, shorter cycle times, and faster responses to customers must be weighed together. Automating a task that takes five hours a week removes more than two hundred and fifty hours a year, plus the labor of fixing mistakes and the business lost to delays. Until these items are written down, the investment cannot be defended.",
             "On the cost side, include maintenance, not just setup: updating integrations when systems change, supporting users, and adding new exceptions to the flow. That is why the best automation project is not the most sophisticated one but the most sustainable one. A simple, observable system that grows in steps is always a better investment than a comprehensive but fragile one.",
+            `Walk through the booking request in the dental clinic demo. Ask your team what should happen if two people request the same time. Collecting a request and reserving a slot take different amounts of work. To compare software pricing for the first year, add setup, twelve months of maintenance and any calendar integration fees.`,
           ],
           bullets: ["Hours saved", "Error cost avoided", "Shorter cycle time", "Maintenance and update load"],
         },
@@ -595,7 +608,7 @@ export function getBlogPosts(locale: Locale): BlogPost[] {
     key,
     ...posts[key][locale],
     publishedAt: postDates[key],
-    modifiedAt: postDates[key],
+    modifiedAt: revisions[key] ?? postDates[key],
   }))
 }
 
@@ -608,7 +621,7 @@ export function getBlogPostPaths() {
     key,
     tr: `/blog/${posts[key].tr.slug}`,
     en: `/blog/${posts[key].en.slug}`,
-    lastModified: postDates[key],
+    lastModified: revisions[key] ?? postDates[key],
   }))
 }
 

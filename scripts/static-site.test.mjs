@@ -79,6 +79,20 @@ test('localized feeds cover all articles and sector guides have contextual links
     await checkLink(visibility, excavation)
     const van = locale === 'tr' ? '/van-yazilim-firmasi' : '/en/van-software-company'
     const istanbul = locale === 'tr' ? '/istanbul-yazilim-sirketi' : '/en/istanbul-software-company'
+    for (const [guide, target] of [
+      ['corporate-website-cost', prefix + '/pricing/web'],
+      ['corporate-website-cost', path('inci-kuyumculuk')],
+      ['logo-design-guide', prefix + '/pricing/logo'],
+      ['business-automation-guide', prefix + '/pricing/yazilim'],
+      ['business-automation-guide', prefix + '/demos'],
+      ['custom-software-guide', prefix + '/pricing'],
+      ['custom-software-guide', istanbul],
+      ['jewelry-guide', van],
+    ]) {
+      const html = await readFile(new URL(path(guide).slice(1) + '.html', assets), 'utf8')
+      const article = html.split('id="davet-baslik"')[0].split('<main').at(-1)
+      assert.ok(article.includes(`href="${target}"`), `${guide} → ${target}`)
+    }
     await checkLink(van, path('inci-kuyumculuk'))
     await checkLink(van, excavation)
     await checkLink(istanbul, prefix + '/pricing/web')

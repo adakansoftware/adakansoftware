@@ -22,7 +22,15 @@ export function schemaRelations(locale: Locale, origin: string) {
   const project = (study: ReturnType<typeof getCaseStudyPaths>[number]) => ref(study[locale], "project")
   return {
     article(post: BlogPost) {
-      const mentions = getCaseStudyPaths().filter(study => guideByProject[study.key] === post.key).map(project)
+      const mentions = getCaseStudyPaths().filter(study =>
+        guideByProject[study.key] === post.key ||
+        (post.key === "corporate-website-cost" && study.key === "inci-kuyumculuk") ||
+        (post.key === "search-visibility-guide" && ["inci-kuyumculuk", "salihogullari-hafriyat"].includes(study.key))
+      ).map(project)
+      const packagePath = packages.find(([service]) => service === post.relatedService.href)?.[1]
+      if (packagePath && (post.key === "corporate-website-cost" || post.key === "logo-design-guide")) {
+        mentions.push(ref(packagePath, "service"))
+      }
       return {
         about: ref(post.relatedService.href, "service"),
         ...(mentions.length ? { mentions } : {}),

@@ -8,6 +8,18 @@ const destinations = [...getBlogPostPaths(), ...getCaseStudyPaths(), {
   tr: "/pricing/web",
   en: "/pricing/web",
 }, {
+  key: "logo-pricing" as const,
+  tr: "/pricing/logo",
+  en: "/pricing/logo",
+}, {
+  key: "software-pricing" as const,
+  tr: "/pricing/yazilim",
+  en: "/pricing/yazilim",
+}, {
+  key: "pricing" as const,
+  tr: "/pricing",
+  en: "/pricing",
+}, {
   key: "approach" as const,
   tr: "/approach",
   en: "/approach",
@@ -40,6 +52,19 @@ const references: Partial<Record<Destination | ServicePageSlug | "software", Ref
     ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],
   ],
   "business-automation": [["özel yazılım", "custom software", "custom-software-guide"]],
+  "business-automation-guide": [
+    ["yazılım fiyatlarını", "software pricing", "software-pricing"],
+    ["diş kliniği demosunda", "dental clinic demo", "demos"],
+  ],
+  "custom-software-guide": [
+    ["İstanbul’da teklif takibi", "quote tracking in Istanbul", "istanbul"],
+    ["paket fiyatlarını", "package prices", "pricing"],
+  ],
+  "corporate-website-cost": [
+    ["web sitesi paketlerini", "website packages", "web-pricing"],
+    ["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"],
+  ],
+  "logo-design-guide": [["logo paketleri sayfasında", "logo pricing page", "logo-pricing"]],
   "ui-ux-design": [["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"]],
   van: [
     ["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"],
@@ -58,7 +83,7 @@ const references: Partial<Record<Destination | ServicePageSlug | "software", Ref
   ],
   "z-grup-insaat": [["nasıl teklif alacağını", "how to request a quote", "excavation-guide"]],
   software: [["TableFlow", "TableFlow", "restaurant-guide"]],
-  "jewelry-guide": [["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"]],
+  "jewelry-guide": [["Van’daki", "in Van", "van"], ["İnci Kuyumculuk", "İnci Kuyumculuk", "inci-kuyumculuk"]],
   "excavation-guide": [
     ["Z Grup İnşaat", "Z Grup İnşaat", "z-grup-insaat"],
     ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],

@@ -61,6 +61,7 @@ export function ServicesIndex({ locale }: { locale: Locale }) {
   const services = offerings(locale)
   const [active, setActive] = useState(0)
   const [openIndex, setOpenIndex] = useState(-1)
+  const [visited, setVisited] = useState<Set<number>>(() => new Set())
   const current = services[active]
 
   return (
@@ -148,7 +149,10 @@ export function ServicesIndex({ locale }: { locale: Locale }) {
                   type="button"
                   aria-expanded={isOpen}
                   aria-controls={`hizmet-${service.slug}`}
-                  onClick={() => setOpenIndex(isOpen ? -1 : index)}
+                  onClick={() => {
+                    setOpenIndex(isOpen ? -1 : index)
+                    setVisited(previous => previous.has(index) ? previous : new Set(previous).add(index))
+                  }}
                   className="flex min-h-[68px] w-full items-center justify-between gap-4 py-4 text-left"
                 >
                   <span
@@ -196,7 +200,7 @@ export function ServicesIndex({ locale }: { locale: Locale }) {
                             : 'aspect-[16/10]',
                         )}
                       >
-                        <ServicePreview service={service} sizes="90vw" />
+                        {visited.has(index) && <ServicePreview service={service} sizes="90vw" />}
                       </div>
                       <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">{service.summary}</p>
                       <Link
