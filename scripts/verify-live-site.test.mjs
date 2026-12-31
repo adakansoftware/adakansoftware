@@ -22,6 +22,10 @@ test('sitemap images must be unique and present in the rendered page', () => {
   verifySeoDocument(page, { ...entry, images: [image] })
   assert.throws(() => verifySeoDocument(html, { ...entry, images: [image] }), /missing from page/)
   assert.throws(() => verifySeoDocument(page, { ...entry, images: [image, image] }), /Duplicate/)
+  const cdn = 'https://media.example.com/project.webp?size=900&lang=en'
+  verifySeoDocument(page.replace('/demo.webp', cdn.replace('&', '&amp;')), { ...entry, images: [cdn] })
+  const insecure = cdn.replace('https:', 'http:')
+  assert.throws(() => verifySeoDocument(page.replace('/demo.webp', insecure), { ...entry, images: [insecure] }), /Invalid image URL/)
 })
 
 test('SEO verification rejects successful HTML with broken search metadata', () => {

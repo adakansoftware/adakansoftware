@@ -3,7 +3,9 @@ import { cp, mkdir, rm, symlink, writeFile, readFile, readdir, rename } from 'no
 import { dirname, resolve, relative, isAbsolute } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
+import { build } from 'esbuild'
 import { getBuildContentSnapshot } from './public-content-snapshot.mjs'
+import { portfolioRevision } from './portfolio-revision.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const routeGeneration = spawnSync(process.execPath, ['scripts/generate-route-data.mjs'], { cwd: root, stdio: 'inherit' })
@@ -11,6 +13,9 @@ if (routeGeneration.status !== 0) process.exit(routeGeneration.status ?? 1)
 const staging = resolve(root, '.static-build')
 const assets = resolve(root, '.free-worker/assets')
 const snapshot = await getBuildContentSnapshot(root, process.argv.includes('--fixtures'))
+const revision = portfolioRevision(snapshot)
+const requested = JSON.parse(await readFile(resolve(root, 'portfolio-revision.json'), 'utf8'))
+const publicationDate = requested.requested === revision ? requested.date : ''
 async function clearOwnedDirectory(target) {
   const inside = relative(root, target)
   if (!inside || inside.startsWith('..') || isAbsolute(inside)) throw new Error('Refusing to delete outside build workspace')
@@ -30,6 +35,16 @@ for (const name of ['app', 'components', 'hooks', 'lib', 'public', 'styles', 'pa
   }
 }
 await symlink(resolve(root, 'node_modules'), resolve(staging, 'node_modules'), process.platform === 'win32' ? 'junction' : 'dir')
+// Ship one self-contained worker. No dynamic imports or additional CSP origins.
+const scene = await build({
+  entryPoints: ['components/brand/scene-worker.ts'], bundle: true, minify: true,
+  outdir: resolve(staging, 'public'), entryNames: 'sculpture-[hash]', metafile: true,
+  format: 'iife', platform: 'browser', target: 'es2022',
+})
+const sceneUrl = '/' + relative(resolve(staging, 'public'), Object.keys(scene.metafile.outputs)[0])
+if (!/^\/sculpture-[A-Z0-9]+\.js$/.test(sceneUrl)) throw new Error('Unexpected scene worker path')
+const geometry = resolve(staging, 'components/brand/geometry.ts')
+await writeFile(geometry, (await readFile(geometry, 'utf8')).replace("sceneWorkerUrl: string = ''", "sceneWorkerUrl: string = " + JSON.stringify(sceneUrl)))
 const contentTemplate = await readFile(resolve(staging, 'lib/build-content.ts'), 'utf8')
 await writeFile(resolve(staging, 'lib/build-content.ts'), contentTemplate.replace('null // BUILD_CONTENT_VALUE', JSON.stringify(snapshot) + ' // BUILD_CONTENT_VALUE'))
 // A root layout cannot read child segment params. Separate locale roots keep
@@ -48,10 +63,11 @@ await writeFile(resolve(staging, 'next.config.mjs'), `import base from '../next.
 const result = spawnSync(process.execPath, [resolve(root, 'node_modules/next/dist/bin/next'), 'build', '--webpack'], {
   cwd: staging,
   stdio: 'inherit',
-  env: { ...process.env, NEXT_STATIC_EXPORT: '1' },
+  env: { ...process.env, NEXT_STATIC_EXPORT: '1', PORTFOLIO_PUBLISHED_DATE: publicationDate },
 })
 if (result.error) throw result.error
 if (result.status !== 0) process.exit(result.status ?? 1)
 await clearOwnedDirectory(assets)
 await cp(resolve(staging, 'out'), assets, { recursive: true })
+await writeFile(resolve(assets, 'portfolio-revision.txt'), revision + '\n')
 console.log('Static site exported to .free-worker/assets')

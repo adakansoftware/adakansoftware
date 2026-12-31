@@ -2,7 +2,8 @@ import { pricingRates, startingPrice } from "./pricing-rates.ts"
 import type { Locale } from "./i18n"
 import type { RouteMetadataKey } from "./route-metadata-content"
 import { getBlogPostPaths, type BlogPostKey } from "./blog-posts.ts"
-import { getOptimizedProjectImage } from "./project-image-assets.ts"
+import { getOptimizedProjectImage, getOptimizedLogoImage } from "./project-image-assets.ts"
+import { selectHomepageProjects } from "./public-projects.ts"
 import { getCaseStudy, getCaseStudyPaths, type CaseStudyKey } from "./case-studies.ts"
 
 export type PublicRoute = {
@@ -28,7 +29,6 @@ const blogPublicRoutes = getBlogPostPaths().map((post) => ({
 }))
 
 const serviceImages = ["/editorial/project-web.webp", "/editorial/project-erp-lite.webp", "/editorial/project-application.webp", "/editorial/project-hotel.webp"]
-const portfolioLogos = ["/projects/optimized/tobilnet-logo.webp", "/projects/z-grup-logo.svg", "/projects/salihogullari-hafriyat-logo.svg", "/projects/adakan-hafriyat-logo.svg", "/adakan-logo-v4.png"]
 const cover = (key: CaseStudyKey) => getOptimizedProjectImage(getCaseStudy(key, "tr").coverImage)
 const tableFlowDashboard = "/demos/tableflow-pos-dashboard.png"
 const tableFlowMobile = "/editorial/tableflow-mobile.png"
@@ -43,7 +43,7 @@ const caseStudyPublicRoutes = getCaseStudyPaths().map((study) => ({
 }))
 
 export const publicRoutes = [
-  { path: "/", metadataKey: "home", llms: true, lastModified: "2026-11-28", images: [cover("inci-kuyumculuk"), cover("z-grup-insaat"), ...serviceImages, tableFlowDashboard, tableFlowMobile] },
+  { path: "/", metadataKey: "home", llms: true, lastModified: "2026-11-28", images: [...serviceImages, tableFlowDashboard, tableFlowMobile] },
   { path: "/about", metadataKey: "about", llms: true, lastModified: "2026-11-28", images: ["/editorial/project-erp-lite.webp", "/editorial/project-hotel.webp", tableFlowMobile] },
   { path: "/approach", metadataKey: "approach", llms: true, lastModified: "2026-11-28" },
   { path: "/blog", metadataKey: "blog", llms: true, lastModified: "2026-12-31" },
@@ -53,11 +53,11 @@ export const publicRoutes = [
   { path: "/demos", metadataKey: "demos", llms: true, lastModified: siteContentRevision, images: [tableFlowDashboard, cover("z-grup-insaat"), "/demos/adakan-dental-clinic.png", cover("salihogullari-hafriyat")] },
   { path: "/istanbul-yazilim-sirketi", localizedPaths: { tr: "/istanbul-yazilim-sirketi", en: "/istanbul-software-company" }, metadataKey: "istanbulSoftwareCompany", llms: true, lastModified: "2027-01-01" },
   { path: "/van-yazilim-firmasi", localizedPaths: { tr: "/van-yazilim-firmasi", en: "/van-software-company" }, metadataKey: "vanSoftwareCompany", llms: true, lastModified: "2027-01-01" },
-  { path: "/logo", metadataKey: "logo", llms: true, lastModified: "2026-12-18", images: portfolioLogos },
+  { path: "/logo", metadataKey: "logo", llms: true, lastModified: "2026-12-18" },
   { path: "/privacy", metadataKey: "privacy", llms: false, lastModified: "2026-09-30" },
   { path: "/pricing", metadataKey: "pricing", llms: true, lastModified: "2026-11-28" },
   ...([{ id: "logo", metadataKey: "pricingLogo" }, { id: "web", metadataKey: "pricingWeb" }, { id: "yazilim", metadataKey: "pricingSoftware" }] as const).map(category => ({ path: `/pricing/${category.id}`, metadataKey: category.metadataKey, llms: true, lastModified: "2026-11-28" })),
-  { path: "/projects", metadataKey: "projects", llms: true, lastModified: "2026-12-18", images: [...caseStudyPublicRoutes.flatMap(study => study.images), ...portfolioLogos] },
+  { path: "/projects", metadataKey: "projects", llms: true, lastModified: "2026-12-18" },
   ...caseStudyPublicRoutes,
   { path: "/services", metadataKey: "services", llms: true, lastModified: "2026-11-27", images: serviceImages },
   { path: "/services/software-development", metadataKey: "services", llms: true, lastModified: "2026-12-30" },
@@ -84,7 +84,20 @@ export function getPublicRouteByPath(path: string): PublicRoute | undefined {
   return publicRoutes.find((route) => route.path === path)
 }
 
-export function buildSitemapEntries(routes: readonly PublicRoute[], baseUrl: string) {
+type Portfolio = {
+  projects: readonly { title: string; coverImage?: string }[]
+  logos: readonly { logoImage?: string }[]
+}
+
+function portfolioImages(path: string, data?: Portfolio) {
+  if (!data || !["/", "/projects", "/logo"].includes(path)) return []
+  const projects = path === "/" ? selectHomepageProjects(data.projects) : data.projects
+  const covers = path === "/logo" ? [] : projects.flatMap(p => p.coverImage ? [getOptimizedProjectImage(p.coverImage)] : [])
+  const logos = path === "/" ? [] : data.logos.flatMap(l => l.logoImage ? [getOptimizedLogoImage(l.logoImage)] : [])
+  return [...covers, ...logos]
+}
+
+export function buildSitemapEntries(routes: readonly PublicRoute[], baseUrl: string, portfolio?: Record<Locale, Portfolio>) {
   return routes.filter((route) => route.indexable !== false).flatMap((route) => {
     const alternates = {
       languages: {
@@ -94,20 +107,12 @@ export function buildSitemapEntries(routes: readonly PublicRoute[], baseUrl: str
       },
     }
 
-    return [
-      {
-        url: getPublicUrl(route, "tr", baseUrl),
-        alternates,
-        ...(route.images?.length ? { images: route.images.map((image) => new URL(image, baseUrl).href) } : {}),
-        lastModified: route.lastModified,
-      },
-      {
-        url: getPublicUrl(route, "en", baseUrl),
-        alternates,
-        ...(route.images?.length ? { images: route.images.map((image) => new URL(image, baseUrl).href) } : {}),
-        lastModified: route.lastModified,
-      },
-    ]
+    return (["tr", "en"] as const).map(locale => {
+      const sources = [...(route.images ?? []), ...portfolioImages(route.path, portfolio?.[locale])]
+      const images = [...new Set(sources.map(src => new URL(src, baseUrl).href))].slice(0, 1000)
+      return { url: getPublicUrl(route, locale, baseUrl), alternates,
+        ...(images.length ? { images } : {}), lastModified: route.lastModified }
+    })
   })
 }
 

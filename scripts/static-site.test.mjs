@@ -113,6 +113,7 @@ test('every sitemap page has correct canonical, indexing, alternates and schema 
     const html = await readFile(new URL(path === '/' ? 'index.html' : `${path.slice(1)}.html`, assets), 'utf8')
     verifySeoDocument(html, entry)
     for (const image of entry.images) {
+      if (new URL(image).origin !== new URL(entry.url).origin) continue
       const file = new URL(new URL(image).pathname.slice(1), assets)
       assert.ok((await readFile(file)).length > 0, image)
     }

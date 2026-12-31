@@ -29,7 +29,8 @@ export function verifySeoDocument(html, { url, alternates, images = [] }, header
     const sources = new Set(tags(markup, 'img').filter(tag => tag.src).map(tag => new URL(tag.src, url).href))
     assert.equal(new Set(images).size, images.length, fail('Duplicate sitemap image'))
     for (const image of images) {
-      assert.equal(new URL(image).origin, new URL(url).origin, fail('Unexpected image origin'))
+      const asset = new URL(image)
+      assert.ok(!asset.username && !asset.password && (asset.origin === new URL(url).origin || asset.protocol === 'https:'), fail('Invalid image URL'))
       assert.ok(sources.has(image), fail('Image missing from page: ' + image))
     }
   }

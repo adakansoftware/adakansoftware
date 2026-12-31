@@ -69,7 +69,8 @@ for (const entry of entries) {
   const html = await response.text()
   if (!html.includes("</html>")) throw new Error(`${url} did not return a complete HTML document`)
   verifySeoDocument(html, entry, response.headers)
-  for (const image of entry.images) images.add(image)
+  // Only request our own assets. Remote images are checked against the HTML above.
+  for (const image of entry.images) if (new URL(image).origin === origin) images.add(image)
 }
 
 for (const image of images) {

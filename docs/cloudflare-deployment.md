@@ -27,7 +27,19 @@ outbox. A successful build does not establish DB write access or email delivery.
 If enabling Turnstile, supply `NEXT_PUBLIC_TURNSTILE_SITE_KEY` during the build
 as well as the matching `TURNSTILE_SECRET_KEY` at runtime.
 
-Admin content changes require a fresh deployment to update the static pages.
+The Publish portfolio changes workflow checks the live public API at minutes
+08 and 38 UTC. It compares a digest of the published fields with the deployed
+`/portfolio-revision.txt`. When they differ, the repository bot commits only
+`portfolio-revision.json` to main, triggering the connected Workers Build.
+Draft-only edits and unchanged content produce no commit. The schedule can be
+delayed. The workflow needs permission to push that file to main.
+
+If the same request remains pending, the workflow reports a failure instead of
+creating a build loop. Check the Cloudflare build log and retry the failed
+deployment there. A later change to the published data can queue a new build.
+Run `node scripts/check-portfolio.mjs` in a clean checkout to compare the
+published revisions locally. A difference updates the marker file only.
+
 Never deploy an output built with `--fixtures`; `npm run deploy` rebuilds using
 published content. No paid service or quota increase is required by this setup.
 
