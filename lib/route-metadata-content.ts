@@ -46,13 +46,13 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   home: {
     tr: {
-      title: "Yazılım Şirketi, Web ve Logo Tasarımı",
+      title: "Özel Yazılım, Web Tasarım ve Logo Tasarımı",
       description:
         "İstanbul merkezli Adakan Software, Türkiye genelinde kurumsal web siteleri, özel yazılım ve logo tasarımı sunuyor. Projeleri ve başlangıç fiyatlarını inceleyin.",
       keywords: ["yazılım şirketi", "yazılım firması", "özel yazılım geliştirme", "web tasarım ajansı", "kurumsal web sitesi", "Next.js geliştirme", "UI UX tasarımı", "İstanbul yazılım şirketi"],
     },
     en: {
-      title: "Software, Web and Logo Design",
+      title: "Custom Software, Web and Logo Design",
       description:
         "Adakan Software provides custom software, websites and logo design for businesses in Turkey and international teams. Explore services and package scopes.",
       keywords: ["software development company", "custom software development", "web design agency", "corporate website", "Next.js development", "UI UX design", "Istanbul software company"],

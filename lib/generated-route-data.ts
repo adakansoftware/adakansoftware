@@ -5,8 +5,8 @@ export const generatedRoutes = [
     "en": "/",
     "key": "home",
     "titles": {
-      "tr": "Yazılım Şirketi, Web ve Logo Tasarımı",
-      "en": "Software, Web and Logo Design"
+      "tr": "Özel Yazılım, Web Tasarım ve Logo Tasarımı",
+      "en": "Custom Software, Web and Logo Design"
     }
   },
   {

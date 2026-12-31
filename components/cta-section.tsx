@@ -4,8 +4,9 @@ import { ArrowLink } from '@/components/editorial/links'
 import { Reveal } from '@/components/editorial/reveal'
 import { siteConfig as site } from '@/lib/site-config'
 
-export function CTASection({ locale = 'tr' }: { locale?: Locale }) {
+export function CTASection({ locale = 'tr', linkIstanbul = true }: { locale?: Locale; linkIstanbul?: boolean }) {
   const tr = locale === 'tr'
+  const location = tr ? "İstanbul, Türkiye" : "Istanbul, Türkiye"
   return (
     <section aria-labelledby="davet-baslik" className="on-paper">
       <div className="shell py-24 md:py-32 lg:py-40">
@@ -40,7 +41,9 @@ export function CTASection({ locale = 'tr' }: { locale?: Locale }) {
             {site.email}
           </a>
           <PhoneLink locale={locale} />
-          <p className="text-[14px] text-muted-foreground">{tr ? "İstanbul, Türkiye" : "Istanbul, Türkiye"}</p>
+          <p className="text-[14px] text-muted-foreground">
+            {linkIstanbul ? <a href={tr ? "/istanbul-yazilim-sirketi" : "/en/istanbul-software-company"}>{location}</a> : location}
+          </p>
         </Reveal>
       </div>
     </section>

@@ -24,6 +24,14 @@ export type StructuredDataItem = {
   image?: string
 }
 
+export function serviceCity(city: "istanbul" | "van", locale: StructuredDataLocale) {
+  return {
+    "@type": "City" as const,
+    name: city === "van" ? "Van" : locale === "tr" ? "İstanbul" : "Istanbul",
+    containedInPlace: { "@type": "Country", name: "Türkiye", identifier: "TR" },
+  }
+}
+
 export function createOrganizationSchema({
   locale,
   name,
@@ -60,6 +68,7 @@ export function createOrganizationSchema({
       addressLocality: locale === "tr" ? "İstanbul" : "Istanbul",
       addressCountry: "TR",
     },
+    areaServed: ["TR", "GB", "US", "DE", serviceCity("istanbul", locale), serviceCity("van", locale)],
     contactPoint: {
       "@type": "ContactPoint",
       email,
