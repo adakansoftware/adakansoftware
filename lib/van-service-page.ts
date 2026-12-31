@@ -4,7 +4,7 @@ import type { Locale } from "./i18n.ts"
 export const vanServiceContent = {
   tr: {
     path: "/van-yazilim-firmasi",
-    seo: { title: "Van Web Tasarım ve Özel Yazılım Hizmetleri", description: "Van’da web sitesi yaptırmak için paket fiyatlarını ve İnci Kuyumculuk örneğini inceleyin. İstanbul merkezli ekibimizle özel yazılım ve CRM ihtiyaçlarınızı planlayın.", keywords: ["Van yazılım şirketi", "Van yazılım firması", "Van yazılımcı", "Van web tasarım", "Van özel yazılım"] },
+    seo: { title: "Van Web Tasarım ve Özel Yazılım Hizmetleri", description: `Van’daki işletmeler için web sitesi paketleri ${startingPrice(pricingRates.web[0], "tr")} başlıyor. İnci Kuyumculuk’un ürün kataloğunu inceleyin ve özel yazılım için teklif alın.`, keywords: ["Van yazılım şirketi", "Van yazılım firması", "Van yazılımcı", "Van web tasarım", "Van özel yazılım"] },
     title: "Van yazılım hizmetleri",
     accent: "özel yazılım ve web tasarım",
     description: "Adakan Software, Van'daki işletmelere özel yazılım, web sitesi ve iş otomasyonu geliştirir. İstanbul merkezli ekibimizle müşteri takibi, teklif ve sipariş süreçlerinizi uzaktan planlayıp hayata geçirin.",
@@ -34,7 +34,7 @@ export const vanServiceContent = {
   },
   en: {
     path: "/van-software-company",
-    seo: { title: "Software Development and Web Design for Van", description: "Custom software, websites and workflow automation for businesses in Van, Turkey. Work remotely with Adakan Software on scope, delivery and ongoing maintenance.", keywords: ["Van software development", "Van Turkey web design", "custom business software"] },
+    seo: { title: "Software Development and Web Design for Van", description: `Web design for businesses in Van, Turkey, ${startingPrice(pricingRates.web[0], "en").toLowerCase()}. Explore the İnci Kuyumculuk catalogue and request a quote for custom software.`, keywords: ["Van software development", "Van Turkey web design", "custom business software"] },
     title: "Software company for Van",
     accent: "custom software and websites",
     description: "Bring customer records, quotes and daily operations into a clearer workflow. Work remotely with Istanbul-based Adakan Software from discovery through launch.",

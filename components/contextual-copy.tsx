@@ -4,6 +4,10 @@ import { withLocale, type Locale } from "@/lib/i18n"
 import type { ServicePageSlug } from "@/lib/service-pages"
 
 const destinations = [...getBlogPostPaths(), ...getCaseStudyPaths(), {
+  key: "web-pricing" as const,
+  tr: "/pricing/web",
+  en: "/pricing/web",
+}, {
   key: "approach" as const,
   tr: "/approach",
   en: "/approach",
@@ -42,6 +46,7 @@ const references: Partial<Record<Destination | ServicePageSlug | "software", Ref
     ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],
   ],
   istanbul: [
+    ["Web sitesi paketleri", "Website packages", "web-pricing"],
     ["Z Grup İnşaat", "Z Grup İnşaat", "z-grup-insaat"],
     ["Salihoğulları Hafriyat", "Salihoğulları Hafriyat", "salihogullari-hafriyat"],
   ],

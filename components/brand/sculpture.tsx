@@ -10,6 +10,8 @@ export function Sculpture() {
     const host = holder.current!
     let cancelled = false
     let stop: (() => void) | undefined
+    // Allow input and layout between the expensive WebGL setup steps.
+    const yieldToPage = () => new Promise<void>(resolve => setTimeout(resolve, 0))
     async function start() {
       const canvas = document.createElement('canvas')
       if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) return
@@ -19,7 +21,10 @@ export function Sculpture() {
         import('three/examples/jsm/utils/BufferGeometryUtils.js'),
       ])
       if (cancelled) return
+      await yieldToPage()
+      if (cancelled) return
       const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true })
+      stop = () => renderer.dispose()
       renderer.setSize(820, 820, false)
       canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%'
       const scene = new T.Scene()
@@ -31,6 +36,9 @@ export function Sculpture() {
       scene.environment = env.texture
       room.dispose()
       pmrem.dispose()
+      stop = () => { env.dispose(); renderer.dispose() }
+      await yieldToPage()
+      if (cancelled) return
       const path = new SVGLoader().parse('<svg xmlns="http://www.w3.org/2000/svg"><path d="' + outline + '"/></svg>').paths[0]
       const shapes = path.toShapes()
       // Both pieces share the artwork origin so the rim follows the open counter.
@@ -50,8 +58,18 @@ export function Sculpture() {
         return geometry
       }
       const body = shell(124, 17, -78)
+      stop = () => { body.dispose(); env.dispose(); renderer.dispose() }
+      await yieldToPage()
+      if (cancelled) return
       const enamel = shell(12, 8, 62)
-      const texture = await new T.TextureLoader().loadAsync('/adakan-logo-v4.png')
+      stop = () => { body.dispose(); enamel.dispose(); env.dispose(); renderer.dispose() }
+      const artwork = '/adakan-logo-v4.png'
+      const logo = document.querySelector<HTMLImageElement>(`img[src="${artwork}"]`)
+      const texture = logo?.complete && logo.naturalWidth
+        ? new T.Texture(logo)
+        : await new T.TextureLoader().loadAsync(artwork)
+      if (cancelled) { texture.dispose(); return }
+      texture.needsUpdate = true
       texture.colorSpace = T.SRGBColorSpace
       texture.flipY = false
       // Preserve the artwork under a satin clear coat, with a broad studio reflection.

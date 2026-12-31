@@ -39,10 +39,13 @@ async function walk(directory) {
   return files
 }
 const files = await walk(assets)
+const sansFonts = files.filter(file => /^\/_next\/static\/media\/instrument-sans-latin(?:-ext)?-wght-normal\.[a-f0-9]+\.woff2$/.test(file))
+const fontHints = sansFonts.map(file => `<link rel="preload" href="${file}" as="font" type="font/woff2" crossorigin="anonymous"/>`).join('')
 const pages = {}
 for (const file of files.filter(file => file.endsWith('.html'))) {
   const path = resolve(assets, '.' + file)
-  const document = await secureDocument(await readFile(path, 'utf8'), async assetPath => {
+  const html = await readFile(path, 'utf8')
+  const document = await secureDocument(html.replace('</head>', fontHints + '</head>'), async assetPath => {
     const target = resolve(assets, '.' + decodeURIComponent(assetPath))
     const inside = relative(assets, target)
     if (inside.startsWith('..') || isAbsolute(inside)) throw new Error('Script asset escapes export directory')

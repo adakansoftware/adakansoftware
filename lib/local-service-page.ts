@@ -18,7 +18,7 @@ type LocalSoftwarePage = {
 const pages: Record<Locale, LocalSoftwarePage> = {
   tr: {
     path: "/istanbul-yazilim-sirketi",
-    seo: { title: "İstanbul Yazılım Şirketi – Web Yazılım ve CRM", description: "İstanbul’da web sitesi ve özel CRM için bütçenizi planlayın. Başlangıç fiyatını, teklif takibi örneğini ve yazılım tesliminde kontrol edilecek maddeleri inceleyin.", keywords: ["İstanbul yazılım şirketi", "İstanbul yazılım firması", "özel yazılım İstanbul", "İstanbul web tasarım", "web uygulaması geliştirme", "Next.js ajansı"] },
+    seo: { title: "İstanbul Yazılım Şirketi – Web Yazılım ve CRM", description: `İstanbul’da web sitesi paketleri ${startingPrice(pricingRates.web[0], "tr")} başlıyor. Salihoğulları Hafriyat örneğini inceleyin, teklif takibi için özel CRM maliyetini planlayın.`, keywords: ["İstanbul yazılım şirketi", "İstanbul yazılım firması", "özel yazılım İstanbul", "İstanbul web tasarım", "web uygulaması geliştirme", "Next.js ajansı"] },
     title: "İstanbul'da işinize göre",
     accent: "yazılım ve web çözümleri",
     description: "Adakan Software, İstanbul merkezli işletmeler ve uzaktan çalışan ekipler için özel yazılım, web uygulaması ve kurumsal web sitesi tasarlayıp geliştirir.",
@@ -53,7 +53,7 @@ const pages: Record<Locale, LocalSoftwarePage> = {
   },
   en: {
     path: "/istanbul-software-company",
-    seo: { title: "Istanbul Software Company and Web Design", description: "Istanbul-based Adakan Software delivers custom software, web applications, corporate websites, Next.js development, UI/UX and business automation.", keywords: ["Istanbul software company", "software development company Istanbul", "custom software Istanbul", "Istanbul web design", "web application development", "Next.js agency"] },
+    seo: { title: "Istanbul Software Company and Web Design", description: `Website packages in Istanbul ${startingPrice(pricingRates.web[0], "en").toLowerCase()}. See how a contractor takes enquiries online and what affects the cost of a custom CRM.`, keywords: ["Istanbul software company", "software development company Istanbul", "custom software Istanbul", "Istanbul web design", "web application development", "Next.js agency"] },
     title: "Software and web solutions",
     accent: "built in Istanbul around your work",
     description: "Adakan Software designs and develops custom software, web applications and corporate websites for Istanbul businesses and distributed teams.",

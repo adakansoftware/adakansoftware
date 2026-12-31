@@ -81,6 +81,7 @@ test('localized feeds cover all articles and sector guides have contextual links
     const istanbul = locale === 'tr' ? '/istanbul-yazilim-sirketi' : '/en/istanbul-software-company'
     await checkLink(van, path('inci-kuyumculuk'))
     await checkLink(van, excavation)
+    await checkLink(istanbul, prefix + '/pricing/web')
     await checkLink(istanbul, excavation)
     await checkLink(istanbul, path('z-grup-insaat'))
     await checkLink(prefix + '/services/web-development', path('inci-kuyumculuk'))
