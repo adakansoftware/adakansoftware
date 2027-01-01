@@ -2,7 +2,7 @@ import type { Locale } from "./i18n"
 import { pricingRates, startingPrice } from "./pricing-rates.ts"
 
 const categories = { tr: ["Logo", "Web sitesi", "Yazılım"], en: ["Logo", "Website", "Software"] }
-const names = { tr: [["Temel", "Standart", "Premium"], ["Başlangıç", "Profesyonel", "Premium"], ["CRM", "ERP Lite — ön görüşme", "TableFlow — pilot"]], en: [["Basic", "Standard", "Premium"], ["Starter", "Professional", "Premium"], ["CRM", "ERP Lite — discovery", "TableFlow — pilot"]] }
+const names = { tr: [["Temel", "Standart", "Premium"], ["Başlangıç", "Profesyonel", "Premium"], ["CRM", "Hevrenix — ön görüşme", "TableFlow — pilot"]], en: [["Basic", "Standard", "Premium"], ["Starter", "Professional", "Premium"], ["CRM", "Hevrenix — discovery", "TableFlow — pilot"]] }
 const keys = ["logo", "web", "yazilim"] as const
 
 export function getQuoteOptions(locale: Locale) {

@@ -10,6 +10,15 @@ export const generatedRoutes = [
     }
   },
   {
+    "tr": "/hevrenix",
+    "en": "/hevrenix",
+    "key": "hevrenix",
+    "titles": {
+      "tr": "Hevrenix | İşletme Otomasyonu",
+      "en": "Hevrenix | Business Automation"
+    }
+  },
+  {
     "tr": "/about",
     "en": "/about",
     "key": "about",
@@ -34,6 +43,33 @@ export const generatedRoutes = [
     "titles": {
       "tr": "Web Sitesi ve Yazılım Satın Alma Rehberleri",
       "en": "Logo Design, Software and Web Guides"
+    }
+  },
+  {
+    "tr": "/blog/dis-klinigi-web-sitesi-randevu-sistemi",
+    "en": "/blog/dental-website-appointment-booking",
+    "key": "blog--dis-klinigi-web-sitesi-randevu-sistemi",
+    "titles": {
+      "tr": "Diş kliniği web sitesi ve online randevu sistemi",
+      "en": "Dental website design and appointment booking"
+    }
+  },
+  {
+    "tr": "/blog/kobi-erp-stok-siparis-takibi",
+    "en": "/blog/small-business-erp-inventory-test",
+    "key": "blog--kobi-erp-stok-siparis-takibi",
+    "titles": {
+      "tr": "KOBİ için ERP seçimi ve stok takibi",
+      "en": "Small business ERP and inventory selection"
+    }
+  },
+  {
+    "tr": "/blog/ozel-crm-fiyatlari-teklif-takibi",
+    "en": "/blog/custom-crm-pricing-quote-approvals",
+    "key": "blog--ozel-crm-fiyatlari-teklif-takibi",
+    "titles": {
+      "tr": "Özel CRM fiyatları ve teklif takibi",
+      "en": "Custom CRM pricing and quote approvals"
     }
   },
   {
@@ -222,7 +258,7 @@ export const generatedRoutes = [
     "key": "pricing--yazilim",
     "titles": {
       "tr": "CRM Kurulumu ve Özel Yazılım İçin Teklif",
-      "en": "CRM, ERP Lite and TableFlow Quotes"
+      "en": "CRM, Hevrenix and TableFlow Quotes"
     }
   },
   {

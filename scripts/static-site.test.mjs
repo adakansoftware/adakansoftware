@@ -88,6 +88,11 @@ test('localized feeds cover all articles and sector guides have contextual links
       ['custom-software-guide', prefix + '/pricing'],
       ['custom-software-guide', istanbul],
       ['jewelry-guide', van],
+      ['dental-guide', prefix + '/demos'],
+      ['dental-guide', prefix + '/pricing/web'],
+      ['erp-guide', prefix + '/pricing/yazilim'],
+      ['crm-guide', prefix + '/pricing/yazilim'],
+      ['crm-guide', istanbul],
     ]) {
       const html = await readFile(new URL(path(guide).slice(1) + '.html', assets), 'utf8')
       const article = html.split('id="davet-baslik"')[0].split('<main').at(-1)

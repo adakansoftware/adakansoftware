@@ -4,16 +4,19 @@ import type { Locale } from "./i18n.ts"
 type EditorialSource = { name: string; href: string }
 
 const relatedKeys: Record<BlogPostKey, BlogPostKey[]> = {
+  "dental-guide": ["corporate-website-cost", "business-automation-guide"],
+  "erp-guide": ["crm-guide", "business-automation-guide"],
+  "crm-guide": ["erp-guide", "custom-software-guide"],
   "search-visibility-guide": ["nextjs-seo-performance", "corporate-website-cost"],
   "jewelry-guide": ["corporate-website-cost", "website-vs-web-app"],
   "excavation-guide": ["corporate-website-cost", "business-automation-guide"],
   "restaurant-guide": ["custom-software-guide", "business-automation-guide"],
   "logo-design-guide": ["corporate-website-cost", "website-vs-web-app"],
-  "custom-software-guide": ["website-vs-web-app", "business-automation-guide"],
+  "custom-software-guide": ["website-vs-web-app", "business-automation-guide", "crm-guide", "erp-guide"],
   "corporate-website-cost": ["logo-design-guide", "website-vs-web-app", "nextjs-seo-performance"],
   "nextjs-seo-performance": ["corporate-website-cost", "custom-software-guide", "search-visibility-guide"],
   "website-vs-web-app": ["custom-software-guide", "business-automation-guide"],
-  "business-automation-guide": ["custom-software-guide", "website-vs-web-app"],
+  "business-automation-guide": ["custom-software-guide", "website-vs-web-app", "dental-guide"],
 }
 
 const sourceUrls = {
@@ -28,6 +31,18 @@ const sourceUrls = {
 } as const
 
 const sectorSources = {
+  "dental-guide": {
+    tr: [{ name: "Diş kliniği demosu", href: "https://dental-demo-by-adakansoftware.vercel.app/" }, { name: "Web paketleri", href: "https://adakansoftware.com/pricing/web" }],
+    en: [{ name: "Dental clinic demo", href: "https://dental-demo-by-adakansoftware.vercel.app/" }, { name: "Website packages", href: "https://adakansoftware.com/en/pricing/web" }],
+  },
+  "erp-guide": {
+    tr: [{ name: "Hevrenix ürün sayfası", href: "https://adakansoftware.com/hevrenix" }, { name: "Yazılım kapsamı", href: "https://adakansoftware.com/pricing/yazilim" }],
+    en: [{ name: "Hevrenix product page", href: "https://adakansoftware.com/en/hevrenix" }, { name: "Software scope", href: "https://adakansoftware.com/en/pricing/yazilim" }],
+  },
+  "crm-guide": {
+    tr: [{ name: "Teklif takibi", href: "https://adakansoftware.com/istanbul-yazilim-sirketi" }, { name: "CRM fiyatlandırması", href: "https://adakansoftware.com/pricing/yazilim" }],
+    en: [{ name: "Quote tracking", href: "https://adakansoftware.com/en/istanbul-software-company" }, { name: "CRM pricing", href: "https://adakansoftware.com/en/pricing/yazilim" }],
+  },
   "jewelry-guide": {
     tr: [{ name: "İnci Kuyumculuk mağazası", href: "https://incikuyumculukvan.com/" }, { name: "İnci Kuyumculuk proje incelemesi", href: "https://adakansoftware.com/projects/inci-kuyumculuk" }],
     en: [{ name: "İnci Kuyumculuk storefront", href: "https://incikuyumculukvan.com/" }, { name: "Jewellery catalogue case study", href: "https://adakansoftware.com/en/projects/inci-jewellery" }],

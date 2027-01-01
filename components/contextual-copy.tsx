@@ -40,6 +40,15 @@ type Destination = (typeof destinations)[number]["key"] | "demos"
 type Reference = [tr: string, en: string, target: Destination]
 
 const references: Partial<Record<Destination | ServicePageSlug | "software", Reference[]>> = {
+  "dental-guide": [
+    ["diş kliniği demosunu", "dental clinic demo", "demos"],
+    ["web sitesi paketlerini", "website packages", "web-pricing"],
+  ],
+  "erp-guide": [["Yazılım fiyatlarını", "software pricing", "software-pricing"]],
+  "crm-guide": [
+    ["İstanbul’da teklif takibi", "quote tracking in Istanbul", "istanbul"],
+    ["yazılım fiyatlarını", "software pricing", "software-pricing"],
+  ],
   "software-development": [["Çalışma yöntemimiz", "Our delivery process", "approach"]],
   "web-application-development": [["Çalışma yöntemimiz", "Our delivery process", "approach"]],
   "search-visibility-guide": [

@@ -44,6 +44,7 @@ const caseStudyPublicRoutes = getCaseStudyPaths().map((study) => ({
 
 export const publicRoutes = [
   { path: "/", metadataKey: "home", llms: true, lastModified: "2026-11-28", images: [...serviceImages, tableFlowDashboard, tableFlowMobile] },
+  { path: "/hevrenix", metadataKey: "hevrenix", llms: true, lastModified: "2027-01-02", images: ["/hevrenix.png"] },
   { path: "/about", metadataKey: "about", llms: true, lastModified: "2026-11-28", images: ["/editorial/project-erp-lite.webp", "/editorial/project-hotel.webp", tableFlowMobile] },
   { path: "/approach", metadataKey: "approach", llms: true, lastModified: "2026-11-28" },
   { path: "/blog", metadataKey: "blog", llms: true, lastModified: "2026-12-31" },

@@ -23,12 +23,12 @@ export const pricing: Record<Locale, PricingCopy> = {
     faqs: [
       { question: "Logo paketlerinde ne teslim edilir?", answer: "Yalnızca logo tasarlanır. Konsept, revizyon ve dosya kapsamı seçilen pakete göre değişir; kurumsal kimlik çalışması dahil değildir." },
       { question: "Web sitesi ödemesi ve desteği nasıl işler?", answer: "Ödeme %40 başlangıçta, %30 tasarım onayında, %30 yayında yapılır. İlk ay hata düzeltme dahildir; yeni özellikler ve isteğe bağlı aylık bakım ayrıca değerlendirilir." },
-      { question: "Yazılım ürünleri nasıl fiyatlanır?", answer: "CRM, ERP Lite ve TableFlow için kurulum bedeli ve aylık bakım ayrı teklif edilir. ERP Lite yakında; TableFlow adisyon ve sipariş arayüzü pilot aşamasındadır." },
+      { question: "Yazılım ürünleri nasıl fiyatlanır?", answer: "CRM, Hevrenix ve TableFlow için kurulum bedeli ve aylık bakım ayrı teklif edilir. Hevrenix ile stok, satış ve tahsilatları takip edebilirsiniz. TableFlow adisyon ve sipariş arayüzü pilot aşamasındadır." },
     ],
     items: [
       { name: "Logo tasarımı", price: startingPrice(pricingRates.logo[0], "tr"), note: "Sadece logo", priceNote: "başlayan fiyatlarla", features: ["Temel, Standart ve Premium paketler", "Konsept ve revizyon kapsamı belli", "SVG + PNG teslimi"], href: "/pricing/logo" },
       { name: "Web siteleri", price: startingPrice(pricingRates.web[0], "tr"), note: "Tek seferlik proje", priceNote: "başlayan fiyatlarla", features: ["Başlangıç, Profesyonel, Premium", "Her pakette SEO; seviyeye göre kapsam", "2 revizyon turu ve ilk ay hata düzeltme"], featured: true, href: "/pricing/web" },
-      { name: "Yazılım ürünleri", price: "Teklif alın", note: "Kurulum + aylık bakım", priceNote: "kapsama göre teklif", features: ["CRM", "ERP Lite — yakında", "TableFlow — adisyon ve sipariş arayüzü (pilot)"], href: "/pricing/yazilim" },
+      { name: "Yazılım ürünleri", price: "Teklif alın", note: "Kurulum + aylık bakım", priceNote: "kapsama göre teklif", features: ["CRM", "Hevrenix — işletme otomasyonu", "TableFlow — adisyon ve sipariş arayüzü (pilot)"], href: "/pricing/yazilim" },
     ],
     groups: [
       {
@@ -62,16 +62,16 @@ export const pricing: Record<Locale, PricingCopy> = {
       },
       {
         id: "yazilim", title: "Yazılım ürünleri", cta: "Teklif alın", faqTitle: "Yazılım ürünleri hakkında",
-        description: "Özel yazılım ve CRM, ihtiyaç analizi sonrası kapsam ve aşamalara göre teklif edilir. Ekranlar, roller, veri aktarımı ve entegrasyonlar yazılı kapsamda belirlenir. Barındırma, yedekleme ve bakım bedelleri geliştirmeden ayrı gösterilir. ERP Lite geliştirme, TableFlow pilot aşamasındadır.",
+        description: "Özel yazılım ve CRM, ihtiyaç analizi sonrası kapsam ve aşamalara göre teklif edilir. Ekranlar, roller, veri aktarımı ve entegrasyonlar yazılı kapsamda belirlenir. Barındırma, yedekleme ve bakım bedelleri geliştirmeden ayrı gösterilir. Hevrenix ile stok, satış ve tahsilatları takip edebilirsiniz. TableFlow pilot aşamasındadır.",
         items: [
           { name: "CRM", price: "Teklif alın", note: "Kurulum + aylık bakım", priceNote: "kapsama göre teklif", features: ["Veri aktarımı", "Kullanıcı/rol tanımı ve eğitim", "Aylık barındırma ve yedekleme", "Hata düzeltme"] },
-          { name: "ERP Lite", price: "Teklif alın", note: "Yakında — demo hazır değil", priceNote: "kurulum + aylık bakım", features: ["Yakında", "Demo henüz hazır değil", "Kurulum kapsamı için ön görüşme", "Aylık bakım kapsamı için ön görüşme"] },
+          { name: "Hevrenix", price: "Teklif alın", note: "İşletme otomasyonu", priceNote: "kurulum + aylık bakım", features: ["Barkodlu stok takibi", "Hızlı ve toptan satış", "Fatura ve cari hesaplar", "Kasa ve banka hareketleri"], href: "/hevrenix" },
           { name: "TableFlow", price: "Teklif alın", note: "Adisyon ve sipariş arayüzü (pilot)", priceNote: "kurulum + aylık bakım", features: ["Adisyon ve sipariş arayüzü (pilot)", "Veri aktarımı ve kullanıcı/rol tanımı", "Eğitim", "Aylık barındırma, yedekleme ve hata düzeltme"] },
         ],
         faqs: [
           { question: "Kurulum ve aylık bakım nasıl ayrılır?", answer: "Kurulum tek seferliktir: veri aktarımı, kullanıcı/rol tanımı ve eğitim. Aylık bakım barındırma, yedekleme ve hata düzeltmeyi kapsar. İki bedel teklifte ayrı gösterilir." },
           { question: "Yeni özellikler aylık bakıma dahil mi?", answer: "Yeni özellik ve ek entegrasyonlar bakım kapsamına dahil değildir; ayrı kapsam ve teklif gerektirir." },
-          { question: "Ürünlerin demo durumu nedir?", answer: "TableFlow adisyon ve sipariş arayüzü pilot aşamasındadır. ERP Lite yakında; demosu henüz hazır değildir. CRM için kapsam görüşmesiyle ilerlenir." },
+          { question: "Ürünlerin demo durumu nedir?", answer: "TableFlow adisyon ve sipariş arayüzü pilot aşamasındadır. Hevrenix için ürün sayfasından ön görüşme talep edebilirsiniz. CRM için kapsam görüşmesiyle ilerlenir." },
         ],
       },
     ],
@@ -83,12 +83,12 @@ export const pricing: Record<Locale, PricingCopy> = {
     faqs: [
       { question: "What do logo packages deliver?", answer: "Logo design only. Concepts, revision rounds and files depend on the selected package; a corporate identity service is not included." },
       { question: "How do website payments and support work?", answer: "40% at the start, 30% at design approval and 30% at launch. First-month bug fixes are included; new features and optional monthly maintenance are separate." },
-      { question: "How are software products priced?", answer: "CRM, ERP Lite and TableFlow have separate setup and monthly maintenance quotes. ERP Lite is coming soon; TableFlow is a bill and order interface pilot." },
+      { question: "How are software products priced?", answer: "CRM, Hevrenix and TableFlow have separate setup and monthly maintenance quotes. Hevrenix tracks inventory, sales and payments. TableFlow is a bill and order interface pilot." },
     ],
     items: [
       { name: "Logo design", price: startingPrice(pricingRates.logo[0], "en"), note: "Logo only", priceNote: "starting price", features: ["Basic, Standard and Premium packages", "Defined concepts and revision rounds", "SVG + PNG delivery"], href: "/pricing/logo" },
       { name: "Websites", price: startingPrice(pricingRates.web[0], "en"), note: "One-off project", priceNote: "starting price", features: ["Starter, Professional, Premium", "SEO in every tier, with different scope", "2 revision rounds and first-month bug fixes"], featured: true, href: "/pricing/web" },
-      { name: "Software products", price: "Request a quote", note: "Setup + monthly maintenance", priceNote: "quoted by scope", features: ["CRM", "ERP Lite — coming soon", "TableFlow — bill and order interface (pilot)"], href: "/pricing/yazilim" },
+      { name: "Software products", price: "Request a quote", note: "Setup + monthly maintenance", priceNote: "quoted by scope", features: ["CRM", "Hevrenix — business automation", "TableFlow — bill and order interface (pilot)"], href: "/pricing/yazilim" },
     ],
     groups: [
       {
@@ -122,16 +122,16 @@ export const pricing: Record<Locale, PricingCopy> = {
       },
       {
         id: "yazilim", title: "Software products", cta: "Request a quote", faqTitle: "About software products",
-        description: "Custom software and CRM are quoted by scope and milestones after discovery. Screens, roles, data migration and integrations are defined in writing. Hosting, backups and maintenance are priced separately from development. ERP Lite is in development and TableFlow is a pilot.",
+        description: "Custom software and CRM are quoted by scope and milestones after discovery. Screens, roles, data migration and integrations are defined in writing. Hosting, backups and maintenance are priced separately from development. Hevrenix tracks inventory, sales and payments. TableFlow is a pilot.",
         items: [
           { name: "CRM", price: "Request a quote", note: "Setup + monthly maintenance", priceNote: "quoted by scope", features: ["Data migration", "User/role configuration and training", "Monthly hosting and backups", "Bug fixes"] },
-          { name: "ERP Lite", price: "Request a quote", note: "Coming soon — demo not ready", priceNote: "setup + monthly maintenance", features: ["Coming soon", "Demo not ready yet", "Setup scope discovery", "Monthly maintenance scope discovery"] },
+          { name: "Hevrenix", price: "Request a quote", note: "Business automation", priceNote: "setup + monthly maintenance", features: ["Barcode inventory", "Retail and wholesale sales", "Invoices and customer accounts", "Cash and bank transactions"], href: "/hevrenix" },
           { name: "TableFlow", price: "Request a quote", note: "Bill and order interface (pilot)", priceNote: "setup + monthly maintenance", features: ["Bill and order interface (pilot)", "Data migration and user/role configuration", "Training", "Monthly hosting, backups and bug fixes"] },
         ],
         faqs: [
           { question: "How are setup and monthly maintenance separated?", answer: "Setup is a one-off fee for data migration, user/role configuration and training. Monthly maintenance covers hosting, backups and bug fixes. The quote lists both fees separately." },
           { question: "Are new features part of monthly maintenance?", answer: "New features and additional integrations are not included in maintenance. They require a separate scope and quote." },
-          { question: "Are the product demos ready?", answer: "TableFlow is a bill and order interface pilot. ERP Lite is coming soon and its demo is not ready. CRM starts with a scope discussion." },
+          { question: "Are the product demos ready?", answer: "TableFlow is a bill and order interface pilot. Request a Hevrenix consultation on the product page. CRM starts with a scope discussion." },
         ],
       },
     ],
@@ -155,7 +155,12 @@ export function PricingSection({ locale, category, asPage = false, compact = fal
             <p className="studio-price">{item.price}</p>
             <p className="studio-price-note">{item.priceNote}</p>
             <ul>{item.features.map(feature => <li key={feature}><Check size={16} aria-hidden="true" />{feature}</li>)}</ul>
-            <Link className="studio-link" href={withLocale(item.href ?? quoteHref(section.id, itemIndex), locale)}>{category === "yazilim" && itemIndex > 0 ? (locale === "tr" ? "Ön görüşme yapın" : "Discuss availability") : section.cta}<ArrowRight size={16} /></Link>
+            <Link className="studio-link" href={withLocale(item.href ?? quoteHref(section.id, itemIndex), locale)}>
+              {item.href === "/hevrenix"
+                ? (locale === "tr" ? "Hevrenix’i inceleyin" : "Explore Hevrenix")
+                : category === "yazilim" && itemIndex > 0 ? (locale === "tr" ? "Ön görüşme yapın" : "Discuss availability") : section.cta}
+              <ArrowRight size={16} />
+            </Link>
           </article>
         ))}</div>
         {!compact && <div className="mt-16 max-w-3xl">

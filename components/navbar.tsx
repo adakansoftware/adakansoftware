@@ -13,7 +13,7 @@ export function Navbar({ locale: _locale }: { locale: Locale }) {
   const pathname = usePathname()
   const locale = getLocaleFromPathname(pathname)
   const menu = useRef<HTMLDetailsElement>(null)
-  const links = locale === "tr" ? [["Ana Sayfa", "/"], ["Hizmetler", "/services"], ["Projeler", "/projects"], ["Demolar", "/demos"], ["Fiyatlar", "/pricing"], ["Hakkımızda", "/about"], ["Blog", "/blog"]] : [["Home", "/"], ["Services", "/services"], ["Projects", "/projects"], ["Demos", "/demos"], ["Pricing", "/pricing"], ["About", "/about"], ["Blog", "/blog"]]
+  const links = locale === "tr" ? [["Ana Sayfa", "/"], ["Hizmetler", "/services"], ["Projeler", "/projects"], ["Demolar", "/demos"], ["Hevrenix", "/hevrenix"], ["Fiyatlar", "/pricing"], ["Hakkımızda", "/about"], ["Blog", "/blog"]] : [["Home", "/"], ["Services", "/services"], ["Projects", "/projects"], ["Demos", "/demos"], ["Hevrenix", "/hevrenix"], ["Pricing", "/pricing"], ["About", "/about"], ["Blog", "/blog"]]
   const close = () => { if (menu.current) menu.current.open = false }
   const items = links.map(([label, href]) => <Link key={href} href={withLocale(href, locale)} onClick={close} aria-current={pathname === withLocale(href, locale) ? "page" : undefined}>{label}</Link>)
   return <header className="studio-header"><div className="shell studio-nav">

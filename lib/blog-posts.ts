@@ -1,3 +1,4 @@
+import { buyingGuides } from "./buying-guides.ts"
 import { pricingRates, startingPrice } from "./pricing-rates.ts"
 import { sectorGuides } from "./sector-guides.ts"
 import { searchVisibilityGuide } from "./search-visibility-guide.ts"
@@ -5,6 +6,9 @@ import type { Locale } from "@/lib/i18n"
 import { logoDesignGuide } from "./logo-design-guide.ts"
 
 export const blogPostKeys = [
+  "dental-guide",
+  "erp-guide",
+  "crm-guide",
   "search-visibility-guide",
   "logo-design-guide",
   "custom-software-guide",
@@ -43,6 +47,9 @@ export type BlogPost = {
 const releaseDate = "2026-09-25"
 
 const postDates: Record<BlogPostKey, string> = {
+  "dental-guide": "2027-01-01",
+  "erp-guide": "2027-01-01",
+  "crm-guide": "2027-01-01",
   "search-visibility-guide": "2026-12-31",
   "logo-design-guide": "2026-11-26",
   "custom-software-guide": releaseDate,
@@ -62,6 +69,7 @@ const revisions: Partial<Record<BlogPostKey, string>> = {
 }
 
 const posts = {
+  ...buyingGuides,
   "search-visibility-guide": searchVisibilityGuide,
   ...sectorGuides,
   "logo-design-guide": logoDesignGuide,

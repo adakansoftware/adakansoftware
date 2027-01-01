@@ -4,6 +4,7 @@ import { vanServiceContent } from "./van-service-page.ts"
 import type { Locale } from "@/lib/i18n"
 
 export type RouteMetadataKey =
+  | "hevrenix"
   | "home"
   | "istanbulSoftwareCompany"
   | "vanSoftwareCompany"
@@ -31,6 +32,10 @@ type MetadataContent = {
 }
 
 export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, MetadataContent>> = {
+  hevrenix: {
+    tr: { title: "Hevrenix | İşletme Otomasyonu", description: "Hevrenix ile barkodlu stok, hızlı satış, toptan sipariş, fatura ve cari hesapları tek panelden yönetin. İşletmenize göre kurulum teklifi alın." },
+    en: { title: "Hevrenix | Business Automation", description: "Manage barcode inventory, retail and wholesale sales, invoices and customer accounts with Hevrenix by Adakan Software. Request a setup quote." },
+  },
   vanSoftwareCompany: { tr: vanServiceContent.tr.seo, en: vanServiceContent.en.seo },
   pricingLogo: {
     tr: { title: "Logo Tasarım Fiyatları ve Paket Karşılaştırması", description: `${startingPrice(pricingRates.logo[0], "tr")} başlayan logo tasarım paketlerini konsept ve revizyon sayısına göre karşılaştırın. SVG, PNG ve kaynak dosya teslim koşullarını görün.` },
@@ -42,7 +47,7 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
   },
   pricingSoftware: {
     tr: { title: "CRM Kurulumu ve Özel Yazılım İçin Teklif", description: "CRM ve özel yazılım teklifinde veri aktarımı, kullanıcı rolleri ve eğitim kapsamını belirleyin. Kurulum bedeli ile aylık bakım giderlerini ayrı değerlendirin." },
-    en: { title: "CRM, ERP Lite and TableFlow Quotes", description: "Request a quote for CRM, upcoming ERP Lite or the TableFlow pilot. Explore setup, data migration, training and monthly maintenance as separate scopes." },
+    en: { title: "CRM, Hevrenix and TableFlow Quotes", description: "Request a quote for CRM, Hevrenix or the TableFlow pilot. Explore setup, data migration, training and monthly maintenance as separate scopes." },
   },
   home: {
     tr: {
@@ -157,7 +162,7 @@ export const routeMetadataContent: Record<RouteMetadataKey, Record<Locale, Metad
     },
     en: {
       title: "Logo, Website and Software Packages",
-      description: "Compare logo and website package prices and request setup plus monthly maintenance quotes for CRM, ERP Lite and TableFlow.",
+      description: "Compare logo and website package prices and request setup plus monthly maintenance quotes for CRM, Hevrenix and TableFlow.",
       keywords: ["software development pricing", "web design pricing", "corporate website cost", "custom software cost", "UI UX pricing"],
     },
   },
